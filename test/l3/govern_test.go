@@ -287,9 +287,9 @@ func TestWorkPriorityIsLoweredOnRealProcesses(t *testing.T) {
 		return true
 	})
 	t.Logf("%d work processes at lowered priority", len(work))
-	// Everything else is left where it was: at the priority this test has,
-	// which is normal unless the test itself was started lower (GitHub's
-	// Windows machines run everything at below normal).
+	// The agent and what started it are left where they were: at the priority
+	// this test has, which is normal unless the test itself was started lower
+	// (GitHub's Windows machines run everything at below normal).
 	base, err := priorityOf(uint32(os.Getpid()))
 	if err != nil {
 		t.Fatal(err)
@@ -305,8 +305,10 @@ func TestWorkPriorityIsLoweredOnRealProcesses(t *testing.T) {
 			t.Errorf("%s process %d (%s) has priority %q (%v), want it left at %s", m.Cat, m.PID, m.Name, got, err, base)
 		}
 	}
-	if got, err := priorityOf(uint32(snap.Daemon.PID)); err != nil || got != base {
-		t.Errorf("the governor's own priority is %q (%v), want %s", got, err, base)
+	// The governor is the exception: it puts itself at normal even when it
+	// was started lower, so that it can still act when the machine is busy.
+	if got, err := priorityOf(uint32(snap.Daemon.PID)); err != nil || got != "normal" {
+		t.Errorf("the governor's own priority is %q (%v), want normal", got, err)
 	}
 	if info, err := s.CageInfo(); err == nil {
 		// The cage is this test's stand-in for "whatever started the agent".
