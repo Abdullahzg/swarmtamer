@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Abdullahzg/swarmtamer/actions/workflows/ci.yml"><img src="https://github.com/Abdullahzg/swarmtamer/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/Abdullahzg/swarmtamer/releases/latest"><img src="https://img.shields.io/github/v/release/Abdullahzg/swarmtamer?label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <img src="https://img.shields.io/github/go-mod/go-version/Abdullahzg/swarmtamer" alt="Go version">
@@ -30,7 +31,7 @@
 ![Share of heavy jobs that finished, with and without the governor, by number of agents](bench/chart.svg)
 <!-- generated:chart:end -->
 
-> **Status: early.** Built and tested on Windows 11 and on Linux (Ubuntu under WSL2, with systemd). The macOS build compiles and has never been run. See [Honest limits](#honest-limits-and-roadmap).
+> **Status: early.** Built and tested on Windows 11 and on Linux (Ubuntu under WSL2, with systemd). **macOS does not work yet:** the build runs, but most of its real-process tests fail there. See [Honest limits](#honest-limits-and-roadmap).
 
 ## Why
 
@@ -78,7 +79,7 @@ In Claude Code, step 2 connects the hooks, and heavy commands queue by themselve
 irm https://raw.githubusercontent.com/Abdullahzg/swarmtamer/main/install.ps1 | iex
 ```
 
-Linux and macOS (the macOS build is untested):
+Linux (macOS installs the same way, but [does not work yet](#honest-limits-and-roadmap)):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/Abdullahzg/swarmtamer/main/install.sh | sh
@@ -409,7 +410,8 @@ One measurement on one machine (windows, 2026-12-29; 15.3 GB of memory, 7.4 GB o
 ## Honest limits and roadmap
 
 - The benchmark is a simulation in a memory cage, not a measurement of real agents on a real project.
-- Tested on Windows 11 and on Linux (one distribution, Ubuntu under WSL2, with systemd). Real Claude Code sessions were tried on Windows only. macOS has never been run.
+- Tested on Windows 11 and on Linux (one distribution, Ubuntu under WSL2, with systemd). Real Claude Code sessions were tried on Windows only.
+- **macOS does not work yet.** Nobody has used it on a Mac. Its only run so far is the test job on GitHub's macOS machine: most unit tests pass there, and more than half of the real-process tests fail (pausing, lower priority, the queue, catching heavy commands that never asked). The macOS build is in the release for whoever wants to fix it, not to rely on. The same test job runs the Windows and Linux tests on every change, and those must pass.
 - Only Claude Code is wired in automatically (through its hooks). In other tools a heavy command goes through the queue only when the agent wraps it, which the pasted prompt asks it to do. An agent can forget a rule; then the pause under memory pressure is what protects the machine, not the queue. Adapters for other tools' own hook systems are not written, and the pasted prompt has not yet been tried inside agents other than Claude Code.
 - `adopt` is forgotten when the governor restarts; give it again, or use `launch`, which re-registers by itself.
 - Commands started by Claude Code's PowerShell tool cannot be recognised from the process table, so they are matched to their place in the queue by timing.
