@@ -44,10 +44,10 @@ Simulated agents in a memory cage, on one machine. Every figure is worked out fr
 <!-- generated:numbers:end -->
 
 <p align="center">
-  <img src="docs/social/terminal.png" alt="A screenshot of swarmtamer in a Windows terminal: its start banner and commands, then the main view with every agent, its state, its memory, its share of the processor, and what waits its turn" width="760">
+  <img src="docs/social/terminal.png" alt="A screenshot of swarmtamer in Windows Terminal: above, its start banner and the built-in demo at work; below, the main view with every agent, its state, its memory, its share of the processor, and which heavy jobs wait their turn" width="100%">
 </p>
 
-*A real screenshot of a Windows terminal, nothing drawn: `swarmtamer help`, then `swarmtamer top --once` while the built-in demo (`swarmtamer demo`) was running its pretend agents.*
+*A real screenshot of one Windows Terminal window, nothing drawn. Above: the built-in demo (`swarmtamer demo --quick`) running its pretend agents. Below: `swarmtamer top --once` at the same moment, showing which agents run a heavy job and which wait their turn.*
 
 <!-- generated:chart:begin -->
 ![Share of heavy jobs that finished, with and without the governor, by number of agents](bench/chart.svg)
