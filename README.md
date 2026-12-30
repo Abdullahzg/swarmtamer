@@ -24,8 +24,24 @@
 **swarmtamer** is a small background governor for swarms of AI coding agents. It shows what every agent on the machine is using, runs heavy commands side by side as far as memory allows, makes the rest wait their turn, and keeps memory out of the red. It works with Claude Code by itself, and with any other agent tool through one wrapper command.
 
 <!-- generated:headline:begin -->
-**12 agents instead of 3 on the same memory. 0 crashed jobs instead of 127.** In a 3.25 GB box, 3 pretend agents are the most that finish every job without the governor. With it, 12 do. Without it, at 12 agents, 127 of 144 jobs crashed (88%). At 3 agents, where nothing crashes either way, the governed run took 54 s against 34 s. Simulated agents in a memory cage, on one machine: [the whole table](#benchmark).
+**747% more work finished on the same memory.** With 12 pretend agents in a 3.25 GB box, 144 of 144 heavy jobs finished with the governor and 17 of 144 without it; the other 127 crashed (88%). Without the governor 3 agents are the most that finish every job; with it, 12 do. At 3 agents, where nothing crashes either way, the governed run took 54 s against 34 s. Simulated agents in a memory cage, on one machine: [every number](#benchmark).
 <!-- generated:headline:end -->
+
+<!-- generated:numbers:begin -->
+| | No governor | With swarmtamer | Difference |
+|---|---:|---:|---:|
+| **12 agents:** heavy jobs finished | 17 of 144 (12%) | 144 of 144 (100%) | **747% more** |
+| **12 agents:** heavy jobs crashed | 127 of 144 (88%) | 0 of 144 (0%) | **100% fewer** |
+| **12 agents:** runs in which every job finished | 0 of 3 | 3 of 3 | |
+| Most agents that finish every job, same memory | 3 | 12 | **300% more** |
+| **Every size, 2 to 16 agents (42 runs):** heavy jobs finished | 176 of 612 (29%) | 576 of 612 (94%) | **227% more** |
+| **Every size:** heavy jobs crashed | 436 of 612 (71%) | 36 of 612 (6%) | **92% fewer** |
+| The price, 12 agents: time for the whole run | 30 s | 331 s | slower: jobs wait their turn instead of crashing |
+| The price, 12 agents: longest any job waited | 0 s | 78 s | |
+| What the governor itself uses | | 1.8% of one CPU core, at most 11 MB | |
+
+Simulated agents in a memory cage, on one machine. Every figure is worked out from [`bench/results.csv`](bench/results.csv); the sizes one by one are [further down](#every-size-in-percentages).
+<!-- generated:numbers:end -->
 
 <!-- generated:chart:begin -->
 ![Share of heavy jobs that finished, with and without the governor, by number of agents](bench/chart.svg)
@@ -292,9 +308,46 @@ Simulated agents in a 3.25 GB memory cage (windows): each holds 162 MB while idl
 This is a simulation inside a memory cage, not a measurement of real agents: real jobs differ in size and length, and a real machine swaps before it fails.
 <!-- generated:benchmark:end -->
 
-What this table shows is that no job is lost. It does not show speed: the cage is small, and at the larger sizes the idle agents leave room for only one heavy job at a time, so the governed jobs run one after another there. On a machine with memory to spare the governor runs measured jobs side by side.
+### Every size, in percentages
 
-How it is measured, the exact commands, the seed and the raw rows: [bench/METHOD.md](bench/METHOD.md) and `bench/results.csv`. The banner, the first line, the picture, the table and the sentences under it are generated from that file and from nothing else, and a test fails when one of them differs from it.
+<!-- generated:by-size:begin -->
+| Agents | Finished, no governor | Finished, with swarmtamer | Work finished | Crashed, no governor | Crashed, with swarmtamer | Time, no governor | Time, with swarmtamer |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 24 of 24 (100%) | 24 of 24 (100%) | the same | 0% | 0% | 34 s | 41 s |
+| 3 | 36 of 36 (100%) | 36 of 36 (100%) | the same | 0% | 0% | 34 s | 54 s |
+| 4 | 34 of 48 (71%) | 48 of 48 (100%) | **41% more** | 29% | 0% | 34 s | 66 s |
+| 6 | 24 of 72 (33%) | 72 of 72 (100%) | **200% more** | 67% | 0% | 33 s | 159 s |
+| 8 | 22 of 96 (23%) | 96 of 96 (100%) | **336% more** | 77% | 0% | 34 s | 217 s |
+| 12 | 17 of 144 (12%) | 144 of 144 (100%) | **747% more** | 88% | 0% | 30 s | 331 s |
+| 16 | 19 of 192 (10%) | 156 of 192 (81%) | **721% more** | 90% | 19% | 30 s | 360 s |
+| **All** | 176 of 612 (29%) | 576 of 612 (94%) | **227% more** | 71% | 6% | | |
+
+- "Work finished" compares the heavy jobs that finished with the governor against those that finished without it, at the same number of agents and over the same runs. At 12 agents that is 144 against 17: 127 more on top of 17, which is 747% more.
+- Every job is the same size, so jobs finished is work finished. A crashed job's work is lost.
+- The price is time: the governed run took longer at every size, from 41 s against 34 s at 2 agents to 360 s against 30 s at 16. The runs with no governor are short because nothing waits there: a job runs at once or crashes at once.
+<!-- generated:by-size:end -->
+
+### What a single job sees
+
+<!-- generated:job-times:begin -->
+| Agents | Jobs that finished with swarmtamer | Typical wait (p50) | Slow case (p95) | Longest wait | A job's own run time, with swarmtamer | A job's own run time, no governor |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 24 | 0.0 s | 6.6 s | 6.8 s | 7.15 s | 7.13 s |
+| 3 | 36 | 4.8 s | 13.5 s | 13.8 s | 7.15 s | 7.13 s |
+| 4 | 48 | 6.3 s | 13.8 s | 14.0 s | 7.16 s | 7.13 s |
+| 6 | 72 | 34.4 s | 35.3 s | 35.3 s | 7.15 s | 7.13 s |
+| 8 | 96 | 48.8 s | 49.6 s | 49.7 s | 7.16 s | 7.14 s |
+| 12 | 144 | 77.6 s | 78.4 s | 78.5 s | 7.16 s | 7.14 s |
+| 16 | 156 | 84.7 s | 85.6 s | 85.7 s | 7.17 s | 7.14 s |
+
+- A wait is the time between an agent asking to start a heavy job and the job starting. Without the governor nothing waits: a job starts at once, and crashes when the memory is not there.
+- Once a job is running the governor costs it next to nothing: over all sizes a finished job took 7.16 s with the governor (576 jobs) against 7.13 s without it (176 jobs). That is 26 ms more, the governor's check after the job included.
+- Worked out from the per-job logs in [`bench/raw/`](bench/raw), one line for every job; p50 and p95 are by the nearest-rank rule.
+<!-- generated:job-times:end -->
+
+What these tables show is that no job is lost. They do not show speed: the cage is small, and at the larger sizes the idle agents leave room for only one heavy job at a time, so the governed jobs run one after another there. On a machine with memory to spare the governor runs measured jobs side by side.
+
+How it is measured, the exact commands, the seed and the raw rows: [bench/METHOD.md](bench/METHOD.md), `bench/results.csv` and the per-job logs in `bench/raw/`. The banner, the first line, the numbers under it, the picture, the tables and the sentences under them are generated from those files and from nothing else, and a test fails when one of them differs.
 
 ## How it works
 

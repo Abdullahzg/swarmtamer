@@ -50,11 +50,12 @@ func agentPrompt() string {
 }
 
 // The README holds parts that are generated, never typed: the headline, the
-// sample view, the benchmark, the hook speed, the governor's cost and the
-// capacity measurement. Each sits between two marker lines.
+// key numbers under it, the sample view, the benchmark, its sizes in
+// percentages, what a single job sees, the hook speed, the governor's cost
+// and the capacity measurement. Each sits between two marker lines.
 // `go run ./tools/dev readme` rewrites them; a test fails when the README
 // differs from what the recorded files give. So a number in the README can
-// only come from bench/results.csv or bench/perf/*.json.
+// only come from bench/results.csv, bench/raw/*.jsonl or bench/perf/*.json.
 
 func markers(name string) (string, string) {
 	return "<!-- generated:" + name + ":begin -->", "<!-- generated:" + name + ":end -->"
@@ -346,6 +347,11 @@ func readmeBlocks(root string) (map[string]string, error) {
 		return nil, err
 	}
 	out["headline"] = bench.Headline(rows)
+	// The same benchmark in percentages: the short table under the headline,
+	// every size one by one, and what a single job sees (from bench/raw).
+	out["numbers"] = bench.KeyNumbers(rows)
+	out["by-size"] = bench.BySize(rows)
+	out["job-times"] = jobTimes(root, rows)
 	// The picture is a file of its own (bench/chart.svg, written by the same
 	// task); the README only points at it, and only when there is one.
 	out["chart"] = ""

@@ -417,9 +417,9 @@ func TestHeadline(t *testing.T) {
 	// said "6 times" and "2 are the most" from rows like these.)
 	got := Headline(all)
 	for _, want := range []string{
-		"**12 agents instead of at most 3 on the same memory. 0 crashed jobs instead of 126.**",
-		"In a 5.0 GB box, every job finishes at 2 pretend agents without the governor and jobs crash at 4; the sizes in between were not run, so they are counted as if they had passed. With the governor every job finishes at 12.",
-		"Without it, at 12 agents, 126 of 144 jobs crashed (88%).",
+		"**700% more work finished on the same memory.**",
+		"With 12 pretend agents in a 5.0 GB box, 144 of 144 heavy jobs finished with the governor and 18 of 144 without it; the other 126 crashed (88%).",
+		"Without the governor every job finishes at 2 agents and jobs crash at 4; the sizes in between were not run, so they are counted as if they had passed. With it every job finishes at 12.",
 		"At 2 agents, where nothing crashes either way, the governed run took 45 s against 41 s.",
 		"Simulated agents in a memory cage, on one machine",
 	} {
@@ -427,11 +427,12 @@ func TestHeadline(t *testing.T) {
 			t.Errorf("the headline does not say %q:\n%s", want, got)
 		}
 	}
-	if l, ok := LeadOf(all); !ok || l != (Lead{With: 12, Without: 3, Exact: false, Clean: 2, CrashAt: 4, Lost: 126, Jobs: 144, CageMB: 5120}) {
+	if l, ok := LeadOf(all); !ok || l != (Lead{With: 12, Without: 3, Exact: false, Clean: 2, CrashAt: 4, Lost: 126, Jobs: 144, Done: 18, More: 700, CageMB: 5120}) {
 		t.Errorf("the counts under the headline: %+v, %v", l, ok)
 	}
-	// The bold part gives counts and no ratio worked out from them.
-	for _, not := range []string{"times as many", "instead of 2 ", "are the most"} {
+	// The bold part is the percentage, and the two counts it is worked out
+	// from stand right behind it. Nothing says that 2 or 3 is the most.
+	for _, not := range []string{"times as many", "instead of 2 ", "are the most", "Without it, at 12 agents"} {
 		if strings.Contains(got, not) {
 			t.Errorf("the headline says %q, which the rows do not show:\n%s", not, got)
 		}
@@ -447,9 +448,9 @@ func TestHeadline(t *testing.T) {
 	exact = append(exact, rows(ArmHook, 3, []int{0, 0, 0}, 50)...)
 	got = Headline(exact)
 	for _, want := range []string{
-		"**12 agents instead of 3 on the same memory. 0 crashed jobs instead of 126.**",
-		"In a 5.0 GB box, 3 pretend agents are the most that finish every job without the governor. With it, 12 do.",
-		"Without it, at 12 agents, 126 of 144 jobs crashed (88%).",
+		"**700% more work finished on the same memory.**",
+		"With 12 pretend agents in a 5.0 GB box, 144 of 144 heavy jobs finished with the governor and 18 of 144 without it; the other 126 crashed (88%).",
+		"Without the governor 3 agents are the most that finish every job; with it, 12 do.",
 		"At 3 agents, where nothing crashes either way, the governed run took 51 s against 41 s.",
 	} {
 		if !strings.Contains(got, want) {
@@ -459,7 +460,7 @@ func TestHeadline(t *testing.T) {
 	if strings.Contains(got, "at most") {
 		t.Errorf("3 is known to be the most, and the headline hedges:\n%s", got)
 	}
-	if l, ok := LeadOf(exact); !ok || l != (Lead{With: 12, Without: 3, Exact: true, Clean: 3, CrashAt: 4, Lost: 126, Jobs: 144, CageMB: 5120}) {
+	if l, ok := LeadOf(exact); !ok || l != (Lead{With: 12, Without: 3, Exact: true, Clean: 3, CrashAt: 4, Lost: 126, Jobs: 144, Done: 18, More: 700, CageMB: 5120}) {
 		t.Errorf("the counts under the headline: %+v, %v", l, ok)
 	}
 
@@ -471,20 +472,22 @@ func TestHeadline(t *testing.T) {
 	odd = append(odd, rows(ArmHook, 5, []int{0}, 70)...)
 	odd = append(odd, rows(ArmNone, 7, []int{9}, 40)...)
 	odd = append(odd, rows(ArmHook, 7, []int{0}, 90)...)
-	if got := Headline(odd); !strings.Contains(got, "**7 agents instead of 4 on the same memory. 0 crashed jobs instead of 9.**") ||
-		!strings.Contains(got, "Without it, at 7 agents, 9 of 28 jobs crashed (32%).") {
+	if got := Headline(odd); !strings.Contains(got, "**47% more work finished on the same memory.**") ||
+		!strings.Contains(got, "With 7 pretend agents in a 5.0 GB box, 28 of 28 heavy jobs finished with the governor and 19 of 28 without it; the other 9 crashed (32%).") ||
+		!strings.Contains(got, "Without the governor 4 agents are the most that finish every job; with it, 7 do.") {
 		t.Errorf("7 against 4: %s", got)
 	}
 
 	// The governed arm's largest clean size was never run without the
-	// governor: nothing is said about jobs lost there.
+	// governor: nothing is said about jobs lost there, and no percentage is
+	// worked out. The line gives the counts.
 	var unrun []Row
 	unrun = append(unrun, rows(ArmNone, 2, []int{0}, 40)...)
 	unrun = append(unrun, rows(ArmHook, 2, []int{0}, 60)...)
 	unrun = append(unrun, rows(ArmNone, 3, []int{2}, 40)...)
 	unrun = append(unrun, rows(ArmHook, 3, []int{0}, 70)...)
 	unrun = append(unrun, rows(ArmHook, 4, []int{0}, 90)...)
-	if got := Headline(unrun); !strings.Contains(got, "**4 agents instead of 2 on the same memory, with no crashed job.**") || strings.Contains(got, "jobs crashed") {
+	if got := Headline(unrun); !strings.Contains(got, "**4 agents instead of 2 on the same memory, with no crashed job.**") || strings.Contains(got, "jobs crashed") || strings.Contains(got, "% more") {
 		t.Errorf("4 against 2, and 4 never run without the governor: %s", got)
 	}
 
@@ -492,7 +495,9 @@ func TestHeadline(t *testing.T) {
 	var none []Row
 	none = append(none, rows(ArmNone, 2, []int{1}, 40)...)
 	none = append(none, rows(ArmHook, 2, []int{0}, 60)...)
-	if got := Headline(none); !strings.Contains(got, "**2 agents with no crashed job, where jobs already crash at 2 without it.**") || strings.Contains(got, "instead of") {
+	if got := Headline(none); !strings.Contains(got, "**14% more work finished on the same memory.**") ||
+		!strings.Contains(got, "8 of 8 heavy jobs finished with the governor and 7 of 8 without it") ||
+		!strings.Contains(got, "Without the governor jobs already crash at 2 agents.") || strings.Contains(got, "instead of") || strings.Contains(got, "the most") {
 		t.Errorf("no clean step without the governor: %s", got)
 	}
 	if l, ok := LeadOf(none); !ok || l.Without != 0 || l.Exact {

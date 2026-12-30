@@ -79,7 +79,7 @@ func TestReadmeHasNoHandTypedMeasurements(t *testing.T) {
 		t.Fatal(err)
 	}
 	doc := strings.ReplaceAll(string(data), "\r\n", "\n")
-	for _, name := range []string{"headline", "chart", "view", "agent-prompt", "benchmark", "hook-speed", "governor-cost", "host-capacity"} {
+	for _, name := range []string{"headline", "numbers", "chart", "view", "agent-prompt", "benchmark", "by-size", "job-times", "hook-speed", "governor-cost", "host-capacity"} {
 		begin, end := markers(name)
 		i, j := strings.Index(doc, begin), strings.Index(doc, end)
 		if i < 0 || j < i {

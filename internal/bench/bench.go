@@ -589,6 +589,8 @@ type Lead struct {
 	CrashAt int  // the smallest size at which a job was lost without the governor
 	Lost    int  // jobs lost without the governor at With agents; 0 when that size was not run without it
 	Jobs    int  // of how many
+	Done    int  // jobs that finished without the governor at With agents
+	More    int  // how much more work finished with the governor there, in percent (More); 0 when the rows do not give it
 	CageMB  int
 }
 
@@ -616,7 +618,14 @@ func LeadOf(rows []Row) (Lead, bool) {
 	}
 	for _, c := range cells {
 		if c.Arm == ArmNone && c.N == l.With && c.Failed > 0 {
-			l.Lost, l.Jobs = c.Failed, c.Jobs
+			l.Lost, l.Jobs, l.Done = c.Failed, c.Jobs, c.Completed
+		}
+	}
+	// The percentage compares jobs finished, so both arms must have been
+	// given the same number of jobs at that size.
+	for _, c := range cells {
+		if c.Arm == ArmHook && c.N == l.With && l.Lost > 0 && c.Jobs == l.Jobs {
+			l.More = More(c.Completed, l.Done)
 		}
 	}
 	return l, true
@@ -638,10 +647,12 @@ func Percent(part, whole int) int {
 	return p
 }
 
-// Headline is the benchmark in one line, for the top of the README. Its bold
-// part gives counts as they were counted (agents, crashed jobs) and no ratio
-// worked out from them. It is empty when the rows do not show the governed
-// arm ahead (LeadOf).
+// Headline is the benchmark in one line, for the top of the README. When the
+// rows give it, its bold part is how much more work finished with the
+// governor at the largest size it keeps clean (the owner asked for the
+// percentage, twice), and the two counts it is worked out from follow at
+// once. Otherwise the bold part gives the counts alone. It is empty when the
+// rows do not show the governed arm ahead (LeadOf).
 func Headline(rows []Row) string {
 	l, ok := LeadOf(rows)
 	if !ok {
@@ -650,7 +661,20 @@ func Headline(rows []Row) string {
 	cells := Cells(rows)
 	none, hook := l.Clean, l.With
 	var b strings.Builder
-	if l.Without == 0 {
+	if l.More > 0 {
+		fmt.Fprintf(&b, "**%d%% more work finished on the same memory.** With %d pretend agents in a %s box, %d of %d heavy jobs finished with the governor and %d of %d without it; the other %d crashed (%d%%).",
+			l.More, hook, gb(l.CageMB), l.Jobs, l.Jobs, l.Done, l.Jobs, l.Lost, Percent(l.Lost, l.Jobs))
+		switch {
+		case l.Without == 0:
+			fmt.Fprintf(&b, " Without the governor jobs already crash at %d agents.", l.CrashAt)
+		case l.Exact:
+			fmt.Fprintf(&b, " Without the governor %d %s the most that finish every job; with it, %d do.",
+				l.Without, map[bool]string{true: "agent is", false: "agents are"}[l.Without == 1], hook)
+		default:
+			fmt.Fprintf(&b, " Without the governor every job finishes at %d %s and jobs crash at %d; the sizes in between were not run, so they are counted as if they had passed. With it every job finishes at %d.",
+				none, map[bool]string{true: "agent", false: "agents"}[none == 1], l.CrashAt, hook)
+		}
+	} else if l.Without == 0 {
 		fmt.Fprintf(&b, "**%d agents with no crashed job, where jobs already crash at %d without it.**", hook, l.CrashAt)
 	} else {
 		against := strconv.Itoa(l.Without)
@@ -671,8 +695,8 @@ func Headline(rows []Row) string {
 				gb(l.CageMB), none, map[bool]string{true: "agent", false: "agents"}[none == 1], l.CrashAt, hook)
 		}
 	}
-	// What the same swarm loses without it.
-	if l.Lost > 0 {
+	// What the same swarm loses without it (the percentage line has said it).
+	if l.Lost > 0 && l.More == 0 {
 		fmt.Fprintf(&b, " Without it, at %d agents, %d of %d jobs crashed (%d%%).", hook, l.Lost, l.Jobs, Percent(l.Lost, l.Jobs))
 	}
 	// And the price, where both can be compared.
@@ -690,7 +714,7 @@ func Headline(rows []Row) string {
 			fmt.Fprintf(&b, " At %d agents, where nothing crashes either way, the governed run took %.0f s against %.0f s.", both, th, tn)
 		}
 	}
-	b.WriteString(" Simulated agents in a memory cage, on one machine: [the whole table](#benchmark).\n")
+	b.WriteString(" Simulated agents in a memory cage, on one machine: [every number](#benchmark).\n")
 	return b.String()
 }
 

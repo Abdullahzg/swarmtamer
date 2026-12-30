@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="banner-title banner-desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title id="banner-title">swarmtamer: run more AI coding agents on one PC without the freeze</title>
-<desc id="banner-desc">A small background governor for swarms of AI coding agents. It shows what every agent is using, queues heavy commands, and keeps memory out of the red. In a 3.25 GB memory cage, the most agents that finish every job: 3 with no governor, 12 with swarmtamer. At 12 agents, 127 of 144 jobs crashed with no governor and none with it. Simulated agents, on one machine.</desc>
+<desc id="banner-desc">A small background governor for swarms of AI coding agents. It shows what every agent is using, queues heavy commands, and keeps memory out of the red. In a 3.25 GB memory cage, the most agents that finish every job: 3 with no governor, 12 with swarmtamer. At 12 agents, 127 of 144 jobs crashed with no governor and none with it. That is 747% more work finished: 144 jobs against 17. Simulated agents, on one machine.</desc>
 <rect x="0.5" y="0.5" width="1279" height="359" rx="16" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
 <path d="M92,70 L118,85 V115 L92,130 L66,115 V85 Z" fill="none" stroke="#efefef" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="80" cy="100" r="4" fill="#338ced"/>
@@ -32,7 +32,8 @@
 <circle data-arm="hook" cx="1135.0" cy="154" r="7.8" fill="#338ced"/>
 <circle data-arm="hook" cx="1158.3" cy="154" r="7.8" fill="#338ced"/>
 <text data-count="hook" x="1180.0" y="154" dy="0.35em" font-size="20" font-weight="700" fill="#efefef">12</text>
-<text x="728" y="228" font-size="36" font-weight="700" fill="#efefef">12 agents instead of 3</text>
-<text x="728" y="264" font-size="22" font-weight="600" fill="#efefef">0 crashed jobs instead of 127</text>
+<text x="728" y="226" font-size="36" font-weight="700" fill="#efefef">747% more work finished</text>
+<text x="728" y="258" font-size="19" font-weight="600" fill="#efefef">12 agents instead of 3</text>
+<text x="728" y="284" font-size="19" font-weight="600" fill="#efefef">0 crashed jobs instead of 127</text>
 <text x="728" y="318" font-size="13" fill="#9c9c9c">Simulated agents in a 3.25 GB memory cage, on one machine.</text>
 </svg>

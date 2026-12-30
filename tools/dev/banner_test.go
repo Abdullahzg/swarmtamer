@@ -42,6 +42,8 @@ func TestBannerIsDrawnFromTheRows(t *testing.T) {
 		`<svg xmlns="http://www.w3.org/2000/svg"`,
 		">swarmtamer</text>",
 		">Run more AI coding agents on one PC</text>",
+		">700% more work finished</text>", // 144 jobs against 18
+		"That is 700% more work finished: 144 jobs against 18.",
 		">12 agents instead of 3</text>",
 		">0 crashed jobs instead of 126</text>",
 		">Simulated agents in a 3.25 GB memory cage, on one machine.</text>",
@@ -78,7 +80,7 @@ func TestBannerIsDrawnFromTheRows(t *testing.T) {
 		if !strings.Contains(svg, ">swarmtamer</text>") {
 			t.Errorf("%s: the banner has no name", name)
 		}
-		for _, not := range []string{"data-arm=", "instead of", "Simulated", "crashed"} {
+		for _, not := range []string{"data-arm=", "instead of", "Simulated", "crashed", "% more"} {
 			if strings.Contains(svg, not) {
 				t.Errorf("%s: the banner holds %q", name, not)
 			}
@@ -99,7 +101,7 @@ func TestBannerIsDrawnFromTheRows(t *testing.T) {
 	if !strings.Contains(svg, `data-count="hook" x="1180.0"`) || !strings.Contains(svg, `r="2.3"`) {
 		t.Errorf("40 dots do not end where the row ends:\n%s", svg)
 	}
-	if strings.Contains(svg, "crashed jobs instead of") {
+	if strings.Contains(svg, "crashed jobs instead of") || strings.Contains(svg, "% more") {
 		t.Error("40 agents were never run without the governor, and the banner counts jobs lost there")
 	}
 }

@@ -53,6 +53,9 @@ func bannerSVG(rows []bench.Row) string {
 		if lead.Lost > 0 {
 			desc += fmt.Sprintf(" At %d agents, %d of %d jobs crashed with no governor and none with it.", lead.With, lead.Lost, lead.Jobs)
 		}
+		if lead.More > 0 {
+			desc += fmt.Sprintf(" That is %d%% more work finished: %d jobs against %d.", lead.More, lead.Jobs, lead.Done)
+		}
 		desc += " Simulated agents, on one machine."
 	}
 
@@ -91,9 +94,16 @@ func bannerSVG(rows []bench.Row) string {
 		}
 		row(118, "No governor", bench.ArmNone, bannerNone, lead.Without)
 		row(154, "With swarmtamer", bench.ArmHook, bannerHook, lead.With)
-		fmt.Fprintf(&b, `<text x="%d" y="228" font-size="36" font-weight="700" fill="%s">%d agents instead of %d</text>`+"\n", rightX, bannerInk, lead.With, lead.Without)
-		if lead.Lost > 0 {
-			fmt.Fprintf(&b, `<text x="%d" y="264" font-size="22" font-weight="600" fill="%s">0 crashed jobs instead of %d</text>`+"\n", rightX, bannerInk, lead.Lost)
+		if lead.More > 0 {
+			// The percentage first, then the counts it stands on.
+			fmt.Fprintf(&b, `<text x="%d" y="226" font-size="36" font-weight="700" fill="%s">%d%% more work finished</text>`+"\n", rightX, bannerInk, lead.More)
+			fmt.Fprintf(&b, `<text x="%d" y="258" font-size="19" font-weight="600" fill="%s">%d agents instead of %d</text>`+"\n", rightX, bannerInk, lead.With, lead.Without)
+			fmt.Fprintf(&b, `<text x="%d" y="284" font-size="19" font-weight="600" fill="%s">0 crashed jobs instead of %d</text>`+"\n", rightX, bannerInk, lead.Lost)
+		} else {
+			fmt.Fprintf(&b, `<text x="%d" y="228" font-size="36" font-weight="700" fill="%s">%d agents instead of %d</text>`+"\n", rightX, bannerInk, lead.With, lead.Without)
+			if lead.Lost > 0 {
+				fmt.Fprintf(&b, `<text x="%d" y="264" font-size="22" font-weight="600" fill="%s">0 crashed jobs instead of %d</text>`+"\n", rightX, bannerInk, lead.Lost)
+			}
 		}
 		fmt.Fprintf(&b, `<text x="%d" y="318" font-size="13" fill="%s">Simulated agents in a %s memory cage, on one machine.</text>`+"\n", rightX, bannerInk2, cageSize(lead.CageMB))
 	}
