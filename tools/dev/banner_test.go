@@ -3,10 +3,13 @@ package main
 import (
 	"encoding/xml"
 	"io"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/Abdullahzg/swarmtamer/internal/bench"
+	"github.com/Abdullahzg/swarmtamer/internal/brand"
 )
 
 func wellFormed(t *testing.T, svg string) {
@@ -41,7 +44,10 @@ func TestBannerIsDrawnFromTheRows(t *testing.T) {
 	for _, want := range []string{
 		`<svg xmlns="http://www.w3.org/2000/svg"`,
 		">swarmtamer</text>",
+		`<title id="banner-title">swarmtamer: run more AI coding agents on one PC without freezing it</title>`,
 		">Run more AI coding agents on one PC</text>",
+		">without freezing it.</text>",
+		">Swarm without filling up your RAM.</text>",
 		">700% more work finished</text>", // 144 jobs against 18
 		"That is 700% more work finished: 144 jobs against 18.",
 		">12 agents instead of 3</text>",
@@ -103,5 +109,36 @@ func TestBannerIsDrawnFromTheRows(t *testing.T) {
 	}
 	if strings.Contains(svg, "crashed jobs instead of") || strings.Contains(svg, "% more") {
 		t.Error("40 agents were never run without the governor, and the banner counts jobs lost there")
+	}
+}
+
+// The tagline is written in one place, the program (internal/brand), and the
+// banner, the README and the plugin listing say the same words.
+func TestTheTaglineIsTheSameEverywhere(t *testing.T) {
+	root, err := repoRoot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain := strings.ToLower(brand.Tagline[:1]) + strings.TrimSuffix(brand.Tagline[1:], ".")
+	if want := brand.Name + ": " + plain; bannerAlt != want {
+		t.Errorf("the banner's text is %q, the program says %q", bannerAlt, want)
+	}
+	for file, wants := range map[string][]string{
+		"README.md":                       {`alt="` + bannerAlt + `"`, strings.TrimSuffix(brand.Promise, ".")},
+		".claude-plugin/marketplace.json": {brand.Name + ": " + plain + ". " + brand.Promise},
+		"docs/banner.svg":                 {bannerAlt, ">" + brand.Promise + "<"},
+	} {
+		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(file)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, want := range wants {
+			if !strings.Contains(string(data), want) {
+				t.Errorf("%s does not hold %q", file, want)
+			}
+		}
+		if strings.Contains(string(data), "without the freeze") {
+			t.Errorf("%s still holds the old tagline", file)
+		}
 	}
 }

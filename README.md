@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="swarmtamer: run more AI coding agents on one PC without the freeze" width="100%">
+  <img src="docs/banner.svg" alt="swarmtamer: run more AI coding agents on one PC without freezing it" width="100%">
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
   <a href="#faq">FAQ</a>
 </p>
 
-**swarmtamer** is a small background governor for swarms of AI coding agents. It shows what every agent on the machine is using, runs heavy commands side by side as far as memory allows, makes the rest wait their turn, and keeps memory out of the red. It works with Claude Code by itself, and with any other agent tool through one wrapper command.
+**swarmtamer** is a small background governor for swarms of AI coding agents. **Swarm without filling up your RAM:** it shows what every agent on the machine is using, runs heavy commands side by side as far as memory allows, makes the rest wait their turn, and keeps memory out of the red. It works with Claude Code by itself, and with any other agent tool through one wrapper command.
 
 <!-- generated:headline:begin -->
 **747% more work finished on the same memory.** With 12 pretend agents in a 3.25 GB box, 144 of 144 heavy jobs finished with the governor and 17 of 144 without it; the other 127 crashed (88%). Without the governor 3 agents are the most that finish every job; with it, 12 do. At 3 agents, where nothing crashes either way, the governed run took 54 s against 34 s. Simulated agents in a memory cage, on one machine: [every number](#benchmark).

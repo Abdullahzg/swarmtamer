@@ -185,7 +185,7 @@ func task(root, t string, args []string) int {
 			return 1
 		}
 		return 0
-	case "readme":
+	case "readme", "social":
 		// Rewrites the generated parts of README.md (sample view, benchmark,
 		// hook speed) from the recorded files.
 		return taskReadme(root)

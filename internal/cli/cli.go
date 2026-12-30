@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"sort"
+	"strings"
 
 	"github.com/Abdullahzg/swarmtamer/internal/brand"
 )
@@ -49,12 +50,12 @@ func RunEnv(e *Env, args []string) int {
 	// that died left frozen.
 	recoverFrozen()
 	if len(args) == 0 {
-		usage(e.Stdout)
+		usage(e.Stdout, banner(e))
 		return 0
 	}
 	switch args[0] {
 	case "-h", "--help", "help":
-		usage(e.Stdout)
+		usage(e.Stdout, banner(e))
 		return 0
 	case "-v", "--version", "version":
 		fmt.Fprintf(e.Stdout, "%s %s\n", brand.Name, brand.Version)
@@ -63,14 +64,21 @@ func RunEnv(e *Env, args []string) int {
 	c := find(args[0])
 	if c == nil {
 		fmt.Fprintf(e.Stderr, "%s: unknown command %q\n\n", brand.Name, args[0])
-		usage(e.Stderr)
+		usage(e.Stderr, "")
 		return 2
 	}
 	return c.run(e, args[1:])
 }
 
-func usage(w io.Writer) {
-	fmt.Fprintf(w, "%s %s: run more AI agents on one PC without the freeze.\n\nUsage: %s <command> [options]\n\nCommands:\n", brand.Name, brand.Version, brand.Name)
+// usage prints the help. logo is the start banner, or "" where there is no
+// person at a terminal to show it to; then one plain line says the same.
+func usage(w io.Writer, logo string) {
+	if logo != "" {
+		fmt.Fprint(w, logo)
+	} else {
+		fmt.Fprintf(w, "%s %s: %s%s\n\n", brand.Name, brand.Version, strings.ToLower(brand.Tagline[:1]), brand.Tagline[1:])
+	}
+	fmt.Fprintf(w, "Usage: %s <command> [options]\n\nCommands:\n", brand.Name)
 	cs := append([]command{}, commands...)
 	sort.SliceStable(cs, func(i, j int) bool { return cs[i].name < cs[j].name })
 	for _, c := range cs {

@@ -14,6 +14,10 @@ const (
 	Version = "0.1.0"
 	// SchemaVersion of the JSON snapshot (View F).
 	SchemaVersion = 1
+	// Tagline says in one line what the program is for.
+	Tagline = "Run more AI coding agents on one PC without freezing it."
+	// Promise is the line under the tagline.
+	Promise = "Swarm without filling up your RAM."
 )
 
 // Title is the upper-case banner shown in views.

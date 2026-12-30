@@ -400,6 +400,9 @@ func taskReadme(root string) int {
 	if err == nil {
 		err = writeBanner(root, rows)
 	}
+	if err == nil {
+		err = writeSocial(root, rows)
+	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "readme:", err)
 		return 1

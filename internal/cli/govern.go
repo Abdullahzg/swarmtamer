@@ -96,6 +96,7 @@ func cmdUp(e *Env, args []string) int {
 		fmt.Fprintf(e.Stderr, "%s: the governor did not start. See %s\n", brand.Name, paths.File("daemon.log"))
 		return 1
 	}
+	fmt.Fprint(e.Stdout, banner(e))
 	fmt.Fprintf(e.Stdout, "The governor is running (pid %d). Watch it with: %s top\n", c.Endpoint.PID, brand.Name)
 	return 0
 }

@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/Abdullahzg/swarmtamer/internal/bench"
+	"github.com/Abdullahzg/swarmtamer/internal/brand"
 )
 
 // The banner at the top of the README: the name, what the tool is for, and,
@@ -19,7 +20,7 @@ import (
 
 // bannerAlt is the banner's text for a reader who does not see it. It holds
 // no figure: those are in the headline right under the banner.
-const bannerAlt = "swarmtamer: run more AI coding agents on one PC without the freeze"
+const bannerAlt = "swarmtamer: run more AI coding agents on one PC without freezing it"
 
 // The banner is a dark card of its own, so it reads the same on a light page
 // and on a dark one. The two dot colours are the chart's two hues at the
@@ -47,7 +48,7 @@ func bannerSVG(rows []bench.Row) string {
 	lead, ok := bench.LeadOf(rows)
 	figures := ok && lead.Exact
 
-	desc := "A small background governor for swarms of AI coding agents. It shows what every agent is using, queues heavy commands, and keeps memory out of the red."
+	desc := "A small background governor for swarms of AI coding agents. Swarm without filling up your RAM: it shows what every agent is using, makes heavy commands wait their turn, and keeps memory out of the red."
 	if figures {
 		desc += fmt.Sprintf(" In a %s memory cage, the most agents that finish every job: %d with no governor, %d with swarmtamer.", cageSize(lead.CageMB), lead.Without, lead.With)
 		if lead.Lost > 0 {
@@ -72,10 +73,12 @@ func bannerSVG(rows []bench.Row) string {
 		fmt.Fprintf(&b, `<circle cx="%d" cy="100" r="4" fill="%s"/>`+"\n", x, bannerHook)
 	}
 	fmt.Fprintf(&b, `<text x="134" y="118" font-size="52" font-weight="700" letter-spacing="-1" fill="%s">swarmtamer</text>`+"\n", bannerInk)
-	fmt.Fprintf(&b, `<text x="%d" y="186" font-size="28" font-weight="600" fill="%s">Run more AI coding agents on one PC</text>`+"\n", leftX, bannerInk)
-	fmt.Fprintf(&b, `<text x="%d" y="222" font-size="28" font-weight="600" fill="%s">without the freeze.</text>`+"\n", leftX, bannerInk)
-	fmt.Fprintf(&b, `<text x="%d" y="276" font-size="16" fill="%s">Shows what every agent is using. Queues heavy commands.</text>`+"\n", leftX, bannerInk2)
-	fmt.Fprintf(&b, `<text x="%d" y="300" font-size="16" fill="%s">Keeps memory out of the red.</text>`+"\n", leftX, bannerInk2)
+	// The tagline on two lines, the promise under it: the program's own words.
+	head, tail, _ := strings.Cut(brand.Tagline, " without ")
+	fmt.Fprintf(&b, `<text x="%d" y="186" font-size="28" font-weight="600" fill="%s">%s</text>`+"\n", leftX, bannerInk, xmlText.Replace(head))
+	fmt.Fprintf(&b, `<text x="%d" y="222" font-size="28" font-weight="600" fill="%s">without %s</text>`+"\n", leftX, bannerInk, xmlText.Replace(tail))
+	fmt.Fprintf(&b, `<text x="%d" y="268" font-size="20" font-weight="600" fill="%s">%s</text>`+"\n", leftX, bannerInk, xmlText.Replace(brand.Promise))
+	fmt.Fprintf(&b, `<text x="%d" y="300" font-size="16" fill="%s">Shows what every agent is using. Heavy commands wait their turn.</text>`+"\n", leftX, bannerInk2)
 
 	if figures {
 		fmt.Fprintf(&b, `<line x1="692" y1="56" x2="692" y2="304" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>`+"\n")

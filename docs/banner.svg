@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="banner-title banner-desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-<title id="banner-title">swarmtamer: run more AI coding agents on one PC without the freeze</title>
-<desc id="banner-desc">A small background governor for swarms of AI coding agents. It shows what every agent is using, queues heavy commands, and keeps memory out of the red. In a 3.25 GB memory cage, the most agents that finish every job: 3 with no governor, 12 with swarmtamer. At 12 agents, 127 of 144 jobs crashed with no governor and none with it. That is 747% more work finished: 144 jobs against 17. Simulated agents, on one machine.</desc>
+<title id="banner-title">swarmtamer: run more AI coding agents on one PC without freezing it</title>
+<desc id="banner-desc">A small background governor for swarms of AI coding agents. Swarm without filling up your RAM: it shows what every agent is using, makes heavy commands wait their turn, and keeps memory out of the red. In a 3.25 GB memory cage, the most agents that finish every job: 3 with no governor, 12 with swarmtamer. At 12 agents, 127 of 144 jobs crashed with no governor and none with it. That is 747% more work finished: 144 jobs against 17. Simulated agents, on one machine.</desc>
 <rect x="0.5" y="0.5" width="1279" height="359" rx="16" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
 <path d="M92,70 L118,85 V115 L92,130 L66,115 V85 Z" fill="none" stroke="#efefef" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="80" cy="100" r="4" fill="#338ced"/>
@@ -8,9 +8,9 @@
 <circle cx="104" cy="100" r="4" fill="#338ced"/>
 <text x="134" y="118" font-size="52" font-weight="700" letter-spacing="-1" fill="#efefef">swarmtamer</text>
 <text x="64" y="186" font-size="28" font-weight="600" fill="#efefef">Run more AI coding agents on one PC</text>
-<text x="64" y="222" font-size="28" font-weight="600" fill="#efefef">without the freeze.</text>
-<text x="64" y="276" font-size="16" fill="#9c9c9c">Shows what every agent is using. Queues heavy commands.</text>
-<text x="64" y="300" font-size="16" fill="#9c9c9c">Keeps memory out of the red.</text>
+<text x="64" y="222" font-size="28" font-weight="600" fill="#efefef">without freezing it.</text>
+<text x="64" y="268" font-size="20" font-weight="600" fill="#efefef">Swarm without filling up your RAM.</text>
+<text x="64" y="300" font-size="16" fill="#9c9c9c">Shows what every agent is using. Heavy commands wait their turn.</text>
 <line x1="692" y1="56" x2="692" y2="304" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
 <text x="728" y="78" font-size="12" font-weight="600" letter-spacing="1.2" fill="#9c9c9c">MOST AGENTS THAT FINISH EVERY JOB</text>
 <text x="728" y="118" dy="0.35em" font-size="16" fill="#9c9c9c">No governor</text>

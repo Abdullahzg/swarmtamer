@@ -1,6 +1,8 @@
 package cli
 
 import (
+	"fmt"
+
 	"github.com/Abdullahzg/swarmtamer/internal/demo"
 	"github.com/Abdullahzg/swarmtamer/internal/rig"
 	"github.com/Abdullahzg/swarmtamer/internal/sim"
@@ -26,6 +28,9 @@ func cmdDemo(e *Env, args []string) int {
 	asJSON := fs.Bool("json", false, "print the result as JSON")
 	if fs.Parse(args) != nil {
 		return 2
+	}
+	if !*asJSON {
+		fmt.Fprint(e.Stdout, banner(e))
 	}
 	return demo.Run(demo.Options{Agents: *agents, Compare: !*quick, JSON: *asJSON, Stdout: e.Stdout, Stderr: e.Stderr})
 }
