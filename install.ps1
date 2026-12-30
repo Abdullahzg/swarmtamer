@@ -69,6 +69,24 @@ function Find-Archive([string]$checksums, [string]$arch) {
     throw "The release has no Windows $arch build listed in checksums.txt."
 }
 
+# Get-Sha256 is the SHA-256 of a file, in lower-case hex. It uses .NET and
+# not Get-FileHash: Windows PowerShell loses that command when it is started
+# by a program that runs under PowerShell 7 (an agent tool opened from a
+# PowerShell 7 terminal, for one), because it inherits the newer module
+# folders and they hide its own. The unpacking below uses .NET for the same
+# reason.
+function Get-Sha256([string]$path) {
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $stream = [System.IO.File]::OpenRead($path)
+    try {
+        return ([BitConverter]::ToString($sha.ComputeHash($stream)) -replace "-", "").ToLower()
+    }
+    finally {
+        $stream.Dispose()
+        $sha.Dispose()
+    }
+}
+
 function Install-Main {
     $arch = Get-Arch
     if (-not $InstallDir) { $InstallDir = Join-Path $env:LOCALAPPDATA "Programs\$Name" }
@@ -96,7 +114,7 @@ function Install-Main {
         }
 
         # 2. Nothing is unpacked or run before the checksum matches.
-        $got = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLower()
+        $got = Get-Sha256 $zip
         if ($got -ne $found.Sum) {
             throw "$($found.File) does not match its published checksum. Nothing was installed.`n  expected $($found.Sum)`n  got      $got"
         }
@@ -106,7 +124,8 @@ function Install-Main {
         #    governor, a hook) cannot be overwritten on Windows but can be
         #    renamed, so the old one is moved aside first.
         $unpacked = Join-Path $work "x"
-        Expand-Archive -Path $zip -DestinationPath $unpacked -Force
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        [System.IO.Compression.ZipFile]::ExtractToDirectory($zip, $unpacked)
         $new = Join-Path $unpacked "$Name.exe"
         if (-not (Test-Path $new)) { throw "The archive does not contain $Name.exe." }
         New-Item -ItemType Directory -Force $InstallDir | Out-Null

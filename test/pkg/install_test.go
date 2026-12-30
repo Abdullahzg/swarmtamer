@@ -11,6 +11,8 @@ package pkg
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -251,6 +253,87 @@ func TestInstallPs1FromALocalFolder(t *testing.T) {
 	}
 	if after := userPath(t); after != before {
 		t.Fatalf("THE REAL USER PATH CHANGED during the test.\nbefore: %s\nafter:  %s", before, after)
+	}
+}
+
+// Windows PowerShell that is started by a program which itself runs under
+// PowerShell 7 inherits PowerShell 7's module folders. Their copy of the
+// Utility module hides Windows PowerShell's own, and with it Get-FileHash,
+// which there is a script function of that module: "The term 'Get-FileHash'
+// is not recognized". An agent tool started from a PowerShell 7 terminal is
+// such a program, and so is the test job on GitHub, where this was found.
+// The installer must not need anything those folders can hide.
+func TestInstallPs1WhenStartedFromInsidePowerShell7(t *testing.T) {
+	if !windows {
+		t.Skip("install.ps1 is the Windows installer")
+	}
+	rel := dist(t)
+	s := newScratch(t)
+
+	// A stand-in for PowerShell 7's module folder: the same module names,
+	// marked for the newer edition, as that folder has them.
+	newer := filepath.Join(t.TempDir(), "PowerShell", "7", "Modules")
+	for name, body := range map[string]string{
+		"Microsoft.PowerShell.Utility": `@{
+GUID = "1DA87E53-152B-403E-98DC-74D7B4D63D59"
+ModuleVersion = "7.0.0.0"
+CompatiblePSEditions = @("Core")
+PowerShellVersion = "3.0"
+CmdletsToExport = @("Get-FileHash", "Write-Host", "Invoke-WebRequest", "Add-Type")
+FunctionsToExport = @()
+NestedModules = @("Microsoft.PowerShell.Commands.Utility.dll")
+}
+`,
+		"Microsoft.PowerShell.Archive": `@{
+GUID = "eb74e8da-9ae2-482a-a648-e96550fb8733"
+ModuleVersion = "7.0.0.0"
+CompatiblePSEditions = @("Core")
+PowerShellVersion = "7.0"
+FunctionsToExport = @("Expand-Archive", "Compress-Archive")
+RootModule = "Microsoft.PowerShell.Archive.psm1"
+}
+`,
+	} {
+		dir := filepath.Join(newer, name)
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name+".psd1"), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	env := []string{"PSModulePath=" + newer + ";" + os.Getenv("PSModulePath")}
+
+	// The stand-in must do what the real folder does, or this proves nothing.
+	out, _ := s.run(env, "powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+		"[bool](Get-Command Get-FileHash -ErrorAction SilentlyContinue)")
+	if strings.TrimSpace(out) != "False" {
+		t.Fatalf("Get-FileHash is still there with the newer module folder first (%q): the stand-in does not hide it", strings.TrimSpace(out))
+	}
+
+	// The installer's own checksum is the checksum everyone else computes.
+	zip := filepath.Join(rel, "swarmtamer_"+brand.Version+"_windows_amd64.zip")
+	want := sha256.Sum256([]byte(read(t, zip)))
+	out, code := s.run(env, "powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command",
+		"$env:SWARMTAMER_INSTALL_LIB = '1'; . .\\install.ps1; Get-Sha256 '"+zip+"'")
+	if code != 0 || strings.TrimSpace(out) != hex.EncodeToString(want[:]) {
+		t.Errorf("Get-Sha256: exit %d, got %q, want %s", code, strings.TrimSpace(out), hex.EncodeToString(want[:]))
+	}
+
+	a := []string{"-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "install.ps1"}
+	out, code = s.run(env, "powershell.exe", append(a, "-FromDir", rel, "-InstallDir", s.inst, "-NoPath", "-NoSetup")...)
+	if code != 0 || !strings.Contains(out, "Checksum OK: swarmtamer_"+brand.Version+"_windows_amd64.zip") || !strings.Contains(out, "Installed swarmtamer "+brand.Version) {
+		t.Fatalf("install.ps1 started the way a program under PowerShell 7 starts it: exit %d\n%s", code, out)
+	}
+	if v, code := s.run(nil, filepath.Join(s.inst, "swarmtamer.exe"), "version"); code != 0 || strings.TrimSpace(v) != "swarmtamer "+brand.Version {
+		t.Errorf("the installed program: exit %d, %q", code, v)
+	}
+
+	// The checksum is still a real check there: a changed archive is refused.
+	other := filepath.Join(t.TempDir(), "inst2")
+	out, code = s.run(env, "powershell.exe", append(a, "-FromDir", tampered(t, "_windows_amd64.zip"), "-InstallDir", other, "-NoPath", "-NoSetup")...)
+	if code == 0 || !strings.Contains(out, "does not match its published checksum. Nothing was installed.") || exists(other) {
+		t.Errorf("a changed archive must be refused there too: exit %d\n%s", code, out)
 	}
 }
 
