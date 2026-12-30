@@ -86,7 +86,17 @@ func TestOverlayPageCountsAsSomeoneWatching(t *testing.T) {
 		t.Fatal(err)
 	}
 	time.Sleep(3200 * time.Millisecond) // the last request for the state is forgotten; the page has been noticed
-	walks, glances := looksIn(r, 4200*time.Millisecond)
+	// A window that reads wrong is taken again, up to three in all: a machine
+	// that stalls (a shared test machine did: 2 looks of any kind in 4.2 s)
+	// reads low in one window. A governor that does not count the page reads
+	// 2 process tables and 2 memory readings in every window.
+	var walks, glances int
+	for try := 0; try < 3; try++ {
+		walks, glances = looksIn(r, 4200*time.Millisecond)
+		if walks >= 3 && walks <= 6 && glances <= 1 {
+			break
+		}
+	}
 	if walks < 3 || walks > 6 || glances > 1 {
 		t.Errorf("GREEN with the overlay page installed: %d process tables and %d memory readings in 4.2 s, want about 4 and none", walks, glances)
 	}

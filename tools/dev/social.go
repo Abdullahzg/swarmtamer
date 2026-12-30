@@ -327,7 +327,6 @@ func cardSVG(rows []bench.Row, square bool) string {
 // socialFiles is every picture of docs/social by file name.
 func socialFiles(rows []bench.Row) map[string]string {
 	return map[string]string{
-		"terminal.svg":    terminalSVG(),
 		"card-wide.svg":   cardSVG(rows, false),
 		"card-square.svg": cardSVG(rows, true),
 	}

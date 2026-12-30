@@ -53,11 +53,16 @@ func TestOneSlowLookDoesNotDecideTheStopwatchReading(t *testing.T) {
 	r.Table.SetWalkCost(120 * time.Millisecond) // the slow moment
 	time.Sleep(2300 * time.Millisecond)
 	r.Table.SetWalkCost(0) // and it has passed
-	if high := busyNow(t, r); high < 5 {
+	high := busyNow(t, r)
+	if high < 5 {
 		t.Fatalf("a 120 ms read of the processes did not show in the window after it: %.2f%%", high)
 	}
-	if low := calmest(t, r, 1.5); low <= 0 || low > 1.5 {
-		t.Errorf("calmest window after the slow moment: %.3f%%, want more than nothing and under 1.5%%", low)
+	// What is judged here is that the slow moment is gone from the calmest
+	// window, not how fast the machine is: a shared test machine read 1.99%
+	// in its calmest window with no slow moment in it. So the line is 3%, and
+	// well under the window that held the slow moment.
+	if low := calmest(t, r, 1.5); low <= 0 || low > 3 || low > high/2 {
+		t.Errorf("calmest window after the slow moment: %.3f%% (the slow one read %.2f%%), want more than nothing, under 3%% and under half the slow one", low, high)
 	}
 }
 
