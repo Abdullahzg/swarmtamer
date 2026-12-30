@@ -166,15 +166,22 @@ func TestRealProcess(t *testing.T) {
 		t.Fatal("the refused freeze is in the journal")
 	}
 
-	// Priority.
-	if p := priority(t, tk.id.PID); p != "normal" {
-		t.Fatalf("priority before: %s", p)
+	// Priority: brought down to below normal, and never raised. The test's
+	// own priority is what the ticker starts with, and that is not always
+	// normal: GitHub's Windows machines run everything at below normal.
+	want := "below normal"
+	switch before := priority(t, tk.id.PID); before {
+	case "normal", "below normal":
+	case "idle":
+		want = "idle"
+	default:
+		t.Fatalf("priority before: %s", before)
 	}
 	if err := a.Lower(tk.id); err != nil {
 		t.Fatalf("lower: %v", err)
 	}
-	if p := priority(t, tk.id.PID); p != "below normal" {
-		t.Fatalf("priority after lowering: %s, want below normal", p)
+	if p := priority(t, tk.id.PID); p != want {
+		t.Fatalf("priority after lowering: %s, want %s", p, want)
 	}
 
 	// Freeze: journal on disk, and the process stops.

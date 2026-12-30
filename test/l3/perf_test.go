@@ -13,6 +13,7 @@ import (
 
 	"github.com/Abdullahzg/swarmtamer/internal/brand"
 	"github.com/Abdullahzg/swarmtamer/internal/rig"
+	"github.com/Abdullahzg/swarmtamer/internal/sample"
 	"github.com/Abdullahzg/swarmtamer/internal/state"
 )
 
@@ -196,15 +197,22 @@ func TestGovernorCostOnRealMemoryReadings(t *testing.T) {
 	env := append(s.Env(), brand.Env("SCOPE_ROOT")+"="+itoa(os.Getpid()))
 	t.Cleanup(func() { stopGovernor(t, s, env) })
 	var rows []costRow
+	// The lines are set so that the level does not depend on how full the
+	// machine happens to be: free memory is always above 3 MB, and always
+	// below all the memory the machine has. (A fixed 14,000 MB was not above
+	// the 15,061 MB free on GitHub's 16 GB Linux machine.)
+	host, err := sample.New().Sample()
+	if err != nil {
+		t.Fatal(err)
+	}
+	allOfIt := fmt.Sprintf("[thresholds]\nyellow_free_mb = %d\norange_free_mb = 2\nred_free_mb = 1\n", host.Mem.Total>>20)
 	for _, c := range []struct {
 		name, lines    string
 		hz             int
 		walks, glances float64 // a second
 	}{
-		// The lines are set so that the level does not depend on how full the
-		// machine happens to be.
 		{"real readings, GREEN, nobody watching", "[thresholds]\nyellow_free_mb = 3\norange_free_mb = 2\nred_free_mb = 1\n", 1, 0.5, 0.5},
-		{"real readings, YELLOW", "[thresholds]\nyellow_free_mb = 14000\norange_free_mb = 2\nred_free_mb = 1\n", 4, 1, 3},
+		{"real readings, YELLOW", allOfIt, 4, 1, 3},
 	} {
 		runGov(t, env, s.GovExe, "", "down")
 		if err := os.WriteFile(filepath.Join(s.Home, "config.toml"), []byte("mode = \"observe\"\n"+c.lines), 0o600); err != nil {

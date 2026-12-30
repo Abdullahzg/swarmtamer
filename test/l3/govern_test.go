@@ -287,21 +287,31 @@ func TestWorkPriorityIsLoweredOnRealProcesses(t *testing.T) {
 		return true
 	})
 	t.Logf("%d work processes at lowered priority", len(work))
+	// Everything else is left where it was: at the priority this test has,
+	// which is normal unless the test itself was started lower (GitHub's
+	// Windows machines run everything at below normal).
+	base, err := priorityOf(uint32(os.Getpid()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if base != "normal" {
+		t.Logf("this test itself runs at priority %q, so that is what every process here starts with", base)
+	}
 	for _, m := range snap.Agents[0].Members {
 		if m.Cat != "root" && m.Cat != "harness" {
 			continue
 		}
-		if got, err := priorityOf(m.PID); err != nil || got != "normal" {
-			t.Errorf("%s process %d (%s) has priority %q (%v), want it left at normal", m.Cat, m.PID, m.Name, got, err)
+		if got, err := priorityOf(m.PID); err != nil || got != base {
+			t.Errorf("%s process %d (%s) has priority %q (%v), want it left at %s", m.Cat, m.PID, m.Name, got, err, base)
 		}
 	}
-	if got, err := priorityOf(uint32(snap.Daemon.PID)); err != nil || got != "normal" {
-		t.Errorf("the governor's own priority is %q (%v), want normal", got, err)
+	if got, err := priorityOf(uint32(snap.Daemon.PID)); err != nil || got != base {
+		t.Errorf("the governor's own priority is %q (%v), want %s", got, err, base)
 	}
 	if info, err := s.CageInfo(); err == nil {
 		// The cage is this test's stand-in for "whatever started the agent".
-		if got, err := priorityOf(info.PID); err != nil || got != "normal" {
-			t.Errorf("the agent's parent has priority %q (%v), want normal", got, err)
+		if got, err := priorityOf(info.PID); err != nil || got != base {
+			t.Errorf("the agent's parent has priority %q (%v), want %s", got, err, base)
 		}
 	}
 	if code, err := s.WaitCage(60 * time.Second); err != nil || code != 0 {

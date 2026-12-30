@@ -8,6 +8,7 @@ import (
 	"hash/fnv"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/Abdullahzg/swarmtamer/internal/brand"
@@ -59,7 +60,7 @@ func LoadManifest(path string) (m Manifest, damaged bool) {
 
 func (m *Manifest) find(real string) *Record {
 	for i := range m.Files {
-		if samePath(m.Files[i].Path, real) {
+		if sameFile(m.Files[i].Path, real) {
 			return &m.Files[i]
 		}
 	}
@@ -69,7 +70,7 @@ func (m *Manifest) find(real string) *Record {
 func (m *Manifest) drop(real string) {
 	var keep []Record
 	for _, r := range m.Files {
-		if !samePath(r.Path, real) {
+		if !sameFile(r.Path, real) {
 			keep = append(keep, r)
 		}
 	}
@@ -100,6 +101,30 @@ func samePath(a, b string) bool {
 
 func equalFold(a, b string) bool { return bytes.EqualFold([]byte(a), []byte(b)) }
 
+// sameFile reports whether a recorded path and a resolved one name the same
+// file. The record may hold another spelling of it (through a link, or a
+// Windows short name), so it is resolved again before it is given up on.
+func sameFile(recorded, real string) bool {
+	return samePath(recorded, real) || samePath(realPath(recorded), real)
+}
+
+// within reports whether dir is top or a folder inside it. Uninstall takes
+// away only the folders setup created, and this is what holds it to them.
+func within(dir, top string) bool {
+	if top == "" {
+		return false
+	}
+	dir, top = filepath.Clean(dir), filepath.Clean(top)
+	if samePath(dir, top) {
+		return true
+	}
+	sep := string(filepath.Separator)
+	if !strings.HasSuffix(top, sep) {
+		top += sep
+	}
+	return len(dir) > len(top) && samePath(dir[:len(top)], top)
+}
+
 // fingerprint tells whether a file is still the bytes we wrote. It is not a
 // security check, only change detection, so no cryptographic hash is needed
 // (and none is linked into the binary).
@@ -111,19 +136,28 @@ func fingerprint(b []byte) string {
 
 // realPath follows links, so a settings file that is a link into a dotfiles
 // folder is edited in place and stays a link.
+//
+// The file, and folders above it, may not exist yet. Then the deepest part
+// that does exist is resolved and the rest is kept as written, so the path
+// comes out the same before the file is created and after: the record setup
+// writes and the lookup uninstall does must agree.
 func realPath(path string) string {
 	abs, err := filepath.Abs(path)
 	if err != nil {
 		abs = path
 	}
-	if r, err := filepath.EvalSymlinks(abs); err == nil {
-		return r
+	rest := ""
+	for p := abs; ; {
+		if r, err := filepath.EvalSymlinks(p); err == nil {
+			return filepath.Join(r, rest)
+		}
+		parent := filepath.Dir(p)
+		if parent == p {
+			return abs
+		}
+		rest = filepath.Join(filepath.Base(p), rest)
+		p = parent
 	}
-	// The file may not exist yet: resolve the directory instead.
-	if d, err := filepath.EvalSymlinks(filepath.Dir(abs)); err == nil {
-		return filepath.Join(d, filepath.Base(abs))
-	}
-	return abs
 }
 
 func readIfThere(path string) (data []byte, existed bool, err error) {
@@ -342,7 +376,9 @@ func PlanUninstall(path string, m Manifest) Removal {
 	rec := m.find(r.Real)
 	if rec != nil {
 		r.Backups = append([]string{}, rec.Backups...)
-		r.madeDir = rec.MadeDir
+		if rec.MadeDir != "" {
+			r.madeDir = realPath(rec.MadeDir) // the same spelling as r.Real
+		}
 		r.Tool = rec.Tool
 	}
 	cur, existed, err := readIfThere(r.Real)
@@ -398,11 +434,9 @@ func Uninstall(r Removal, manifestPath string) error {
 				return err
 			}
 			// Take away the directories we created, if nothing else moved in.
-			if r.madeDir != "" {
-				for d := filepath.Dir(r.Real); len(d) >= len(r.madeDir); d = filepath.Dir(d) {
-					if os.Remove(d) != nil || filepath.Dir(d) == d {
-						break
-					}
+			for d := filepath.Dir(r.Real); within(d, r.madeDir); d = filepath.Dir(d) {
+				if os.Remove(d) != nil || filepath.Dir(d) == d {
+					break
 				}
 			}
 		} else {

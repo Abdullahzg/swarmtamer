@@ -271,10 +271,16 @@ func TestSetupForOneProject(t *testing.T) {
 	if s.read(s.settings) != mySettings {
 		t.Errorf("setup --project touched the user settings")
 	}
-	// Uninstall finds the project file from its record, with no flag.
+	// Uninstall finds the project file from its record, with no flag, and
+	// names it by its real path: the temp folder can be a link (macOS) or a
+	// short name (C:\Users\RUNNER~1 on GitHub's Windows machines).
+	realLocal, err := filepath.EvalSymlinks(local)
+	if err != nil {
+		t.Fatal(err)
+	}
 	code, out, _ = s.run("", "uninstall", "--yes")
-	if code != 0 || !strings.Contains(out, "Deleted "+local) {
-		t.Errorf("uninstall:\n%s", out)
+	if code != 0 || !strings.Contains(out, "Deleted "+realLocal) {
+		t.Errorf("uninstall (want %q):\n%s", "Deleted "+realLocal, out)
 	}
 	if got := ls(t, project); len(got) != 0 {
 		t.Errorf("uninstall left %v in the project", got)

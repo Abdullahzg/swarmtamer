@@ -206,13 +206,16 @@ func TestTwentyHooksAtOnceStartOneGovernor(t *testing.T) {
 		t.Errorf("a hook took %s", slowest)
 	}
 
-	ds := daemons(t, s)
-	if len(ds) != 1 {
-		for _, p := range ds {
-			t.Logf("governor pid %d: %s", p.PID, p.Cmdline)
-		}
-		t.Fatalf("%d governors are running, want exactly 1", len(ds))
-	}
+	// Each hook that found no governor started one. All but the first find
+	// the lock taken and leave at once, but on a slow machine some are still
+	// on their way out when the last hook returns (12 of them on GitHub's
+	// Windows machine). One must be left, and the log below must show that
+	// only one ever became the governor.
+	var ds []sample.Proc
+	eventually(t, 10*time.Second, "exactly one governor to be left running", func() bool {
+		ds = daemons(t, s)
+		return len(ds) == 1
+	})
 	if ep := endpoint(t, s); ep.PID != int(ds[0].PID) {
 		t.Errorf("the endpoint file names pid %d, the governor is pid %d", ep.PID, ds[0].PID)
 	}
