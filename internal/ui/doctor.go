@@ -110,7 +110,7 @@ func Doctor(s *state.Snapshot, info DoctorInfo, o Options) string {
 		if !a.Verified {
 			sig = "  [unverified signature]"
 		}
-		fmt.Fprintf(&b, "  %-2d %-16s %-22s %-8s %3d procs  %9s  %4.0f%%%s\n", a.N, displayName(a), clip(a.Where, 22), a.Kind, a.Procs, GB(a.Mem), a.CPU, sig)
+		fmt.Fprintf(&b, "  %-2d %-16s %-22s %-8s %3d procs  %9s  %4.0f%%%s\n", a.N, displayName(a), clip(a.Where, 22), a.Kind, a.Procs, GB(a.Mem), Share(a.CPU, s), sig)
 		var parts []string
 		for _, k := range []string{"harness", "job", "work", "browser", "mcp", "lsp"} {
 			c := a.Cats[k]

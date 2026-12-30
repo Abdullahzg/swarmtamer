@@ -129,7 +129,7 @@ func Build(s *state.Snapshot) View {
 				continue
 			}
 			r := Row{N: a.N, Name: a.Name, Where: folder(a.Where), State: a.State, Procs: a.Procs, Mem: ui.GB(a.Mem),
-				MemMB: int(a.Mem >> 20), CPU: float64(int(a.CPU + 0.5)), Now: clip(a.Now, maxNow), Sub: len(a.Subagents), Child: a.Parent != 0}
+				MemMB: int(a.Mem >> 20), CPU: float64(int(ui.Share(a.CPU, s) + 0.5)), Now: clip(a.Now, maxNow), Sub: len(a.Subagents), Child: a.Parent != 0}
 			if a.Label != "" && a.Label != a.Name {
 				r.Name = a.Label
 			}

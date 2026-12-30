@@ -29,24 +29,28 @@ import (
 const postRepo = "github.com/Abdullahzg/swarmtamer"
 
 // postSwarm is the made-up swarm of the terminal picture: twelve agents on a
-// 16 GB machine, three heavy commands running, four waiting their turn.
+// 16 GB machine with 12 processors, three heavy commands running, four
+// waiting their turn. CPU is counted per core here, as the collector counts
+// it (372 is 3.72 cores busy); the view shows the share of the whole machine
+// (ui.Share: 31%), so the column adds up to less than 100.
 func postSwarm() *state.Snapshot {
 	const gb = uint64(1) << 30
 	mb := func(n int) uint64 { return uint64(n) << 20 }
 	return &state.Snapshot{
 		Level: state.Yellow, Mode: "balanced", Slots: 3, Pack: 12, Running: 3, Queued: 4,
+		Host:   state.Host{NumCPU: 12},
 		Mem:    state.Mem{Total: 16 * gb, Avail: 3 * gb, UsedPct: 81, CommitPct: 68},
 		Daemon: &state.Daemon{PID: 1},
 		Agents: []state.Agent{
-			{N: 1, Name: "claude-code", Where: "~/code/shop-api", State: state.StateWorking, Procs: 14, Mem: mb(1966), CPU: 180, Now: "npm test"},
-			{N: 2, Name: "claude-code", Where: "~/code/shop-web", State: state.StateWorking, Procs: 21, Mem: mb(2263), CPU: 240, Now: "next build"},
-			{N: 3, Name: "codex", Where: "~/code/billing", State: state.StateWorking, Procs: 9, Mem: mb(1444), CPU: 95, Now: "cargo build"},
-			{N: 4, Name: "claude-code", Where: "~/code/shop-api", State: state.StateWaiting, Procs: 6, Mem: mb(532), CPU: 1, Now: "queued #1: pytest"},
-			{N: 5, Name: "cursor", Where: "~/code/docs-site", State: state.StateWaiting, Procs: 11, Mem: mb(625), CPU: 2, Now: "queued #2: vite build"},
-			{N: 6, Name: "claude-code", Where: "~/code/mobile", State: state.StateWaiting, Procs: 7, Mem: mb(492), CPU: 1, Now: "queued #3: gradle build"},
+			{N: 1, Name: "claude-code", Where: "~/code/shop-api", State: state.StateWorking, Procs: 14, Mem: mb(1966), CPU: 372, Now: "npm test"},
+			{N: 2, Name: "claude-code", Where: "~/code/shop-web", State: state.StateWorking, Procs: 21, Mem: mb(2263), CPU: 324, Now: "next build"},
+			{N: 3, Name: "codex", Where: "~/code/billing", State: state.StateWorking, Procs: 9, Mem: mb(1444), CPU: 264, Now: "cargo build"},
+			{N: 4, Name: "claude-code", Where: "~/code/shop-api", State: state.StateWaiting, Procs: 6, Mem: mb(532), CPU: 12, Now: "queued #1: pytest"},
+			{N: 5, Name: "cursor", Where: "~/code/docs-site", State: state.StateWaiting, Procs: 11, Mem: mb(625), CPU: 12, Now: "queued #2: vite build"},
+			{N: 6, Name: "claude-code", Where: "~/code/mobile", State: state.StateWaiting, Procs: 7, Mem: mb(492), CPU: 0, Now: "queued #3: gradle build"},
 			{N: 7, Name: "aider", Where: "~/code/search", State: state.StateWaiting, Procs: 4, Mem: mb(451), CPU: 0, Now: "queued #4: go test ./..."},
 			{N: 8, Name: "claude-code", Where: "~/code/auth", State: state.StateWorking, Procs: 6, Mem: mb(481), CPU: 12, Now: "git diff"},
-			{N: 9, Name: "gemini", Where: "~/code/reports", State: state.StateWorking, Procs: 5, Mem: mb(399), CPU: 8, Now: "rg TODO"},
+			{N: 9, Name: "gemini", Where: "~/code/reports", State: state.StateWorking, Procs: 5, Mem: mb(399), CPU: 24, Now: "rg TODO"},
 			{N: 10, Name: "claude-code", Where: "~/code/infra", State: state.StateIdle, Procs: 5, Mem: mb(420), CPU: 0, Now: "-"},
 			{N: 11, Name: "opencode", Where: "~/code/landing", State: state.StateIdle, Procs: 4, Mem: mb(369), CPU: 0, Now: "-"},
 			{N: 12, Name: "claude-code", Where: "~/code/shop-web", State: state.StateIdle, Procs: 5, Mem: mb(358), CPU: 0, Now: "-"},

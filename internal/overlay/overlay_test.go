@@ -217,3 +217,14 @@ func TestBuildPassesTheCeilingForMeasuredJobs(t *testing.T) {
 		t.Error("the page never looks at the ceiling, so it would show running/slots")
 	}
 }
+
+// The page counts the whole machine as 100%, like every other view: on 12
+// processors, 3.72 cores kept busy is 31%.
+func TestBuildShowsCPUAsAShareOfTheWholeMachine(t *testing.T) {
+	s := sample()
+	s.Host = state.Host{NumCPU: 12}
+	s.Agents[0].CPU = 372
+	if got := Build(s).Agents[0].CPU; got != 31 {
+		t.Errorf("372 per core on 12 processors is shown as %v, want 31", got)
+	}
+}

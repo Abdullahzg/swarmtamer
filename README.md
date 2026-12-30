@@ -43,6 +43,12 @@
 Simulated agents in a memory cage, on one machine. Every figure is worked out from [`bench/results.csv`](bench/results.csv); the sizes one by one are [further down](#every-size-in-percentages).
 <!-- generated:numbers:end -->
 
+<p align="center">
+  <img src="docs/social/terminal.svg" alt="swarmtamer in a terminal: its start banner, then the main view with every agent, where it works, its memory, its share of the processor, and what waits its turn" width="100%">
+</p>
+
+*What it looks like: `swarmtamer up`, then `swarmtamer top`. The text in this picture is printed by the real program; the swarm in it is made up, so its numbers are an illustration, not a measurement.*
+
 <!-- generated:chart:begin -->
 ![Share of heavy jobs that finished, with and without the governor, by number of agents](bench/chart.svg)
 <!-- generated:chart:end -->
@@ -136,18 +142,18 @@ swarmtamer top
 ```text
 SWARMTAMER   RAM #############--- 81%   free 3.0 GB   commit 62%   YELLOW   heavy 3 running   queued 2
  #  AGENT            WHERE             STATE         PROCS   RAM         CPU  NOW
- 1  claude-code      ~/code/shop-api   working          14   2.26 GB    180%  npm test
- 2  claude-code      ~/code/shop-web   working          21   2.82 GB    240%  next build
- 3  codex            ~/code/billing    working           9   1.70 GB     95%  cargo build
+ 1  claude-code      ~/code/shop-api   working          14   2.26 GB     31%  npm test
+ 2  claude-code      ~/code/shop-web   working          21   2.82 GB     27%  next build
+ 3  codex            ~/code/billing    working           9   1.70 GB     22%  cargo build
  4  claude-code      ~/code/shop-api   waiting slot      6   0.60 GB      1%  queued #1: pytest
- 5  cursor           ~/code/docs-site  waiting slot     11   0.96 GB      2%  queued #2: vite build
+ 5  cursor           ~/code/docs-site  waiting slot     11   0.96 GB      1%  queued #2: vite build
  6  claude-code      ~/code/infra      idle              5   0.53 GB      0%  -
  leftovers: 2 processes, 0.71 GB   (swarmtamer reap)
  room for about 1 more agent
 ```
 <!-- generated:view:end -->
 
-*The main view, `swarmtamer top`. This picture is drawn by the real program from a made-up swarm; the numbers in it are an illustration, not a measurement.*
+*The main view, `swarmtamer top`. This picture is drawn by the real program from a made-up swarm; the numbers in it are an illustration, not a measurement. The CPU column is each agent's share of the whole machine, the way Task Manager counts it, so all agents together never stand above 100%.*
 
 That is all there is to do. From now on every heavy command of every Claude Code session, and of its subagents, asks the governor before it starts.
 

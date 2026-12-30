@@ -91,14 +91,15 @@ func sampleSnapshot() *state.Snapshot {
 	mb := func(n int) uint64 { return uint64(n) << 20 }
 	return &state.Snapshot{
 		Level: state.Yellow, Mode: "balanced", Slots: 3, Pack: 12, Running: 3, Queued: 2,
+		Host:   state.Host{NumCPU: 12}, // CPU below is per core; the view shows the share of all 12
 		Mem:    state.Mem{Total: 16 * gb, Avail: 3 * gb, UsedPct: 81, CommitPct: 62},
 		Daemon: &state.Daemon{PID: 1},
 		Agents: []state.Agent{
-			{N: 1, Name: "claude-code", Where: "~/code/shop-api", State: state.StateWorking, Procs: 14, Mem: mb(2310), CPU: 180, Now: "npm test"},
-			{N: 2, Name: "claude-code", Where: "~/code/shop-web", State: state.StateWorking, Procs: 21, Mem: mb(2890), CPU: 240, Now: "next build"},
-			{N: 3, Name: "codex", Where: "~/code/billing", State: state.StateWorking, Procs: 9, Mem: mb(1740), CPU: 95, Now: "cargo build"},
-			{N: 4, Name: "claude-code", Where: "~/code/shop-api", State: state.StateWaiting, Procs: 6, Mem: mb(610), CPU: 1, Now: "queued #1: pytest"},
-			{N: 5, Name: "cursor", Where: "~/code/docs-site", State: state.StateWaiting, Procs: 11, Mem: mb(980), CPU: 2, Now: "queued #2: vite build"},
+			{N: 1, Name: "claude-code", Where: "~/code/shop-api", State: state.StateWorking, Procs: 14, Mem: mb(2310), CPU: 372, Now: "npm test"},
+			{N: 2, Name: "claude-code", Where: "~/code/shop-web", State: state.StateWorking, Procs: 21, Mem: mb(2890), CPU: 324, Now: "next build"},
+			{N: 3, Name: "codex", Where: "~/code/billing", State: state.StateWorking, Procs: 9, Mem: mb(1740), CPU: 264, Now: "cargo build"},
+			{N: 4, Name: "claude-code", Where: "~/code/shop-api", State: state.StateWaiting, Procs: 6, Mem: mb(610), CPU: 12, Now: "queued #1: pytest"},
+			{N: 5, Name: "cursor", Where: "~/code/docs-site", State: state.StateWaiting, Procs: 11, Mem: mb(980), CPU: 12, Now: "queued #2: vite build"},
 			{N: 6, Name: "claude-code", Where: "~/code/infra", State: "idle", Procs: 5, Mem: mb(540), CPU: 0, Now: "-"},
 		},
 		Leftovers:   []state.Proc{{PID: 1}, {PID: 2}},

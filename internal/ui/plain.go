@@ -60,6 +60,19 @@ func stateColor(st string) string {
 	return cDim
 }
 
+// Share turns CPU use counted against one processor core (what the collector
+// measures: 100 is one core kept busy) into the share of the whole machine,
+// the way Task Manager counts it: every core busy is 100. Every view shows
+// this, so all agents together never stand above 100%. The snapshot itself
+// (--json) keeps the count per core. A snapshot that does not say how many
+// processors the machine has is shown as it is.
+func Share(cpu float64, s *state.Snapshot) float64 {
+	if s == nil || s.Host.NumCPU < 2 {
+		return cpu
+	}
+	return cpu / float64(s.Host.NumCPU)
+}
+
 // GB formats bytes as "2.31 GB".
 func GB(b uint64) string { return fmt.Sprintf("%.2f GB", float64(b)/(1<<30)) }
 
@@ -148,7 +161,7 @@ func FleetTable(s *state.Snapshot, o Options) string {
 		}
 		line := fmt.Sprintf(" %-2d %-*s %-*s ", a.N, wName, displayName(a), wWhere, clip(a.Where, wWhere))
 		line += o.paint(stateColor(st), fmt.Sprintf("%-13s", st))
-		line += fmt.Sprintf(" %5d   %-9s %4.0f%%  %s", a.Procs, GB(a.Mem), a.CPU, a.Now)
+		line += fmt.Sprintf(" %5d   %-9s %4.0f%%  %s", a.Procs, GB(a.Mem), Share(a.CPU, s), a.Now)
 		if o.Width > 0 && !o.Color {
 			line = clip(line, o.Width)
 		}
@@ -236,7 +249,7 @@ func Tree(s *state.Snapshot, n int, o Options) string {
 	}
 	w := treeLabelWidth(longest, o)
 	for i, a := range shown {
-		b.WriteString(renderAgent(a, rows[i], w, o))
+		b.WriteString(renderAgent(a, Share(a.CPU, s), rows[i], w, o))
 	}
 	if len(s.Leftovers) > 0 {
 		fmt.Fprintf(&b, "leftovers  %d processes, %s\n", len(s.Leftovers), GB(s.LeftoverMem))
@@ -245,7 +258,7 @@ func Tree(s *state.Snapshot, n int, o Options) string {
 			if i == len(s.Leftovers)-1 {
 				branch = "`-"
 			}
-			fmt.Fprintf(&b, "   %s %-*s %9s %4.0f%%   pid %d (was %s)\n", branch, w, clip(p.Cmd, w), GB(p.Mem), p.CPU, p.PID, p.Agent)
+			fmt.Fprintf(&b, "   %s %-*s %9s %4.0f%%   pid %d (was %s)\n", branch, w, clip(p.Cmd, w), GB(p.Mem), Share(p.CPU, s), p.PID, p.Agent)
 		}
 	}
 	return b.String()
@@ -288,7 +301,7 @@ func AgentTree(a state.Agent, s *state.Snapshot, o Options) string {
 	for _, r := range rows {
 		longest = max(longest, r.want())
 	}
-	return renderAgent(a, rows, treeLabelWidth(longest, o), o)
+	return renderAgent(a, Share(a.CPU, s), rows, treeLabelWidth(longest, o), o)
 }
 
 // jobNote is the right-hand note of a row that shows a heavy job.
@@ -316,7 +329,7 @@ func agentRows(a state.Agent, s *state.Snapshot) []treeRow {
 	var rows []treeRow
 	for _, it := range a.Items {
 		if it.Kind == "harness" {
-			rows = append(rows, treeRow{label: "harness", mem: it.Mem, cpu: it.CPU})
+			rows = append(rows, treeRow{label: "harness", mem: it.Mem, cpu: Share(it.CPU, s)})
 		}
 	}
 	for _, sa := range a.Subagents {
@@ -326,7 +339,7 @@ func agentRows(a state.Agent, s *state.Snapshot) []treeRow {
 		}
 		switch sa.State {
 		case "running":
-			r := treeRow{name: name, label: "> " + sa.Now, mem: sa.Mem, cpu: sa.CPU}
+			r := treeRow{name: name, label: "> " + sa.Now, mem: sa.Mem, cpu: Share(sa.CPU, s)}
 			if j, ok := jobByID[sa.JobID]; ok {
 				r.extra = jobNote(j)
 				if j.Procs > 1 {
@@ -348,7 +361,7 @@ func agentRows(a state.Agent, s *state.Snapshot) []treeRow {
 		if it.JobID != 0 && claimed[it.JobID] {
 			continue
 		}
-		r := treeRow{label: fmt.Sprintf("%-5s %s", it.Kind, it.Label), mem: it.Mem, cpu: it.CPU}
+		r := treeRow{label: fmt.Sprintf("%-5s %s", it.Kind, it.Label), mem: it.Mem, cpu: Share(it.CPU, s)}
 		if j, ok := jobByID[it.JobID]; ok && it.JobID != 0 {
 			r.extra = jobNote(j)
 		} else if it.Frozen {
@@ -374,11 +387,11 @@ func agentRows(a state.Agent, s *state.Snapshot) []treeRow {
 }
 
 // renderAgent prints one agent's title line and its rows with a label column
-// of w.
-func renderAgent(a state.Agent, rows []treeRow, w int, o Options) string {
+// of w. cpu is the agent's share of the whole machine (Share).
+func renderAgent(a state.Agent, cpu float64, rows []treeRow, w int, o Options) string {
 	var b strings.Builder
 	title := fmt.Sprintf("v %d %s  %s", a.N, displayName(a), a.Where)
-	fmt.Fprintf(&b, "%-*s %9s %4.0f%%   %s\n", w+6, clip(title, w+6), GB(a.Mem), a.CPU, o.paint(stateColor(a.State), a.State))
+	fmt.Fprintf(&b, "%-*s %9s %4.0f%%   %s\n", w+6, clip(title, w+6), GB(a.Mem), cpu, o.paint(stateColor(a.State), a.State))
 	for i, r := range rows {
 		branch := "|-"
 		if i == len(rows)-1 {
