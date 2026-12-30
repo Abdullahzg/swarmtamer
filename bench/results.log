@@ -1,0 +1,2294 @@
+swarm: 2 agents done, 0 with failures
+swarm: 2 agents done, 0 with failures
+swarm: 2 agents done, 0 with failures
+swarm: 2 agents done, 0 with failures
+swarm: 2 agents done, 0 with failures
+swarm: 2 agents done, 0 with failures
+swarm: 3 agents done, 0 with failures
+swarm: 3 agents done, 0 with failures
+swarm: 3 agents done, 0 with failures
+swarm: 3 agents done, 0 with failures
+swarm: 3 agents done, 0 with failures
+swarm: 3 agents done, 0 with failures
+hog: allocation failed after 616 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 680 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 344 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 632 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 472 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+swarm: 4 agents done, 2 with failures
+swarm: 4 agents done, 0 with failures
+hog: allocation failed after 344 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+swarm: 4 agents done, 1 with failures
+swarm: 4 agents done, 0 with failures
+hog: allocation failed after 432 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+swarm: 4 agents done, 1 with failures
+swarm: 4 agents done, 0 with failures
+hog: allocation failed after 560 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 160 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 640 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 416 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 48 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 544 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 72 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 600 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 424 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 464 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 128 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 552 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+swarm: 6 agents done, 4 with failures
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarm: 6 agents done, 0 with failures
+hog: allocation failed after 672 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 640 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 48 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 352 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 24 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 640 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 376 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 480 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 144 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 40 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 384 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 640 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 360 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 264 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 256 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+swarm: 6 agents done, 5 with failures
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarm: 6 agents done, 0 with failures
+hog: allocation failed after 312 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 768 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 424 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 616 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 640 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 360 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 448 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 312 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 56 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 640 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 32 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 464 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 752 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 496 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+swarm: 6 agents done, 5 with failures
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarm: 6 agents done, 0 with failures
+hog: allocation failed after 712 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 464 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 680 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 184 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 456 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 64 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 456 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 72 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 600 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 384 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 96 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 128 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 360 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 8 MB: winapi error #1455
+Exception 0xc00000fd 0x1 0x4b415fdfcc 0x7ff8dc1b42f1
+PC=0x7ff8dc1b42f1
+
+runtime: g 0 gp=0x119a09988000: unknown pc 0x7ff8dc1b42f1
+stack: frame={sp:0x4b415fdf90, fp:0x0} stack=[0x0,0x4b415ffc00)
+                   7 6 5 4  3 2 1 0   f e d c  b a 9 8  0123456789abcdef
+0000004b415fde90: 00000000 00000000  00000000 00000000  ................
+0000004b415fdea0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdeb0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdec0: 00000000 00000000  00000000 00000000  ................
+0000004b415fded0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdee0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdef0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf00: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf10: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf20: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf30: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf40: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf50: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf60: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf70: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf80: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf90: 00000000 00000000  00000000 00000000  ................
+                  ^ SP
+0000004b415fdfa0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdfb0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdfc0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdfd0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdfe0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdff0: 00000000 00000000  00000000 00000000  ................
+0000004b415fe000: 00000000 00000000  00000000 00000000  ................
+0000004b415fe010: 0000aed7 660eb262  00000000 00000000  b..f............
+0000004b415fe020: 000001e7 6ef830c0  000001e7 6ef830bc  .0.n.....0.n....
+0000004b415fe030: 00000000 00000001  00000000 00000000  ................
+0000004b415fe040: 00000000 00000000  00000000 00000004  ................
+0000004b415fe050: 00000000 00000004  00007ff8 dc1b41d5  .........A......
+0000004b415fe060: 00000000 00000000  0000004b 415fe330  ........0._AK...
+0000004b415fe070: 00000000 00000000  00000000 00000000  ................
+0000004b415fe080: 00000000 00000004  00000000 00000000  ................
+runtime: g 0 gp=0x119a09988000: unknown pc 0x7ff8dc1b42f1
+stack: frame={sp:0x4b415fdf90, fp:0x0} stack=[0x0,0x4b415ffc00)
+                   7 6 5 4  3 2 1 0   f e d c  b a 9 8  0123456789abcdef
+0000004b415fde90: 00000000 00000000  00000000 00000000  ................
+0000004b415fdea0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdeb0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdec0: 00000000 00000000  00000000 00000000  ................
+0000004b415fded0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdee0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdef0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf00: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf10: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf20: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf30: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf40: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf50: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf60: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf70: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf80: 00000000 00000000  00000000 00000000  ................
+0000004b415fdf90: 00000000 00000000  00000000 00000000  ................
+                  ^ SP
+0000004b415fdfa0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdfb0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdfc0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdfd0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdfe0: 00000000 00000000  00000000 00000000  ................
+0000004b415fdff0: 00000000 00000000  00000000 00000000  ................
+0000004b415fe000: 00000000 00000000  00000000 00000000  ................
+0000004b415fe010: 0000aed7 660eb262  00000000 00000000  b..f............
+0000004b415fe020: 000001e7 6ef830c0  000001e7 6ef830bc  .0.n.....0.n....
+0000004b415fe030: 00000000 00000001  00000000 00000000  ................
+0000004b415fe040: 00000000 00000000  00000000 00000004  ................
+0000004b415fe050: 00000000 00000004  00007ff8 dc1b41d5  .........A......
+0000004b415fe060: 00000000 00000000  0000004b 415fe330  ........0._AK...
+0000004b415fe070: 00000000 00000000  00000000 00000000  ................
+0000004b415fe080: 00000000 00000004  00000000 00000000  ................
+
+goroutine 1 gp=0x119a0991e000 m=5 mp=0x119a09980008 [running]:
+runtime.systemstack_switch()
+	runtime/asm_amd64.s:481 +0x8 fp=0x119a09a69db8 sp=0x119a09a69da8 pc=0x7ff76ab55c08
+runtime.stdcall(0x7ff76aec2de0?, {0x119a09a69e20?, 0x7ff76aec2be4?, 0x119a09a69e00?})
+	runtime/os_windows.go:1001 +0x9a fp=0x119a09a69df8 sp=0x119a09a69db8 pc=0x7ff76ab17f5a
+runtime.exit(0x4d?)
+	runtime/os_windows.go:554 +0x4e fp=0x119a09a69e38 sp=0x119a09a69df8 pc=0x7ff76ab16b8e
+syscall.Exit(0x7ff76aae502a?)
+	runtime/runtime.go:133 +0xd fp=0x119a09a69e50 sp=0x119a09a69e38 pc=0x7ff76ab51a6d
+os.Exit(0x4d)
+	os/proc.go:77 +0x38 fp=0x119a09a69e70 sp=0x119a09a69e50 pc=0x7ff76abae0f8
+main.main()
+	github.com/Abdullahzg/swarmtamer/cmd/swarmtamer-sim/main.go:22 +0x65 fp=0x119a09a69eb8 sp=0x119a09a69e70 pc=0x7ff76ac85185
+runtime.main()
+	runtime/proc.go:302 +0x3fb fp=0x119a09a69fe0 sp=0x119a09a69eb8 pc=0x7ff76ab1d49b
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x119a09a69fe8 sp=0x119a09a69fe0 pc=0x7ff76ab57781
+
+goroutine 2 gp=0x119a0991e780 m=nil [force gc (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x119a09921fa8 sp=0x119a09921f88 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.forcegchelper()
+	runtime/proc.go:387 +0xb8 fp=0x119a09921fe0 sp=0x119a09921fa8 pc=0x7ff76ab1d738
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x119a09921fe8 sp=0x119a09921fe0 pc=0x7ff76ab57781
+created by runtime.init.7 in goroutine 1
+	runtime/proc.go:375 +0x1a
+
+goroutine 3 gp=0x119a0991eb40 m=nil [GC sweep wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x119a09923f88 sp=0x119a09923f68 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.bgsweep(0x119a0992e000)
+	runtime/mgcsweep.go:279 +0x94 fp=0x119a09923fc8 sp=0x119a09923f88 pc=0x7ff76ab06f34
+runtime.gcenable.gowrap1()
+	runtime/mgc.go:214 +0x17 fp=0x119a09923fe0 sp=0x119a09923fc8 pc=0x7ff76ab48517
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x119a09923fe8 sp=0x119a09923fe0 pc=0x7ff76ab57781
+created by runtime.gcenable in goroutine 1
+	runtime/mgc.go:214 +0x66
+
+goroutine 4 gp=0x119a0991ed20 m=nil [GC scavenge wait]:
+runtime.gopark(0x119a0992e000?, 0x7ff76ac9e4a8?, 0x1?, 0x0?, 0x119a0991ed20?)
+	runtime/proc.go:474 +0xca fp=0x119a09935f78 sp=0x119a09935f58 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.(*scavengerState).park(0x7ff76ae7d6e0)
+	runtime/mgcscavenge.go:425 +0x49 fp=0x119a09935fa8 sp=0x119a09935f78 pc=0x7ff76ab04b09
+runtime.bgscavenge(0x119a0992e000)
+	runtime/mgcscavenge.go:653 +0x3c fp=0x119a09935fc8 sp=0x119a09935fa8 pc=0x7ff76ab0505c
+runtime.gcenable.gowrap2()
+	runtime/mgc.go:215 +0x17 fp=0x119a09935fe0 sp=0x119a09935fc8 pc=0x7ff76ab484d7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x119a09935fe8 sp=0x119a09935fe0 pc=0x7ff76ab57781
+created by runtime.gcenable in goroutine 1
+	runtime/mgc.go:215 +0xa5
+
+goroutine 5 gp=0x119a0991f0e0 m=nil [GOMAXPROCS updater (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x119a09937f88 sp=0x119a09937f68 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.updateMaxProcsGoroutine()
+	runtime/proc.go:7146 +0xe7 fp=0x119a09937fe0 sp=0x119a09937f88 pc=0x7ff76ab2a2e7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x119a09937fe8 sp=0x119a09937fe0 pc=0x7ff76ab57781
+created by runtime.defaultGOMAXPROCSUpdateEnable in goroutine 1
+	runtime/proc.go:7134 +0x37
+
+goroutine 6 gp=0x119a0991f2c0 m=nil [finalizer wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x119a09931e20 sp=0x119a09931e00 pc=0x7ff76ab510ca
+runtime.runFinalizers()
+	runtime/mfinal.go:210 +0x107 fp=0x119a09931fe0 sp=0x119a09931e20 pc=0x7ff76aaf81e7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x119a09931fe8 sp=0x119a09931fe0 pc=0x7ff76ab57781
+created by runtime.createfing in goroutine 1
+	runtime/mfinal.go:172 +0x3d
+
+goroutine 7 gp=0x119a0991f4a0 m=nil [cleanup wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x119a09925f68 sp=0x119a09925f48 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.(*cleanupQueue).dequeue(0x7ff76ae7d900)
+	runtime/mcleanup.go:522 +0xd3 fp=0x119a09925fa0 sp=0x119a09925f68 pc=0x7ff76aaf5013
+runtime.runCleanups()
+	runtime/mcleanup.go:718 +0x45 fp=0x119a09925fe0 sp=0x119a09925fa0 pc=0x7ff76aaf5685
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x119a09925fe8 sp=0x119a09925fe0 pc=0x7ff76ab57781
+created by runtime.(*cleanupQueue).createGs in goroutine 1
+	runtime/mcleanup.go:672 +0xa5
+
+goroutine 8 gp=0x119a0991f680 m=nil [sleep]:
+runtime.gopark(0x131fa5b8d300?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x119a09933f20 sp=0x119a09933f00 pc=0x7ff76ab510ca
+time.Sleep(0x3b9aca00)
+	runtime/time.go:368 +0x167 fp=0x119a09933f78 sp=0x119a09933f20 pc=0x7ff76ab54707
+github.com/Abdullahzg/swarmtamer/internal/sim.(*Mortal).Watch.func1()
+	github.com/Abdullahzg/swarmtamer/internal/sim/hog.go:55 +0x37 fp=0x119a09933fe0 sp=0x119a09933f78 pc=0x7ff76ac784b7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x119a09933fe8 sp=0x119a09933fe0 pc=0x7ff76ab57781
+created by github.com/Abdullahzg/swarmtamer/internal/sim.(*Mortal).Watch in goroutine 1
+	github.com/Abdullahzg/swarmtamer/internal/sim/hog.go:53 +0xc6
+rax     0x0
+rbx     0x4b415fe330
+rcx     0x0
+rdx     0x1e76ef830bc
+rdi     0x4b415fe370
+rsi     0x4
+rbp     0x4b415fe009
+rsp     0x4b415fdf90
+r8      0x4
+r9      0x1e76ef830c0
+r10     0x4
+r11     0x0
+r12     0x4
+r13     0x1e76ef830c0
+r14     0x1e76ef830bc
+r15     0x1e76ef830c0
+rip     0x7ff8dc1b42f1
+rflags  0x10246
+cs      0x33
+fs      0x53
+gs      0x2b
+runtime: VirtualAlloc of 8192 bytes failed with errno=1455
+fatal error: out of memory
+
+runtime stack:
+runtime.throw({0x7ff76ac8b6c6?, 0x4a065ff630?})
+	runtime/panic.go:1245 +0x4d fp=0x4a065ff5f8 sp=0x4a065ff5c8 pc=0x7ff76ab50fad
+runtime.sysUsedOS(0x33aa04000, 0x2000)
+	runtime/mem_windows.go:83 +0x1e5 fp=0x4a065ff678 sp=0x4a065ff5f8 pc=0x7ff76aaf5e45
+runtime.sysUsed(...)
+	runtime/mem.go:91
+runtime.(*mheap).allocSpan(0x7ff76ae84b20, 0x1, 0x0, 0x5)
+	runtime/mheap.go:1395 +0x4a7 fp=0x4a065ff728 sp=0x4a065ff678 pc=0x7ff76ab0ac67
+runtime.(*mheap).alloc.func1()
+	runtime/mheap.go:1008 +0x5c fp=0x4a065ff770 sp=0x4a065ff728 pc=0x7ff76ab491fc
+runtime.systemstack(0x7ff76ae7da00)
+	runtime/asm_amd64.s:531 +0x49 fp=0x4a065ff780 sp=0x4a065ff770 pc=0x7ff76ab55c69
+
+goroutine 1 gp=0x33a834000 m=0 mp=0x7ff76ae7ea00 [running]:
+runtime.systemstack_switch()
+	runtime/asm_amd64.s:481 +0x8 fp=0x33a97f948 sp=0x33a97f938 pc=0x7ff76ab55c08
+runtime.(*mheap).alloc(0x7ff76ab491a0?, 0x7ff76ae84b20?, 0x1?)
+	runtime/mheap.go:1002 +0x57 fp=0x33a97f990 sp=0x33a97f948 pc=0x7ff76ab0a3f7
+runtime.(*mcentral).grow(0x7ff76aaf3c65?)
+	runtime/mcentral.go:253 +0x36 fp=0x33a97f9c0 sp=0x33a97f990 pc=0x7ff76aaf3c56
+runtime.(*mcentral).cacheSpan(0x7ff76ae95378)
+	runtime/mcentral.go:171 +0x450 fp=0x33a97fa38 sp=0x33a97f9c0 pc=0x7ff76aaf3ad0
+runtime.(*mcache).refill(0x224c8ad3c88, 0xa0?)
+	runtime/mcache.go:205 +0x16b fp=0x33a97fa78 sp=0x33a97fa38 pc=0x7ff76aaf30cb
+runtime.(*mcache).nextFree(0x224c8ad3c88, 0x5)
+	runtime/malloc.go:1006 +0x7e fp=0x33a97fab0 sp=0x33a97fa78 pc=0x7ff76aaec21e
+runtime.mallocgcTinySC2(0x8, 0x7ff76ae7ed50?, 0x48?)
+	runtime/malloc_generated.go:1159 +0x1bb fp=0x33a97fb00 sp=0x33a97fab0 pc=0x7ff76aaef3bb
+runtime.mallocgc(0x33a97fb80?, 0x33a834000?, 0x0?)
+	runtime/malloc.go:1084 +0x76 fp=0x33a97fb30 sp=0x33a97fb00 pc=0x7ff76ab4f3b6
+runtime.convT64(0x5af)
+	runtime/iface.go:422 +0x3b fp=0x33a97fb58 sp=0x33a97fb30 pc=0x7ff76ab4ef9b
+golang.org/x/sys/windows.errnoErr(...)
+	golang.org/x/sys@v0.51.0/windows/zsyscall_windows.go:35
+golang.org/x/sys/windows.VirtualAlloc(0x0, 0x800000, 0x3000, 0x4)
+	golang.org/x/sys@v0.51.0/windows/zsyscall_windows.go:3552 +0xc8 fp=0x33a97fbb8 sp=0x33a97fb58 pc=0x7ff76ac5fa08
+github.com/Abdullahzg/swarmtamer/internal/sim.allocChunk(0x800000)
+	github.com/Abdullahzg/swarmtamer/internal/sim/alloc_windows.go:14 +0x27 fp=0x33a97fbe0 sp=0x33a97fbb8 pc=0x7ff76ac75d07
+github.com/Abdullahzg/swarmtamer/internal/sim.(*Hold).Grow(0x33a97fd00, 0x7ff76ae54100?, 0x33a7ce060?)
+	github.com/Abdullahzg/swarmtamer/internal/sim/hog.go:91 +0xab fp=0x33a97fc78 sp=0x33a97fbe0 pc=0x7ff76ac75f2b
+github.com/Abdullahzg/swarmtamer/internal/sim.HogMain({0x33a7ca220, 0x10, 0x1e}, {0x7ff76ae54100, 0x33a7ce058}, {0x7ff76ae54100, 0x33a7ce060})
+	github.com/Abdullahzg/swarmtamer/internal/sim/hog.go:202 +0x4bd fp=0x33a97fd98 sp=0x33a97fc78 pc=0x7ff76ac7679d
+github.com/Abdullahzg/swarmtamer/internal/sim.Main({0x33a7ca210?, 0x2?, 0x7ff76ae7ea00?}, {0x7ff76ae54100?, 0x33a7ce058?}, {0x7ff76ae54100, 0x33a7ce060})
+	github.com/Abdullahzg/swarmtamer/internal/sim/agent.go:407 +0x85 fp=0x33a97fdf0 sp=0x33a97fd98 pc=0x7ff76ac75b25
+main.run({0x33a7ca210?, 0x70?, 0x0?}, {0x7ff76ae54100?, 0x33a7ce058?}, {0x7ff76ae54100, 0x33a7ce060})
+	github.com/Abdullahzg/swarmtamer/cmd/swarmtamer-sim/main.go:32 +0x1b9 fp=0x33a97fe70 sp=0x33a97fdf0 pc=0x7ff76ac85359
+main.main()
+	github.com/Abdullahzg/swarmtamer/cmd/swarmtamer-sim/main.go:22 +0x5e fp=0x33a97feb8 sp=0x33a97fe70 pc=0x7ff76ac8517e
+runtime.main()
+	runtime/proc.go:302 +0x3fb fp=0x33a97ffe0 sp=0x33a97feb8 pc=0x7ff76ab1d49b
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x33a97ffe8 sp=0x33a97ffe0 pc=0x7ff76ab57781
+
+goroutine 2 gp=0x33a834780 m=nil [force gc (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x33a837fa8 sp=0x33a837f88 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.forcegchelper()
+	runtime/proc.go:387 +0xb8 fp=0x33a837fe0 sp=0x33a837fa8 pc=0x7ff76ab1d738
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x33a837fe8 sp=0x33a837fe0 pc=0x7ff76ab57781
+created by runtime.init.7 in goroutine 1
+	runtime/proc.go:375 +0x1a
+
+goroutine 3 gp=0x33a834b40 m=nil [GC sweep wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x33a839f88 sp=0x33a839f68 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.bgsweep(0x33a844000)
+	runtime/mgcsweep.go:279 +0x94 fp=0x33a839fc8 sp=0x33a839f88 pc=0x7ff76ab06f34
+runtime.gcenable.gowrap1()
+	runtime/mgc.go:214 +0x17 fp=0x33a839fe0 sp=0x33a839fc8 pc=0x7ff76ab48517
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x33a839fe8 sp=0x33a839fe0 pc=0x7ff76ab57781
+created by runtime.gcenable in goroutine 1
+	runtime/mgc.go:214 +0x66
+
+goroutine 4 gp=0x33a834d20 m=nil [GC scavenge wait]:
+runtime.gopark(0x33a844000?, 0x7ff76ac9e4a8?, 0x1?, 0x0?, 0x33a834d20?)
+	runtime/proc.go:474 +0xca fp=0x33a84bf78 sp=0x33a84bf58 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.(*scavengerState).park(0x7ff76ae7d6e0)
+	runtime/mgcscavenge.go:425 +0x49 fp=0x33a84bfa8 sp=0x33a84bf78 pc=0x7ff76ab04b09
+runtime.bgscavenge(0x33a844000)
+	runtime/mgcscavenge.go:653 +0x3c fp=0x33a84bfc8 sp=0x33a84bfa8 pc=0x7ff76ab0505c
+runtime.gcenable.gowrap2()
+	runtime/mgc.go:215 +0x17 fp=0x33a84bfe0 sp=0x33a84bfc8 pc=0x7ff76ab484d7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x33a84bfe8 sp=0x33a84bfe0 pc=0x7ff76ab57781
+created by runtime.gcenable in goroutine 1
+	runtime/mgc.go:215 +0xa5
+
+goroutine 5 gp=0x33a8350e0 m=nil [GOMAXPROCS updater (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x33a84df88 sp=0x33a84df68 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.updateMaxProcsGoroutine()
+	runtime/proc.go:7146 +0xe7 fp=0x33a84dfe0 sp=0x33a84df88 pc=0x7ff76ab2a2e7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x33a84dfe8 sp=0x33a84dfe0 pc=0x7ff76ab57781
+created by runtime.defaultGOMAXPROCSUpdateEnable in goroutine 1
+	runtime/proc.go:7134 +0x37
+
+goroutine 6 gp=0x33a8352c0 m=nil [finalizer wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x33a847e20 sp=0x33a847e00 pc=0x7ff76ab510ca
+runtime.runFinalizers()
+	runtime/mfinal.go:210 +0x107 fp=0x33a847fe0 sp=0x33a847e20 pc=0x7ff76aaf81e7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x33a847fe8 sp=0x33a847fe0 pc=0x7ff76ab57781
+created by runtime.createfing in goroutine 1
+	runtime/mfinal.go:172 +0x3d
+
+goroutine 7 gp=0x33a8354a0 m=nil [cleanup wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x33a83bf68 sp=0x33a83bf48 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.(*cleanupQueue).dequeue(0x7ff76ae7d900)
+	runtime/mcleanup.go:522 +0xd3 fp=0x33a83bfa0 sp=0x33a83bf68 pc=0x7ff76aaf5013
+runtime.runCleanups()
+	runtime/mcleanup.go:718 +0x45 fp=0x33a83bfe0 sp=0x33a83bfa0 pc=0x7ff76aaf5685
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x33a83bfe8 sp=0x33a83bfe0 pc=0x7ff76ab57781
+created by runtime.(*cleanupQueue).createGs in goroutine 1
+	runtime/mcleanup.go:672 +0xa5
+
+goroutine 8 gp=0x33a835680 m=nil [sleep]:
+runtime.gopark(0x131f90ecbf54?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x33a849f20 sp=0x33a849f00 pc=0x7ff76ab510ca
+time.Sleep(0x3b9aca00)
+	runtime/time.go:368 +0x167 fp=0x33a849f78 sp=0x33a849f20 pc=0x7ff76ab54707
+github.com/Abdullahzg/swarmtamer/internal/sim.(*Mortal).Watch.func1()
+	github.com/Abdullahzg/swarmtamer/internal/sim/hog.go:55 +0x37 fp=0x33a849fe0 sp=0x33a849f78 pc=0x7ff76ac784b7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x33a849fe8 sp=0x33a849fe0 pc=0x7ff76ab57781
+created by github.com/Abdullahzg/swarmtamer/internal/sim.(*Mortal).Watch in goroutine 1
+	github.com/Abdullahzg/swarmtamer/internal/sim/hog.go:53 +0xc6
+hog: allocation failed after 168 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 56 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 264 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 408 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 256 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 360 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 168 MB: The paging file is too small for this operation to complete.
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarm: 8 agents done, 0 with failures
+hog: allocation failed after 584 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 672 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 136 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 0 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 288 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 0 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 176 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 192 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 128 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 80 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 24 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 232 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 40 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 288 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 184 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 288 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 96 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 240 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 88 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 152 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 80 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 712 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+swarm: 8 agents done, 7 with failures
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarm: 8 agents done, 0 with failures
+hog: allocation failed after 344 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 688 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 712 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 520 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 0 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 96 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 568 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 232 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 56 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 128 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 288 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 224 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 288 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 80 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 144 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 288 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 128 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 56 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 40 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 408 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 448 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 760 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+swarm: 8 agents done, 7 with failures
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarm: 8 agents done, 0 with failures
+hog: allocation failed after 712 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 40 MB: The paging file is too small for this operation to complete.
+agent a09: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 648 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 712 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 488 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 280 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 328 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 456 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 424 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 0 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 608 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 216 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 504 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 432 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 328 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 216 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 536 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 208 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 88 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 224 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 256 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 224 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 208 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 16 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 48 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 176 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 504 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 232 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 128 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 184 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 416 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 664 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 296 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 32 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 336 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 24 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+swarm: 12 agents done, 12 with failures
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarm: 12 agents done, 0 with failures
+hog: allocation failed after 584 MB: The paging file is too small for this operation to complete.
+agent a09: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 672 MB: The paging file is too small for this operation to complete.
+fatal error: out of memory allocating heap arena map
+hog: allocation failed after 752 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 64 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 64 MB: The paging file is too small for this operation to complete.
+
+runtime stack:
+runtime.throw({0x7ff76ac9693d?, 0x75be1ff650?})
+	runtime/panic.go:1245 +0x4d fp=0x75be1ff5c8 sp=0x75be1ff598 pc=0x7ff76ab50fad
+runtime.(*mheap).sysAlloc(0x7ff76ae84b20, 0x0?, 0x7ff76ae94f20, 0x7ff76ae94f48)
+	runtime/malloc.go:866 +0x378 fp=0x75be1ff6a0 sp=0x75be1ff5c8 pc=0x7ff76aaebd18
+runtime.(*mheap).grow(0x7ff76ae84b20, 0x0?)
+	runtime/mheap.go:1565 +0x7d fp=0x75be1ff728 sp=0x75be1ff6a0 pc=0x7ff76ab0b19d
+runtime.(*mheap).allocSpan(0x7ff76ae84b20, 0x1, 0x0, 0x24)
+	runtime/mheap.go:1290 +0x1b3 fp=0x75be1ff7d8 sp=0x75be1ff728 pc=0x7ff76ab0a973
+runtime.(*mheap).alloc.func1()
+	runtime/mheap.go:1008 +0x5c fp=0x75be1ff820 sp=0x75be1ff7d8 pc=0x7ff76ab491fc
+runtime.(*mheap).alloc(0x7ff700000004?, 0x7500002000?, 0x4?)
+	runtime/mheap.go:1002 +0x57 fp=0x75be1ff868 sp=0x75be1ff820 pc=0x7ff76ab0a3f7
+runtime.(*mcentral).grow(0x20000000?)
+	runtime/mcentral.go:253 +0x36 fp=0x75be1ff898 sp=0x75be1ff868 pc=0x7ff76aaf3c56
+runtime.(*mcentral).cacheSpan(0x7ff76ae96ab8)
+	runtime/mcentral.go:171 +0x450 fp=0x75be1ff910 sp=0x75be1ff898 pc=0x7ff76aaf3ad0
+runtime.(*mcache).refill(0x20c2cfd0108, 0x0?)
+	runtime/mcache.go:205 +0x16b fp=0x75be1ff950 sp=0x75be1ff910 pc=0x7ff76aaf30cb
+runtime.(*mcache).nextFree(0x20c2cfd0108, 0x24)
+	runtime/malloc.go:1006 +0x7e fp=0x75be1ff988 sp=0x75be1ff950 pc=0x7ff76aaec21e
+runtime.mallocgcSmallScanNoHeader(0x100, 0x7ff76ae17d00)
+	runtime/malloc.go:1535 +0x145 fp=0x75be1ff9e8 sp=0x75be1ff988 pc=0x7ff76aaec7e5
+runtime.mallocgc(0x100, 0x7ff76ae17d00, 0x1)
+	runtime/malloc.go:1131 +0x105 fp=0x75be1ffa18 sp=0x75be1ff9e8 pc=0x7ff76ab4f445
+runtime.newobject(0x7ff76aaf8e95?)
+	runtime/malloc.go:2141 +0x25 fp=0x75be1ffa40 sp=0x75be1ffa18 pc=0x7ff76aaed2a5
+internal/cpu.doinit()
+	internal/cpu/cpu_x86.go:73 +0x1e fp=0x75be1ffaa8 sp=0x75be1ffa40 pc=0x7ff76aad233e
+internal/cpu.Initialize({0x0, 0x0})
+	internal/cpu/cpu.go:196 +0x1d fp=0x75be1ffac8 sp=0x75be1ffaa8 pc=0x7ff76aad1ddd
+runtime.cpuinit(...)
+	runtime/proc.go:773
+runtime.schedinit()
+	runtime/proc.go:891 +0xfc fp=0x75be1ffb20 sp=0x75be1ffac8 pc=0x7ff76ab1e29c
+runtime.rt0_go()
+	runtime/asm_amd64.s:340 +0x13d fp=0x75be1ffb28 sp=0x75be1ffb20 pc=0x7ff76ab55abd
+hog: allocation failed after 24 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 152 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 344 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 272 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 272 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 336 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 80 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 384 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 64 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 480 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 192 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 480 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 368 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 104 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 104 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 448 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 296 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 176 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 48 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 120 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 104 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 464 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 152 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 296 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 136 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 552 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+swarm: 12 agents done, 12 with failures
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarm: 12 agents done, 0 with failures
+hog: allocation failed after 344 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 328 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 640 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 144 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 424 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 320 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 120 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 312 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 224 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 312 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 32 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 264 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 168 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 288 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 88 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 176 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 128 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 240 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 48 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 208 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 104 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 232 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+fatal error: out of memory allocating heap arena map
+hog: allocation failed after 232 MB: The paging file is too small for this operation to complete.
+
+runtime stack:
+runtime.throw({0x7ff76ac9693d?, 0xc9b23ff3b0?})
+	runtime/panic.go:1245 +0x4d fp=0xc9b23ff328 sp=0xc9b23ff2f8 pc=0x7ff76ab50fad
+runtime.(*mheap).sysAlloc(0x7ff76ae84b20, 0x0?, 0x7ff76ae94f20, 0x7ff76ae94f48)
+	runtime/malloc.go:866 +0x378 fp=0xc9b23ff400 sp=0xc9b23ff328 pc=0x7ff76aaebd18
+runtime.(*mheap).grow(0x7ff76ae84b20, 0x0?)
+	runtime/mheap.go:1565 +0x7d fp=0xc9b23ff488 sp=0xc9b23ff400 pc=0x7ff76ab0b19d
+runtime.(*mheap).allocSpan(0x7ff76ae84b20, 0x1, 0x0, 0x24)
+	runtime/mheap.go:1290 +0x1b3 fp=0xc9b23ff538 sp=0xc9b23ff488 pc=0x7ff76ab0a973
+runtime.(*mheap).alloc.func1()
+	runtime/mheap.go:1008 +0x5c fp=0xc9b23ff580 sp=0xc9b23ff538 pc=0x7ff76ab491fc
+runtime.(*mheap).alloc(0x7ff700000004?, 0xc900002000?, 0x4?)
+	runtime/mheap.go:1002 +0x57 fp=0xc9b23ff5c8 sp=0xc9b23ff580 pc=0x7ff76ab0a3f7
+runtime.(*mcentral).grow(0x20000000?)
+	runtime/mcentral.go:253 +0x36 fp=0xc9b23ff5f8 sp=0xc9b23ff5c8 pc=0x7ff76aaf3c56
+runtime.(*mcentral).cacheSpan(0x7ff76ae96ab8)
+	runtime/mcentral.go:171 +0x450 fp=0xc9b23ff670 sp=0xc9b23ff5f8 pc=0x7ff76aaf3ad0
+runtime.(*mcache).refill(0x2012ce90108, 0x0?)
+	runtime/mcache.go:205 +0x16b fp=0xc9b23ff6b0 sp=0xc9b23ff670 pc=0x7ff76aaf30cb
+runtime.(*mcache).nextFree(0x2012ce90108, 0x24)
+	runtime/malloc.go:1006 +0x7e fp=0xc9b23ff6e8 sp=0xc9b23ff6b0 pc=0x7ff76aaec21e
+runtime.mallocgcSmallScanNoHeader(0x100, 0x7ff76ae17d00)
+	runtime/malloc.go:1535 +0x145 fp=0xc9b23ff748 sp=0xc9b23ff6e8 pc=0x7ff76aaec7e5
+runtime.mallocgc(0x100, 0x7ff76ae17d00, 0x1)
+	runtime/malloc.go:1131 +0x105 fp=0xc9b23ff778 sp=0xc9b23ff748 pc=0x7ff76ab4f445
+runtime.newobject(0x7ff76aaf8e95?)
+	runtime/malloc.go:2141 +0x25 fp=0xc9b23ff7a0 sp=0xc9b23ff778 pc=0x7ff76aaed2a5
+internal/cpu.doinit()
+	internal/cpu/cpu_x86.go:73 +0x1e fp=0xc9b23ff808 sp=0xc9b23ff7a0 pc=0x7ff76aad233e
+internal/cpu.Initialize({0x0, 0x0})
+	internal/cpu/cpu.go:196 +0x1d fp=0xc9b23ff828 sp=0xc9b23ff808 pc=0x7ff76aad1ddd
+runtime.cpuinit(...)
+	runtime/proc.go:773
+runtime.schedinit()
+	runtime/proc.go:891 +0xfc fp=0xc9b23ff880 sp=0xc9b23ff828 pc=0x7ff76ab1e29c
+runtime.rt0_go()
+	runtime/asm_amd64.s:340 +0x13d fp=0xc9b23ff888 sp=0xc9b23ff880 pc=0x7ff76ab55abd
+hog: allocation failed after 72 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 40 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 192 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 512 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 208 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 240 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 344 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 272 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 144 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 272 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 672 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 672 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 568 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 680 MB: The paging file is too small for this operation to complete.
+swarm: 12 agents done, 11 with failures
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarm: 12 agents done, 0 with failures
+hog: allocation failed after 248 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 712 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 408 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 472 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 472 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 280 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 56 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 360 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 88 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 400 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 328 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 760 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 360 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 16 MB: The paging file is too small for this operation to complete.
+agent a15: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 216 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 280 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 32 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 48 MB: The paging file is too small for this operation to complete.
+agent a16: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 56 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 40 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 624 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 184 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 16 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 88 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 56 MB: winapi error #1455
+runtime: VirtualAlloc of 8192 bytes failed with errno=1455
+fatal error: out of memory
+
+runtime stack:
+runtime.throw({0x7ff76ac8b6c6?, 0xe2359ff7a0?})
+	runtime/panic.go:1245 +0x4d fp=0xe2359ff768 sp=0xe2359ff738 pc=0x7ff76ab50fad
+runtime.sysUsedOS(0x752a1088000, 0x2000)
+	runtime/mem_windows.go:83 +0x1e5 fp=0xe2359ff7e8 sp=0xe2359ff768 pc=0x7ff76aaf5e45
+runtime.sysUsed(...)
+	runtime/mem.go:91
+runtime.(*mheap).allocSpan(0x7ff76ae84b20, 0x1, 0x0, 0x5)
+	runtime/mheap.go:1395 +0x4a7 fp=0xe2359ff898 sp=0xe2359ff7e8 pc=0x7ff76ab0ac67
+runtime.(*mheap).alloc.func1()
+	runtime/mheap.go:1008 +0x5c fp=0xe2359ff8e0 sp=0xe2359ff898 pc=0x7ff76ab491fc
+runtime.systemstack(0x7ff76ae7da00)
+	runtime/asm_amd64.s:531 +0x49 fp=0xe2359ff8f0 sp=0xe2359ff8e0 pc=0x7ff76ab55c69
+
+goroutine 1 gp=0x752a0eba000 m=0 mp=0x7ff76ae7ea00 [running]:
+runtime.systemstack_switch()
+	runtime/asm_amd64.s:481 +0x8 fp=0x752a100f550 sp=0x752a100f540 pc=0x7ff76ab55c08
+runtime.(*mheap).alloc(0x752a0ec5808?, 0x752a100f5c0?, 0x48?)
+	runtime/mheap.go:1002 +0x57 fp=0x752a100f598 sp=0x752a100f550 pc=0x7ff76ab0a3f7
+runtime.(*mcentral).grow(0x7ff76ab55c57?)
+	runtime/mcentral.go:253 +0x36 fp=0x752a100f5c8 sp=0x752a100f598 pc=0x7ff76aaf3c56
+runtime.(*mcentral).cacheSpan(0x7ff76ae95378)
+	runtime/mcentral.go:171 +0x450 fp=0x752a100f640 sp=0x752a100f5c8 pc=0x7ff76aaf3ad0
+runtime.(*mcache).refill(0x2a2b5ad2a88, 0x76?)
+	runtime/mcache.go:205 +0x16b fp=0x752a100f680 sp=0x752a100f640 pc=0x7ff76aaf30cb
+runtime.(*mcache).nextFree(0x2a2b5ad2a88, 0x5)
+	runtime/malloc.go:1006 +0x7e fp=0x752a100f6b8 sp=0x752a100f680 pc=0x7ff76aaec21e
+runtime.mallocgcTinySC2(0x3, 0x7ff76ac778bf?, 0xc0?)
+	runtime/malloc_generated.go:1159 +0x1bb fp=0x752a100f708 sp=0x752a100f6b8 pc=0x7ff76aaef3bb
+runtime.mallocgc(0x752a0ef87e0?, 0xdd?, 0xa4?)
+	runtime/malloc.go:1084 +0x76 fp=0x752a100f738 sp=0x752a100f708 pc=0x7ff76ab4f3b6
+runtime.slicebytetostring(0x752a100f799?, 0x752a100f799, 0x3)
+	runtime/string.go:171 +0x77 fp=0x752a100f768 sp=0x752a100f738 pc=0x7ff76ab357d7
+internal/strconv.FormatInt(0x30c, 0x55d4a800?)
+	internal/strconv/itoa.go:45 +0x112 fp=0x752a100f7d8 sp=0x752a100f768 pc=0x7ff76aae0312
+internal/strconv.Itoa(...)
+	internal/strconv/itoa.go:53
+strconv.Itoa(...)
+	strconv/number.go:215
+github.com/Abdullahzg/swarmtamer/internal/sim.AgentMain({0x752a0e524a8, 0x22, 0x45}, {0x7ff76ae54100, 0x752a0e54058}, {0x7ff76ae54100, 0x752a0e54060})
+	github.com/Abdullahzg/swarmtamer/internal/sim/agent.go:250 +0x109b fp=0x752a100fd98 sp=0x752a100f7d8 pc=0x7ff76ac7387b
+github.com/Abdullahzg/swarmtamer/internal/sim.Main({0x752a0e52498?, 0x2?, 0x7ff76ae7ea00?}, {0x7ff76ae54100?, 0x752a0e54058?}, {0x7ff76ae54100, 0x752a0e54060})
+	github.com/Abdullahzg/swarmtamer/internal/sim/agent.go:409 +0xfd fp=0x752a100fdf0 sp=0x752a100fd98 pc=0x7ff76ac75b9d
+main.run({0x752a0e52498?, 0x70?, 0x0?}, {0x7ff76ae54100?, 0x752a0e54058?}, {0x7ff76ae54100, 0x752a0e54060})
+	github.com/Abdullahzg/swarmtamer/cmd/swarmtamer-sim/main.go:32 +0x1b9 fp=0x752a100fe70 sp=0x752a100fdf0 pc=0x7ff76ac85359
+main.main()
+	github.com/Abdullahzg/swarmtamer/cmd/swarmtamer-sim/main.go:22 +0x5e fp=0x752a100feb8 sp=0x752a100fe70 pc=0x7ff76ac8517e
+runtime.main()
+	runtime/proc.go:302 +0x3fb fp=0x752a100ffe0 sp=0x752a100feb8 pc=0x7ff76ab1d49b
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x752a100ffe8 sp=0x752a100ffe0 pc=0x7ff76ab57781
+
+goroutine 2 gp=0x752a0eba780 m=nil [force gc (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x752a0ebdfa8 sp=0x752a0ebdf88 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.forcegchelper()
+	runtime/proc.go:387 +0xb8 fp=0x752a0ebdfe0 sp=0x752a0ebdfa8 pc=0x7ff76ab1d738
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x752a0ebdfe8 sp=0x752a0ebdfe0 pc=0x7ff76ab57781
+created by runtime.init.7 in goroutine 1
+	runtime/proc.go:375 +0x1a
+
+goroutine 3 gp=0x752a0ebab40 m=nil [GC sweep wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x752a0ebff88 sp=0x752a0ebff68 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.bgsweep(0x752a0eca000)
+	runtime/mgcsweep.go:279 +0x94 fp=0x752a0ebffc8 sp=0x752a0ebff88 pc=0x7ff76ab06f34
+runtime.gcenable.gowrap1()
+	runtime/mgc.go:214 +0x17 fp=0x752a0ebffe0 sp=0x752a0ebffc8 pc=0x7ff76ab48517
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x752a0ebffe8 sp=0x752a0ebffe0 pc=0x7ff76ab57781
+created by runtime.gcenable in goroutine 1
+	runtime/mgc.go:214 +0x66
+
+goroutine 4 gp=0x752a0ebad20 m=nil [GC scavenge wait]:
+runtime.gopark(0x752a0eca000?, 0x7ff76ac9e4a8?, 0x1?, 0x0?, 0x752a0ebad20?)
+	runtime/proc.go:474 +0xca fp=0x752a0ed1f78 sp=0x752a0ed1f58 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.(*scavengerState).park(0x7ff76ae7d6e0)
+	runtime/mgcscavenge.go:425 +0x49 fp=0x752a0ed1fa8 sp=0x752a0ed1f78 pc=0x7ff76ab04b09
+runtime.bgscavenge(0x752a0eca000)
+	runtime/mgcscavenge.go:653 +0x3c fp=0x752a0ed1fc8 sp=0x752a0ed1fa8 pc=0x7ff76ab0505c
+runtime.gcenable.gowrap2()
+	runtime/mgc.go:215 +0x17 fp=0x752a0ed1fe0 sp=0x752a0ed1fc8 pc=0x7ff76ab484d7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x752a0ed1fe8 sp=0x752a0ed1fe0 pc=0x7ff76ab57781
+created by runtime.gcenable in goroutine 1
+	runtime/mgc.go:215 +0xa5
+
+goroutine 5 gp=0x752a0ebb0e0 m=nil [GOMAXPROCS updater (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x752a0ed3f88 sp=0x752a0ed3f68 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.updateMaxProcsGoroutine()
+	runtime/proc.go:7146 +0xe7 fp=0x752a0ed3fe0 sp=0x752a0ed3f88 pc=0x7ff76ab2a2e7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x752a0ed3fe8 sp=0x752a0ed3fe0 pc=0x7ff76ab57781
+created by runtime.defaultGOMAXPROCSUpdateEnable in goroutine 1
+	runtime/proc.go:7134 +0x37
+
+goroutine 6 gp=0x752a0ebb2c0 m=nil [finalizer wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x752a0ecde20 sp=0x752a0ecde00 pc=0x7ff76ab510ca
+runtime.runFinalizers()
+	runtime/mfinal.go:210 +0x107 fp=0x752a0ecdfe0 sp=0x752a0ecde20 pc=0x7ff76aaf81e7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x752a0ecdfe8 sp=0x752a0ecdfe0 pc=0x7ff76ab57781
+created by runtime.createfing in goroutine 1
+	runtime/mfinal.go:172 +0x3d
+
+goroutine 7 gp=0x752a0ebb4a0 m=nil [cleanup wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x752a0ec1f68 sp=0x752a0ec1f48 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.(*cleanupQueue).dequeue(0x7ff76ae7d900)
+	runtime/mcleanup.go:522 +0xd3 fp=0x752a0ec1fa0 sp=0x752a0ec1f68 pc=0x7ff76aaf5013
+runtime.runCleanups()
+	runtime/mcleanup.go:718 +0x45 fp=0x752a0ec1fe0 sp=0x752a0ec1fa0 pc=0x7ff76aaf5685
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x752a0ec1fe8 sp=0x752a0ec1fe0 pc=0x7ff76ab57781
+created by runtime.(*cleanupQueue).createGs in goroutine 1
+	runtime/mcleanup.go:672 +0xa5
+
+goroutine 8 gp=0x752a0ebb680 m=nil [sleep]:
+runtime.gopark(0x1580596f1898?, 0xb309b101?, 0x60?, 0xd6?, 0x3712fa48?)
+	runtime/proc.go:474 +0xca fp=0x752a0ecff20 sp=0x752a0ecff00 pc=0x7ff76ab510ca
+time.Sleep(0x3b9aca00)
+	runtime/time.go:368 +0x167 fp=0x752a0ecff78 sp=0x752a0ecff20 pc=0x7ff76ab54707
+github.com/Abdullahzg/swarmtamer/internal/sim.(*Mortal).Watch.func1()
+	github.com/Abdullahzg/swarmtamer/internal/sim/hog.go:55 +0x37 fp=0x752a0ecffe0 sp=0x752a0ecff78 pc=0x7ff76ac784b7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x752a0ecffe8 sp=0x752a0ecffe0 pc=0x7ff76ab57781
+created by github.com/Abdullahzg/swarmtamer/internal/sim.(*Mortal).Watch in goroutine 1
+	github.com/Abdullahzg/swarmtamer/internal/sim/hog.go:53 +0xc6
+
+goroutine 9 gp=0x752a0ebb860 m=nil [sleep]:
+runtime.gopark(0x15806702f290?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x752a102bf60 sp=0x752a102bf40 pc=0x7ff76ab510ca
+time.Sleep(0xb2d05e00)
+	runtime/time.go:368 +0x167 fp=0x752a102bfb8 sp=0x752a102bf60 pc=0x7ff76ab54707
+github.com/Abdullahzg/swarmtamer/internal/sim.AgentMain.func1()
+	github.com/Abdullahzg/swarmtamer/internal/sim/agent.go:182 +0x2c fp=0x752a102bfe0 sp=0x752a102bfb8 pc=0x7ff76ac783ac
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x752a102bfe8 sp=0x752a102bfe0 pc=0x7ff76ab57781
+created by github.com/Abdullahzg/swarmtamer/internal/sim.AgentMain in goroutine 1
+	github.com/Abdullahzg/swarmtamer/internal/sim/agent.go:180 +0x932
+hog: allocation failed after 16 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 520 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 544 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 352 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 56 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 8 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 440 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 32 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 176 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 136 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 632 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 456 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 120 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 704 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 240 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 40 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 120 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 496 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 464 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 288 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 160 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 384 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 344 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+swarm: 16 agents done, 16 with failures
+agent a14: idle allocation failed: The paging file is too small for this operation to complete.
+agent a15: idle allocation failed: The paging file is too small for this operation to complete.
+agent a16: idle allocation failed: The paging file is too small for this operation to complete.
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory pressure (YELLOW): one heavy job at a time)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory pressure (YELLOW): one heavy job at a time)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory pressure (YELLOW): one heavy job at a time)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarm: 16 agents done, 3 with failures
+hog: allocation failed after 416 MB: The paging file is too small for this operation to complete.
+runtime: VirtualAlloc of 32768 bytes failed with errno=1455
+fatal error: out of memory
+
+runtime stack:
+runtime.throw({0x7ff76ac8b6c6?, 0x5689fff930?})
+	runtime/panic.go:1245 +0x4d fp=0x5689fff8f8 sp=0x5689fff8c8 pc=0x7ff76ab50fad
+runtime.sysUsedOS(0x3fca1fee2000, 0x8000)
+	runtime/mem_windows.go:83 +0x1e5 fp=0x5689fff978 sp=0x5689fff8f8 pc=0x7ff76aaf5e45
+runtime.sysUsed(...)
+	runtime/mem.go:91
+runtime.(*mheap).allocSpan(0x7ff76ae84b20, 0x4, 0x0, 0x61)
+	runtime/mheap.go:1395 +0x4a7 fp=0x5689fffa28 sp=0x5689fff978 pc=0x7ff76ab0ac67
+runtime.(*mheap).alloc.func1()
+	runtime/mheap.go:1008 +0x5c fp=0x5689fffa70 sp=0x5689fffa28 pc=0x7ff76ab491fc
+runtime.systemstack(0x7ff76ae7da00)
+	runtime/asm_amd64.s:531 +0x49 fp=0x5689fffa80 sp=0x5689fffa70 pc=0x7ff76ab55c69
+
+goroutine 1 gp=0x3fca1feb2000 m=0 mp=0x7ff76ae7ea00 [running, locked to thread]:
+runtime.systemstack_switch()
+	runtime/asm_amd64.s:481 +0x8 fp=0x3fca1feb98e0 sp=0x3fca1feb98d0 pc=0x7ff76ab55c08
+runtime.(*mheap).alloc(0x7ff76ae7ea00?, 0x3fca1feb9960?, 0xab?)
+	runtime/mheap.go:1002 +0x57 fp=0x3fca1feb9928 sp=0x3fca1feb98e0 pc=0x7ff76ab0a3f7
+runtime.(*mcentral).grow(0x31daa590?)
+	runtime/mcentral.go:253 +0x36 fp=0x3fca1feb9958 sp=0x3fca1feb9928 pc=0x7ff76aaf3c56
+runtime.(*mcentral).cacheSpan(0x7ff76ae99878)
+	runtime/mcentral.go:171 +0x450 fp=0x3fca1feb99d0 sp=0x3fca1feb9958 pc=0x7ff76aaf3ad0
+runtime.(*mcache).refill(0x1d031da0108, 0x30?)
+	runtime/mcache.go:205 +0x16b fp=0x3fca1feb9a10 sp=0x3fca1feb99d0 pc=0x7ff76aaf30cb
+runtime.(*mcache).nextFree(0x1d031da0108, 0x61)
+	runtime/malloc.go:1006 +0x7e fp=0x3fca1feb9a48 sp=0x3fca1feb9a10 pc=0x7ff76aaec21e
+runtime.mallocgcSmallNoscan(0x40?, 0x7ff76ae3ed30?, 0x0?)
+	runtime/malloc.go:1403 +0x185 fp=0x3fca1feb9aa0 sp=0x3fca1feb9a48 pc=0x7ff76aaec525
+runtime.mallocgc(0x1900, 0x7ff76ae43700, 0x1)
+	runtime/malloc.go:1125 +0x113 fp=0x3fca1feb9ad0 sp=0x3fca1feb9aa0 pc=0x7ff76ab4f453
+runtime.makeslice(0x3fca1feb9bb4?, 0x7ff76aae19a0?, 0x7ff76ae7ed50?)
+	runtime/slice.go:117 +0x49 fp=0x3fca1feb9af8 sp=0x3fca1feb9ad0 pc=0x7ff76ab52709
+time.initLocalFromTZI(0x3fca1feb9bb4)
+	time/zoneinfo_windows.go:186 +0x1b7 fp=0x3fca1feb9ba8 sp=0x3fca1feb9af8 pc=0x7ff76ab9c297
+time.initLocal()
+	time/zoneinfo_windows.go:236 +0xae fp=0x3fca1feb9c70 sp=0x3fca1feb9ba8 pc=0x7ff76ab9c6ee
+sync.(*Once).doSlow(0x10000000000?, 0x1d031daa9f0?)
+	sync/once.go:78 +0xab fp=0x3fca1feb9cc8 sp=0x3fca1feb9c70 pc=0x7ff76ab6436b
+sync.(*Once).Do(...)
+	sync/once.go:69
+time.(*Location).get(0x7ff76ae7d660)
+	time/zoneinfo.go:96 +0x45 fp=0x3fca1feb9ce8 sp=0x3fca1feb9cc8 pc=0x7ff76ab99305
+time.(*Location).lookup(0x3fca1feb9d60?, 0x6b34556e)
+	time/zoneinfo.go:150 +0x1c fp=0x3fca1feb9d50 sp=0x3fca1feb9ce8 pc=0x7ff76ab9961c
+time.Time.Zone({0x3fca1feb9d88, 0x7ff76ac296ba, 0x3fca1fe680e0})
+	time/time.go:1404 +0x45 fp=0x3fca1feb9d70 sp=0x3fca1feb9d50 pc=0x7ff76ab98965
+github.com/BurntSushi/toml/internal.init.func1(...)
+	github.com/BurntSushi/toml@v1.6.0/internal/tz.go:32
+github.com/BurntSushi/toml/internal.init()
+	github.com/BurntSushi/toml@v1.6.0/internal/tz.go:32 +0x1c fp=0x3fca1feb9d98 sp=0x3fca1feb9d70 pc=0x7ff76ac451fc
+runtime.doInit1(0x7ff76ae56e50)
+	runtime/proc.go:8154 +0xda fp=0x3fca1feb9eb8 sp=0x3fca1feb9d98 pc=0x7ff76ab2b35a
+runtime.doInit(...)
+	runtime/proc.go:8121
+runtime.main()
+	runtime/proc.go:269 +0x385 fp=0x3fca1feb9fe0 sp=0x3fca1feb9eb8 pc=0x7ff76ab1d425
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x3fca1feb9fe8 sp=0x3fca1feb9fe0 pc=0x7ff76ab57781
+
+goroutine 2 gp=0x3fca1feb2780 m=nil [force gc (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x3fca1feb5fa8 sp=0x3fca1feb5f88 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.forcegchelper()
+	runtime/proc.go:387 +0xb8 fp=0x3fca1feb5fe0 sp=0x3fca1feb5fa8 pc=0x7ff76ab1d738
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x3fca1feb5fe8 sp=0x3fca1feb5fe0 pc=0x7ff76ab57781
+created by runtime.init.7 in goroutine 1
+	runtime/proc.go:375 +0x1a
+
+goroutine 3 gp=0x3fca1feb2b40 m=nil [GC sweep wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x3fca1feb7f88 sp=0x3fca1feb7f68 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.bgsweep(0x3fca1fec2000)
+	runtime/mgcsweep.go:279 +0x94 fp=0x3fca1feb7fc8 sp=0x3fca1feb7f88 pc=0x7ff76ab06f34
+runtime.gcenable.gowrap1()
+	runtime/mgc.go:214 +0x17 fp=0x3fca1feb7fe0 sp=0x3fca1feb7fc8 pc=0x7ff76ab48517
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x3fca1feb7fe8 sp=0x3fca1feb7fe0 pc=0x7ff76ab57781
+created by runtime.gcenable in goroutine 1
+	runtime/mgc.go:214 +0x66
+
+goroutine 4 gp=0x3fca1feb2d20 m=nil [GC scavenge wait]:
+runtime.gopark(0x3fca1fec2000?, 0x7ff76ac9e4a8?, 0x1?, 0x0?, 0x3fca1feb2d20?)
+	runtime/proc.go:474 +0xca fp=0x3fca1fec9f78 sp=0x3fca1fec9f58 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.(*scavengerState).park(0x7ff76ae7d6e0)
+	runtime/mgcscavenge.go:425 +0x49 fp=0x3fca1fec9fa8 sp=0x3fca1fec9f78 pc=0x7ff76ab04b09
+runtime.bgscavenge(0x3fca1fec2000)
+	runtime/mgcscavenge.go:653 +0x3c fp=0x3fca1fec9fc8 sp=0x3fca1fec9fa8 pc=0x7ff76ab0505c
+runtime.gcenable.gowrap2()
+	runtime/mgc.go:215 +0x17 fp=0x3fca1fec9fe0 sp=0x3fca1fec9fc8 pc=0x7ff76ab484d7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x3fca1fec9fe8 sp=0x3fca1fec9fe0 pc=0x7ff76ab57781
+created by runtime.gcenable in goroutine 1
+	runtime/mgc.go:215 +0xa5
+
+goroutine 5 gp=0x3fca1feb30e0 m=nil [GOMAXPROCS updater (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	runtime/proc.go:474 +0xca fp=0x3fca1fecbf88 sp=0x3fca1fecbf68 pc=0x7ff76ab510ca
+runtime.goparkunlock(...)
+	runtime/proc.go:480
+runtime.updateMaxProcsGoroutine()
+	runtime/proc.go:7146 +0xe7 fp=0x3fca1fecbfe0 sp=0x3fca1fecbf88 pc=0x7ff76ab2a2e7
+runtime.goexit({})
+	runtime/asm_amd64.s:1264 +0x1 fp=0x3fca1fecbfe8 sp=0x3fca1fecbfe0 pc=0x7ff76ab57781
+created by runtime.defaultGOMAXPROCSUpdateEnable in goroutine 1
+	runtime/proc.go:7134 +0x37
+hog: allocation failed after 752 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 88 MB: The paging file is too small for this operation to complete.
+agent a11: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 0 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+agent a12: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 40 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 88 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 40 MB: The paging file is too small for this operation to complete.
+agent a13: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 8 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 40 MB: The paging file is too small for this operation to complete.
+agent a14: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 80 MB: The paging file is too small for this operation to complete.
+agent a15: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 64 MB: The paging file is too small for this operation to complete.
+agent a16: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 24 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 8 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 72 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 16 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 288 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 152 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 224 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 360 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 376 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 264 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 712 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 280 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 200 MB: The paging file is too small for this operation to complete.
+swarm: 16 agents done, 16 with failures
+agent a14: idle allocation failed: The paging file is too small for this operation to complete.
+fatal error: out of memory allocating heap arena map
+agent a15: idle allocation failed: The paging file is too small for this operation to complete.
+
+runtime stack:
+runtime.throw({0x7ff6132b1af4?, 0xfe665ff2b0?})
+	runtime/panic.go:1245 +0x4d fp=0xfe665ff228 sp=0xfe665ff1f8 pc=0x7ff6130b1bcd
+runtime.(*mheap).sysAlloc(0x7ff613542780, 0x0?, 0x7ff613552b80, 0x7ff613552ba8)
+	runtime/malloc.go:866 +0x378 fp=0xfe665ff300 sp=0xfe665ff228 pc=0x7ff61304c058
+runtime.(*mheap).grow(0x7ff613542780, 0x0?)
+	runtime/mheap.go:1565 +0x7d fp=0xfe665ff388 sp=0xfe665ff300 pc=0x7ff61306b51d
+runtime.(*mheap).allocSpan(0x7ff613542780, 0x1, 0x0, 0x24)
+	runtime/mheap.go:1290 +0x1b3 fp=0xfe665ff438 sp=0xfe665ff388 pc=0x7ff61306acf3
+runtime.(*mheap).alloc.func1()
+	runtime/mheap.go:1008 +0x5c fp=0xfe665ff480 sp=0xfe665ff438 pc=0x7ff6130a993c
+runtime.(*mheap).alloc(0x7ff600000004?, 0xfe00002000?, 0x4?)
+	runtime/mheap.go:1002 +0x57 fp=0xfe665ff4c8 sp=0xfe665ff480 pc=0x7ff61306a777
+runtime.(*mcentral).grow(0x20000000?)
+	runtime/mcentral.go:253 +0x36 fp=0xfe665ff4f8 sp=0xfe665ff4c8 pc=0x7ff613053fd6
+runtime.(*mcentral).cacheSpan(0x7ff613554718)
+	runtime/mcentral.go:171 +0x450 fp=0xfe665ff570 sp=0xfe665ff4f8 pc=0x7ff613053e50
+runtime.(*mcache).refill(0x2926c410108, 0x60?)
+	runtime/mcache.go:205 +0x16b fp=0xfe665ff5b0 sp=0xfe665ff570 pc=0x7ff61305344b
+runtime.(*mcache).nextFree(0x2926c410108, 0x24)
+	runtime/malloc.go:1006 +0x7e fp=0xfe665ff5e8 sp=0xfe665ff5b0 pc=0x7ff61304c55e
+runtime.mallocgcSmallScanNoHeader(0x100, 0x7ff6134b4f30)
+	runtime/malloc.go:1535 +0x145 fp=0xfe665ff648 sp=0xfe665ff5e8 pc=0x7ff61304cb25
+runtime.mallocgc(0x100, 0x7ff6134b4f30, 0x1)
+	runtime/malloc.go:1131 +0x105 fp=0xfe665ff678 sp=0xfe665ff648 pc=0x7ff6130afb85
+runtime.newobject(0x7ff613059215?)
+	runtime/malloc.go:2141 +0x25 fp=0xfe665ff6a0 sp=0xfe665ff678 pc=0x7ff61304d5e5
+internal/cpu.doinit()
+	internal/cpu/cpu_x86.go:73 +0x1e fp=0xfe665ff708 sp=0xfe665ff6a0 pc=0x7ff6130315fe
+internal/cpu.Initialize({0x0, 0x0})
+	internal/cpu/cpu.go:196 +0x1d fp=0xfe665ff728 sp=0xfe665ff708 pc=0x7ff61303109d
+runtime.cpuinit(...)
+	runtime/proc.go:773
+runtime.schedinit()
+	runtime/proc.go:891 +0xfc fp=0xfe665ff780 sp=0xfe665ff728 pc=0x7ff61307e9dc
+runtime.rt0_go()
+	runtime/asm_amd64.s:340 +0x13d fp=0xfe665ff788 sp=0xfe665ff780 pc=0x7ff6130b68fd
+agent a16: idle allocation failed: The paging file is too small for this operation to complete.
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory pressure (YELLOW): one heavy job at a time)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory pressure (YELLOW): one heavy job at a time)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarm: 16 agents done, 3 with failures
+hog: allocation failed after 344 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 328 MB: The paging file is too small for this operation to complete.
+agent a10: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 0 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 64 MB: The paging file is too small for this operation to complete.
+agent a11: idle allocation failed: The paging file is too small for this operation to complete.
+agent a12: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+agent a13: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 96 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 24 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 80 MB: The paging file is too small for this operation to complete.
+agent a14: idle allocation failed: The paging file is too small for this operation to complete.
+agent a15: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 8 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 16 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 0 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 16 MB: The paging file is too small for this operation to complete.
+agent a16: idle allocation failed: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 96 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 112 MB: The paging file is too small for this operation to complete.
+fatal error: out of memory allocating heap arena map
+
+runtime stack:
+runtime.throw({0x7ff76ac9693d?, 0x715f9ff840?})
+	runtime/panic.go:1245 +0x4d fp=0x715f9ff7b8 sp=0x715f9ff788 pc=0x7ff76ab50fad
+runtime.(*mheap).sysAlloc(0x7ff76ae84b20, 0x0?, 0x7ff76ae94f20, 0x7ff76ae94f48)
+	runtime/malloc.go:866 +0x378 fp=0x715f9ff890 sp=0x715f9ff7b8 pc=0x7ff76aaebd18
+runtime.(*mheap).grow(0x7ff76ae84b20, 0x0?)
+	runtime/mheap.go:1565 +0x7d fp=0x715f9ff918 sp=0x715f9ff890 pc=0x7ff76ab0b19d
+runtime.(*mheap).allocSpan(0x7ff76ae84b20, 0x1, 0x0, 0x24)
+	runtime/mheap.go:1290 +0x1b3 fp=0x715f9ff9c8 sp=0x715f9ff918 pc=0x7ff76ab0a973
+runtime.(*mheap).alloc.func1()
+	runtime/mheap.go:1008 +0x5c fp=0x715f9ffa10 sp=0x715f9ff9c8 pc=0x7ff76ab491fc
+runtime.(*mheap).alloc(0x7ff700000004?, 0x7100002000?, 0x4?)
+	runtime/mheap.go:1002 +0x57 fp=0x715f9ffa58 sp=0x715f9ffa10 pc=0x7ff76ab0a3f7
+runtime.(*mcentral).grow(0x20000000?)
+	runtime/mcentral.go:253 +0x36 fp=0x715f9ffa88 sp=0x715f9ffa58 pc=0x7ff76aaf3c56
+runtime.(*mcentral).cacheSpan(0x7ff76ae96ab8)
+	runtime/mcentral.go:171 +0x450 fp=0x715f9ffb00 sp=0x715f9ffa88 pc=0x7ff76aaf3ad0
+runtime.(*mcache).refill(0x1f126410108, 0x0?)
+	runtime/mcache.go:205 +0x16b fp=0x715f9ffb40 sp=0x715f9ffb00 pc=0x7ff76aaf30cb
+runtime.(*mcache).nextFree(0x1f126410108, 0x24)
+	runtime/malloc.go:1006 +0x7e fp=0x715f9ffb78 sp=0x715f9ffb40 pc=0x7ff76aaec21e
+runtime.mallocgcSmallScanNoHeader(0x100, 0x7ff76ae17d00)
+	runtime/malloc.go:1535 +0x145 fp=0x715f9ffbd8 sp=0x715f9ffb78 pc=0x7ff76aaec7e5
+runtime.mallocgc(0x100, 0x7ff76ae17d00, 0x1)
+	runtime/malloc.go:1131 +0x105 fp=0x715f9ffc08 sp=0x715f9ffbd8 pc=0x7ff76ab4f445
+runtime.newobject(0x7ff76aaf8e95?)
+	runtime/malloc.go:2141 +0x25 fp=0x715f9ffc30 sp=0x715f9ffc08 pc=0x7ff76aaed2a5
+internal/cpu.doinit()
+	internal/cpu/cpu_x86.go:73 +0x1e fp=0x715f9ffc98 sp=0x715f9ffc30 pc=0x7ff76aad233e
+internal/cpu.Initialize({0x0, 0x0})
+	internal/cpu/cpu.go:196 +0x1d fp=0x715f9ffcb8 sp=0x715f9ffc98 pc=0x7ff76aad1ddd
+runtime.cpuinit(...)
+	runtime/proc.go:773
+runtime.schedinit()
+	runtime/proc.go:891 +0xfc fp=0x715f9ffd10 sp=0x715f9ffcb8 pc=0x7ff76ab1e29c
+runtime.rt0_go()
+	runtime/asm_amd64.s:340 +0x13d fp=0x715f9ffd18 sp=0x715f9ffd10 pc=0x7ff76ab55abd
+hog: allocation failed after 120 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 72 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 232 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 656 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 496 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 304 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 504 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 192 MB: The paging file is too small for this operation to complete.
+hog: allocation failed after 192 MB: The paging file is too small for this operation to complete.
+swarm: 16 agents done, 15 with failures
+agent a14: idle allocation failed: The paging file is too small for this operation to complete.
+agent a15: idle allocation failed: The paging file is too small for this operation to complete.
+agent a16: idle allocation failed: The paging file is too small for this operation to complete.
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 8 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 2 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 5 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 9 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 6 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 10 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory is critically low (RED); waiting for it to recover)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory pressure (ORANGE): one heavy job at a time)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 3 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, memory pressure (YELLOW): one heavy job at a time)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 7 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 4 in the queue, behind an earlier job in the queue)
+swarmtamer: waiting for a free slot (number 1 in the queue, not enough free memory yet (job needs about 860 MB))
+swarm: 16 agents done, 3 with failures

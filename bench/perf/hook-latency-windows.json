@@ -1,0 +1,27 @@
+{
+  "os": "windows",
+  "series": [
+    {
+      "name": "program start alone (`version`)",
+      "runs": 200,
+      "P50": 13.796,
+      "P95": 14.998,
+      "Max": 43.605
+    },
+    {
+      "name": "pre-tool-use, command that needs no slot",
+      "runs": 200,
+      "P50": 14.315,
+      "P95": 16.527,
+      "Max": 46.704
+    },
+    {
+      "name": "pre-tool-use, heavy command, slot free",
+      "runs": 200,
+      "P50": 27.395,
+      "P95": 29.736,
+      "Max": 63.823
+    }
+  ],
+  "when": "2026-12-29T11:03:04-05:00"
+}

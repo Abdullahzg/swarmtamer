@@ -1,0 +1,81 @@
+name: ci
+
+# This file has not run yet: it starts working when the repository is pushed
+# to GitHub. Until a part of it has been seen green on GitHub's machines, that
+# part is marked below as "reports only": its result is shown, and a failure
+# there does not fail the workflow.
+#
+# Required (a failure fails the workflow): lint, unit and contract tests and
+# the packaging tests on Windows and Linux, then the release build.
+# Reports only: everything on macOS (the macOS build compiles and has never
+# been run anywhere), and the trip test plus the integration tests in a memory
+# cage on all three systems (run on a Windows 11 laptop and inside WSL, never
+# on a hosted runner).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            reports-only: false
+          - os: ubuntu-latest
+            reports-only: false
+          - os: macos-latest
+            reports-only: true
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.reports-only }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Lint (gofmt, go vet for three systems)
+        run: go run ./tools/dev lint
+      - name: Unit and contract tests
+        run: go run ./tools/dev test
+      - name: Packaging tests
+        run: go run ./tools/dev pkg
+
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true # reports only, see the note at the top
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Watchdog trip test
+        run: go run ./tools/dev triptest
+      - name: Integration tests in a cage
+        run: go run ./tools/dev l3
+
+  release-build:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Cross-compile every platform
+        run: go run ./tools/dev release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/

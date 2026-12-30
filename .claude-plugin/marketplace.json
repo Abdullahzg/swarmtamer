@@ -1,0 +1,16 @@
+{
+  "name": "swarmtamer",
+  "owner": {
+    "name": "Abdullahzg"
+  },
+  "metadata": {
+    "description": "swarmtamer: run more AI agents on one PC without the freeze."
+  },
+  "plugins": [
+    {
+      "name": "swarmtamer",
+      "source": "./plugin",
+      "description": "Heavy commands from all your agents take turns, so the PC stays responsive. Needs the swarmtamer program installed."
+    }
+  ]
+}

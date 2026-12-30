@@ -1,0 +1,38 @@
+{
+  "os": "windows",
+  "rows": [
+    {
+      "name": "real process table, calm",
+      "hz": 1,
+      "samples": 20,
+      "system_processes": 370,
+      "agents": 0,
+      "cpu_pct_mean": 1.093359581637554,
+      "cpu_pct_max": 3.1234791779882376,
+      "busy_pct_mean": 0.5836493460432914,
+      "cpu_pct_exact": 0.6245343543084452,
+      "cpu_exact_measured": true,
+      "rss_mb_max": 6.5703125,
+      "pass_ms_mean": 4.066312718057857,
+      "process_tables_per_sec": 0.9996631784869565,
+      "memory_readings_per_sec": 0
+    },
+    {
+      "name": "real process table, under pressure",
+      "hz": 4,
+      "samples": 20,
+      "system_processes": 368,
+      "agents": 0,
+      "cpu_pct_mean": 1.868478576686759,
+      "cpu_pct_max": 12.439969682301088,
+      "busy_pct_mean": 1.9735341287766037,
+      "cpu_pct_exact": 2.0990310343207046,
+      "cpu_exact_measured": true,
+      "rss_mb_max": 7.81640625,
+      "pass_ms_mean": 4.5923541386104585,
+      "process_tables_per_sec": 3.9923550603074123,
+      "memory_readings_per_sec": 0
+    }
+  ],
+  "when": "2026-12-29T10:56:47-05:00"
+}

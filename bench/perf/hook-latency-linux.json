@@ -1,0 +1,27 @@
+{
+  "os": "linux",
+  "series": [
+    {
+      "name": "program start alone (`version`)",
+      "runs": 200,
+      "P50": 3.358,
+      "P95": 3.663,
+      "Max": 3.848
+    },
+    {
+      "name": "pre-tool-use, command that needs no slot",
+      "runs": 200,
+      "P50": 3.755,
+      "P95": 4.226,
+      "Max": 4.69
+    },
+    {
+      "name": "pre-tool-use, heavy command, slot free",
+      "runs": 200,
+      "P50": 4.786,
+      "P95": 5.178,
+      "Max": 5.854
+    }
+  ],
+  "when": "2026-12-29T17:16:34-05:00"
+}

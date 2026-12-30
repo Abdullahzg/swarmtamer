@@ -1,0 +1,354 @@
+// Package cmdline splits shell command strings into simple commands. It is
+// shared by the heavy-command classifier and by display shortening, so both
+// agree on what a command "is". It is pure: no OS calls.
+package cmdline
+
+import (
+	"regexp"
+	"strings"
+)
+
+// Split breaks one string into words, honouring single and double quotes. It
+// never fails. Backslash escapes a following double quote (and itself before a
+// quote); other backslashes are literal so Windows paths survive.
+func Split(s string) []string {
+	var out []string
+	var cur strings.Builder
+	var quote rune
+	has := false
+	rs := []rune(s)
+	for i := 0; i < len(rs); i++ {
+		r := rs[i]
+		switch {
+		case r == '\\' && quote != '\'' && i+1 < len(rs) && rs[i+1] == '"':
+			cur.WriteRune('"')
+			has = true
+			i++
+		case quote != 0:
+			if r == quote {
+				quote = 0
+			} else {
+				cur.WriteRune(r)
+			}
+		case r == '"' || r == '\'':
+			quote = r
+			has = true
+		case r == ' ' || r == '\t' || r == '\n' || r == '\r':
+			if has || cur.Len() > 0 {
+				out = append(out, cur.String())
+				cur.Reset()
+				has = false
+			}
+		default:
+			cur.WriteRune(r)
+		}
+	}
+	if has || cur.Len() > 0 {
+		out = append(out, cur.String())
+	}
+	return out
+}
+
+// segments splits a command string at shell operators that are outside quotes:
+// && || ; | & and newlines. Redirections and their targets are dropped, and
+// grouping parentheses are treated as separators. Each segment is returned as
+// raw text.
+func segments(s string) []string {
+	var out []string
+	var cur strings.Builder
+	flush := func() {
+		if t := strings.TrimSpace(cur.String()); t != "" {
+			out = append(out, t)
+		}
+		cur.Reset()
+	}
+	rs := []rune(s)
+	var quote rune
+	for i := 0; i < len(rs); i++ {
+		r := rs[i]
+		if quote != 0 {
+			cur.WriteRune(r)
+			if r == quote {
+				quote = 0
+			}
+			continue
+		}
+		switch r {
+		case '"', '\'':
+			quote = r
+			cur.WriteRune(r)
+		case '\\':
+			// Keep an escaped quote together so it does not open a quote.
+			cur.WriteRune(r)
+			if i+1 < len(rs) && rs[i+1] == '"' {
+				cur.WriteRune(rs[i+1])
+				i++
+			}
+		case '$':
+			// $( ... ) command substitution stays inside the word.
+			cur.WriteRune(r)
+			if i+1 < len(rs) && rs[i+1] == '(' {
+				depth := 0
+				for i++; i < len(rs); i++ {
+					cur.WriteRune(rs[i])
+					if rs[i] == '(' {
+						depth++
+					} else if rs[i] == ')' {
+						depth--
+						if depth == 0 {
+							break
+						}
+					}
+				}
+			}
+		case '>', '<':
+			// Redirection: drop the operator and its target (and a leading fd digit).
+			str := cur.String()
+			if n := len(str); n > 0 && str[n-1] >= '0' && str[n-1] <= '9' && (n == 1 || str[n-2] == ' ') {
+				cur.Reset()
+				cur.WriteString(str[:n-1])
+			}
+			for i+1 < len(rs) && (rs[i+1] == '>' || rs[i+1] == '&' || rs[i+1] == '<') {
+				i++
+			}
+			for i+1 < len(rs) && (rs[i+1] == ' ' || rs[i+1] == '\t') {
+				i++
+			}
+			var q rune
+			for i+1 < len(rs) {
+				c := rs[i+1]
+				if q != 0 {
+					if c == q {
+						q = 0
+					}
+					i++
+					continue
+				}
+				if c == '"' || c == '\'' {
+					q = c
+					i++
+					continue
+				}
+				if c == ' ' || c == '\t' || c == '\n' || c == ';' || c == '&' || c == '|' || c == ')' {
+					break
+				}
+				i++
+			}
+			cur.WriteRune(' ')
+		case ';', '\n', '(', ')', '{', '}':
+			flush()
+		case '&', '|':
+			if i+1 < len(rs) && rs[i+1] == r {
+				i++
+			}
+			flush()
+		default:
+			cur.WriteRune(r)
+		}
+	}
+	flush()
+	return out
+}
+
+// Base returns the lower-case command name without directory or a Windows
+// executable extension.
+func Base(word string) string {
+	if i := strings.LastIndexAny(word, `/\`); i >= 0 {
+		word = word[i+1:]
+	}
+	l := strings.ToLower(word)
+	for _, ext := range []string{".exe", ".cmd", ".bat", ".com", ".ps1"} {
+		if strings.HasSuffix(l, ext) {
+			return l[:len(l)-len(ext)]
+		}
+	}
+	return l
+}
+
+var (
+	reAssign = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*=`)
+	rePSVar  = regexp.MustCompile(`^\$[A-Za-z_{(:]`)
+	// reProgram is what a command name can look like once its directory is
+	// removed. Expressions such as [type]::Method or @{...} do not match.
+	reProgram = regexp.MustCompile(`^[A-Za-z0-9_][A-Za-z0-9_.+\-]*$`)
+	// prefixes are words that run the command that follows them.
+	prefixes = map[string]bool{"env": true, "sudo": true, "time": true, "nice": true, "nohup": true, "command": true, "exec": true, "call": true, "start": true, "builtin": true, "stdbuf": true, "ionice": true, "timeout": true, "winpty": true, "doas": true}
+	// Shells whose -c / /c / -Command argument is itself a command string.
+	posixShells = map[string]bool{"sh": true, "bash": true, "zsh": true, "dash": true, "fish": true, "ksh": true}
+	psShells    = map[string]bool{"pwsh": true, "powershell": true}
+)
+
+// IsShell reports whether a command name is a shell.
+func IsShell(base string) bool { return posixShells[base] || psShells[base] || base == "cmd" }
+
+var reCmdC = regexp.MustCompile(`(?i)(^|\s)/[ck]\s+(.*)$`)
+
+// unwrap returns the command string a shell wrapper runs, when the simple
+// command is `bash -c "..."`, `cmd /c ...` or `powershell -Command ...`.
+func unwrap(raw string, argv []string) (string, bool) {
+	if len(argv) < 2 {
+		return "", false
+	}
+	base := Base(argv[0])
+	switch {
+	case posixShells[base]:
+		for i := 1; i < len(argv); i++ {
+			a := argv[i]
+			if a == "-c" || (len(a) > 2 && a[0] == '-' && a[1] != '-' && strings.HasSuffix(a, "c")) {
+				if i+1 < len(argv) {
+					return argv[i+1], true
+				}
+				return "", false
+			}
+			if !strings.HasPrefix(a, "-") {
+				return "", false // a script file
+			}
+		}
+	case psShells[base]:
+		for i := 1; i < len(argv); i++ {
+			la := strings.ToLower(argv[i])
+			if la == "-command" || la == "-c" || la == "-commandwithargs" {
+				if i+1 < len(argv) {
+					return strings.Join(argv[i+1:], " "), true
+				}
+				return "", false
+			}
+			if la == "-encodedcommand" || la == "-e" || la == "-ec" || la == "-file" || la == "-f" {
+				return "", false
+			}
+		}
+	}
+	return "", false
+}
+
+// Simple returns every simple command in a command string as argument lists,
+// in order. Shell wrappers are unwrapped (`bash -c "a && b"` yields a and b),
+// environment assignments and prefix words such as `env` or `sudo` are
+// dropped, and PowerShell variable assignments are skipped.
+func Simple(raw string) [][]string {
+	var out [][]string
+	collect(raw, 0, &out)
+	return out
+}
+
+// unwrapCmd handles `cmd /c <rest of line>`. Everything after /c belongs to
+// cmd, including operators, and cmd strips one pair of outer quotes, so this
+// has to look at the raw text before it is split into segments.
+func unwrapCmd(raw string) (string, bool) {
+	words := Split(raw)
+	if len(words) < 2 || Base(words[0]) != "cmd" {
+		return "", false
+	}
+	m := reCmdC.FindStringSubmatch(raw)
+	if m == nil {
+		return "", false
+	}
+	inner := strings.TrimSpace(m[2])
+	if len(inner) >= 2 && inner[0] == '"' && inner[len(inner)-1] == '"' {
+		body := inner[1 : len(inner)-1]
+		lb := strings.ToLower(body)
+		program := strings.Count(inner, `"`) == 2 &&
+			(strings.HasSuffix(lb, ".exe") || strings.HasSuffix(lb, ".cmd") || strings.HasSuffix(lb, ".bat") || strings.HasSuffix(lb, ".com"))
+		if !program {
+			inner = body
+		}
+	}
+	return inner, inner != ""
+}
+
+func collect(raw string, depth int, out *[][]string) {
+	if depth < 4 {
+		if inner, ok := unwrapCmd(raw); ok {
+			before := len(*out)
+			collect(inner, depth+1, out)
+			if len(*out) == before {
+				*out = append(*out, []string{"cmd"})
+			}
+			return
+		}
+	}
+	for _, seg := range segments(raw) {
+		argv := Split(seg)
+		// Strip assignments, prefix words and the PowerShell call operator.
+		for len(argv) > 0 {
+			w := argv[0]
+			switch {
+			case reAssign.MatchString(w):
+				argv = argv[1:]
+			case prefixes[Base(w)] && len(argv) > 1:
+				argv = argv[1:]
+				// Options of the prefix word (sudo -E, nice -n 5, timeout 30).
+				for len(argv) > 1 && (strings.HasPrefix(argv[0], "-") || isNumber(argv[0])) {
+					argv = argv[1:]
+				}
+			case w == "&" || w == ".":
+				argv = argv[1:]
+			default:
+				goto stripped
+			}
+		}
+	stripped:
+		if len(argv) == 0 {
+			continue
+		}
+		if rePSVar.MatchString(argv[0]) || !reProgram.MatchString(Base(argv[0])) {
+			continue // a PowerShell assignment or an expression, not a program
+		}
+		if depth < 4 {
+			if Base(argv[0]) == "cmd" {
+				before := len(*out)
+				collect(seg, depth+1, out) // re-enter through unwrapCmd
+				if len(*out) > before {
+					continue
+				}
+			} else if inner, ok := unwrap(seg, argv); ok {
+				before := len(*out)
+				collect(inner, depth+1, out)
+				if len(*out) > before {
+					continue
+				}
+				// Nothing recognisable inside: keep just the shell name.
+				*out = append(*out, argv[:1])
+				continue
+			}
+		}
+		*out = append(*out, argv)
+	}
+}
+
+func isNumber(s string) bool {
+	if s == "" {
+		return false
+	}
+	for _, r := range s {
+		if (r < '0' || r > '9') && r != '.' {
+			return false
+		}
+	}
+	return true
+}
+
+// trivial commands never say what a compound command is doing.
+var trivial = map[string]bool{"try": true, "catch": true, "finally": true, "if": true, "else": true, "elseif": true, "elif": true, "then": true, "fi": true, "do": true, "done": true, "while": true, "for": true, "foreach": true, "function": true, "param": true, "return": true, "begin": true, "end": true, "case": true, "esac": true, "in": true, "cd": true, "chcp": true, "set": true, "echo": true, "rem": true, "title": true, "pushd": true, "popd": true, "export": true, "source": true, "true": true, ":": true, "setlocal": true, "endlocal": true, "cls": true, "clear": true, "unset": true, "alias": true, "set-location": true, "write-host": true, "write-output": true, "sleep": true, "start-sleep": true, "exit": true, "test": true, "[": true, "printf": true, "pwd": true, "ls": true, "dir": true, "cat": true, "type": true, "mkdir": true, "which": true, "where": true, "get-date": true, "out-string": true, "select-object": true, "foreach-object": true, "where-object": true, "tee": true, "head": true, "tail": true, "grep": true, "sort": true, "wc": true, "tr": true, "cut": true, "sed": true, "awk": true, "xargs": true, "out-null": true, "format-table": true, "format-list": true}
+
+// reCmdlet matches PowerShell built-in cmdlets (Verb-Noun). They are plumbing:
+// Get-Content, Invoke-Expression, Out-File and so on.
+var reCmdlet = regexp.MustCompile(`^(get|set|new|remove|invoke|out|write|read|select|where|foreach|format|test|start|stop|add|clear|convertto|convertfrom|measure|sort|group|copy|move|rename|join|split|import|export|resolve|push|pop|wait|expand|compress|update|register|unregister|enable|disable|compare|tee)-[a-z]+$`)
+
+// IsTrivial reports whether a command name is plumbing (cd, echo, grep ...).
+func IsTrivial(base string) bool { return trivial[base] || reCmdlet.MatchString(base) }
+
+// Main returns the most telling simple command: the first one that is not
+// plumbing. It returns nil when there is none.
+func Main(raw string) []string {
+	cmds := Simple(raw)
+	for _, c := range cmds {
+		if !IsTrivial(Base(c[0])) {
+			return c
+		}
+	}
+	if len(cmds) > 0 {
+		return cmds[0]
+	}
+	return nil
+}

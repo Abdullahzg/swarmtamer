@@ -1,0 +1,9 @@
+{
+    "session_id":  "00000000-0000-4000-8000-000000000001",
+    "transcript_path":  "C:\\Users\\user\\.claude\\projects\\C--work-demo\\00000000-0000-4000-8000-000000000001.jsonl",
+    "cwd":  "C:\\work\\demo",
+    "prompt_id":  "00000000-0000-4000-8000-0000000000aa",
+    "agent_id":  "a000000000000001",
+    "agent_type":  "general-purpose",
+    "hook_event_name":  "SubagentStart"
+}

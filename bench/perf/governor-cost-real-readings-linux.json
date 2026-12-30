@@ -1,0 +1,38 @@
+{
+  "os": "linux",
+  "rows": [
+    {
+      "name": "real readings, GREEN, nobody watching",
+      "hz": 1,
+      "samples": 20,
+      "system_processes": 65,
+      "agents": 0,
+      "cpu_pct_mean": 0.1748577831589639,
+      "cpu_pct_max": 0.49973271720660295,
+      "busy_pct_mean": 0.11618923892740818,
+      "cpu_pct_exact": 0.1872073822835186,
+      "cpu_exact_measured": true,
+      "rss_mb_max": 9.875,
+      "pass_ms_mean": 1.54523976320664,
+      "process_tables_per_sec": 0.4682416854902432,
+      "memory_readings_per_sec": 0.4682416854902432
+    },
+    {
+      "name": "real readings, YELLOW",
+      "hz": 4,
+      "samples": 40,
+      "system_processes": 65,
+      "agents": 0,
+      "cpu_pct_mean": 0.44845947694573296,
+      "cpu_pct_max": 0.9982573979627907,
+      "busy_pct_mean": 0.31984454495395664,
+      "cpu_pct_exact": 0.4438537450839304,
+      "cpu_exact_measured": true,
+      "rss_mb_max": 11,
+      "pass_ms_mean": 1.6597728036747985,
+      "process_tables_per_sec": 0.9362563503442671,
+      "memory_readings_per_sec": 2.8087690510328014
+    }
+  ],
+  "when": "2026-12-29T17:24:03-05:00"
+}

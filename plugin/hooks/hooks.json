@@ -1,0 +1,105 @@
+{
+  "description": "swarmtamer: heavy shell commands and subagent starts wait their turn. Does nothing if the swarmtamer program is not installed.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v swarmtamer >/dev/null 2>&1 && exec swarmtamer hook session-start; echo 'The swarmtamer plugin is on, but the swarmtamer program is not installed, so nothing is being governed. Install it: https://github.com/Abdullahzg/swarmtamer#install'",
+            "shell": "bash",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v swarmtamer >/dev/null 2>&1 || exit 0; exec swarmtamer hook pre-tool-use",
+            "shell": "bash",
+            "timeout": 540,
+            "statusMessage": "swarmtamer: waiting for a free slot"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v swarmtamer >/dev/null 2>&1 || exit 0; exec swarmtamer hook pre-tool-use",
+            "shell": "bash",
+            "timeout": 150,
+            "statusMessage": "swarmtamer: checking memory before a subagent"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v swarmtamer >/dev/null 2>&1 || exit 0; exec swarmtamer hook post-tool-use",
+            "shell": "bash",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v swarmtamer >/dev/null 2>&1 || exit 0; exec swarmtamer hook post-tool-use-failure",
+            "shell": "bash",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v swarmtamer >/dev/null 2>&1 || exit 0; exec swarmtamer hook subagent-start",
+            "shell": "bash",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v swarmtamer >/dev/null 2>&1 || exit 0; exec swarmtamer hook subagent-stop",
+            "shell": "bash",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v swarmtamer >/dev/null 2>&1 || exit 0; exec swarmtamer hook session-end",
+            "shell": "bash",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

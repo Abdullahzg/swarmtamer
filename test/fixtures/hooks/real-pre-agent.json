@@ -1,0 +1,22 @@
+{
+    "session_id":  "00000000-0000-4000-8000-000000000001",
+    "transcript_path":  "C:\\Users\\user\\.claude\\projects\\C--work-demo\\00000000-0000-4000-8000-000000000001.jsonl",
+    "cwd":  "C:\\work\\demo",
+    "prompt_id":  "00000000-0000-4000-8000-0000000000aa",
+    "permission_mode":  "default",
+    "effort":  {
+                   "level":  "medium"
+               },
+    "model":  "claude-sonnet-5-6",
+    "context_window":  {
+                           "context_window_size":  1000000
+                       },
+    "hook_event_name":  "PreToolUse",
+    "tool_name":  "Agent",
+    "tool_input":  {
+                       "description":  "Reply with ok",
+                       "prompt":  "Reply with the single word ok. Do not run anything.",
+                       "run_in_background":  false
+                   },
+    "tool_use_id":  "toolu_01REDACTEDCF5r"
+}

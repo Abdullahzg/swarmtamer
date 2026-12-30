@@ -1,0 +1,126 @@
+{
+  "os": "windows",
+  "when": "2026-12-29T15:42:26-05:00",
+  "total_mb": 15710,
+  "avail_start_mb": 7536,
+  "cage_mb": 5169,
+  "agent_mb": 300,
+  "left_green": true,
+  "agents_when_it_stopped": 15,
+  "avail_when_it_stopped_mb": 3141,
+  "room_estimate_with_one_agent": 6,
+  "steps": [
+    {
+      "at_secs": 0.5217287,
+      "agents": 1,
+      "level": "GREEN",
+      "avail_mb": 7536,
+      "room_for_more": 6
+    },
+    {
+      "at_secs": 10.363272,
+      "agents": 2,
+      "level": "GREEN",
+      "avail_mb": 7068,
+      "room_for_more": 5
+    },
+    {
+      "at_secs": 20.7340065,
+      "agents": 3,
+      "level": "GREEN",
+      "avail_mb": 6759,
+      "room_for_more": 4
+    },
+    {
+      "at_secs": 30.5933025,
+      "agents": 4,
+      "level": "GREEN",
+      "avail_mb": 6518,
+      "room_for_more": 4
+    },
+    {
+      "at_secs": 40.4505367,
+      "agents": 5,
+      "level": "GREEN",
+      "avail_mb": 6231,
+      "room_for_more": 3
+    },
+    {
+      "at_secs": 50.3121608,
+      "agents": 6,
+      "level": "GREEN",
+      "avail_mb": 5918,
+      "room_for_more": 2
+    },
+    {
+      "at_secs": 60.6947823,
+      "agents": 7,
+      "level": "GREEN",
+      "avail_mb": 5568,
+      "room_for_more": 1
+    },
+    {
+      "at_secs": 70.5621184,
+      "agents": 8,
+      "level": "GREEN",
+      "avail_mb": 5249,
+      "room_for_more": 1
+    },
+    {
+      "at_secs": 80.4264064,
+      "agents": 9,
+      "level": "GREEN",
+      "avail_mb": 4970,
+      "room_for_more": 0
+    },
+    {
+      "at_secs": 90.2935314,
+      "agents": 10,
+      "level": "GREEN",
+      "avail_mb": 4698,
+      "room_for_more": 0
+    },
+    {
+      "at_secs": 100.6833407,
+      "agents": 11,
+      "level": "GREEN",
+      "avail_mb": 4387,
+      "room_for_more": 0
+    },
+    {
+      "at_secs": 110.5616616,
+      "agents": 12,
+      "level": "GREEN",
+      "avail_mb": 4087,
+      "room_for_more": 0
+    },
+    {
+      "at_secs": 120.4313508,
+      "agents": 13,
+      "level": "GREEN",
+      "avail_mb": 3787,
+      "room_for_more": 0
+    },
+    {
+      "at_secs": 130.3003272,
+      "agents": 14,
+      "level": "GREEN",
+      "avail_mb": 3489,
+      "room_for_more": 0
+    },
+    {
+      "at_secs": 140.6986383,
+      "agents": 15,
+      "level": "GREEN",
+      "avail_mb": 3251,
+      "room_for_more": 0
+    },
+    {
+      "at_secs": 144.3338676,
+      "agents": 15,
+      "level": "YELLOW",
+      "avail_mb": 3141,
+      "room_for_more": 0
+    }
+  ]
+}

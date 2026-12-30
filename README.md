@@ -1,0 +1,444 @@
+<p align="center">
+  <img src="docs/banner.svg" alt="swarmtamer: run more AI coding agents on one PC without the freeze" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Abdullahzg/swarmtamer/releases/latest"><img src="https://img.shields.io/github/v/release/Abdullahzg/swarmtamer?label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <img src="https://img.shields.io/github/go-mod/go-version/Abdullahzg/swarmtamer" alt="Go version">
+  <img src="https://img.shields.io/badge/runs%20on-Windows%20%7C%20Linux-informational" alt="Runs on Windows and Linux">
+  <img src="https://img.shields.io/badge/telemetry-none-brightgreen" alt="No telemetry">
+  <a href="https://github.com/Abdullahzg/swarmtamer/stargazers"><img src="https://img.shields.io/github/stars/Abdullahzg/swarmtamer" alt="GitHub stars"></a>
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#how-to-use-it">How to use it</a> ·
+  <a href="#benchmark">Benchmark</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#faq">FAQ</a>
+</p>
+
+**swarmtamer** is a small background governor for swarms of AI coding agents. It shows what every agent on the machine is using, runs heavy commands side by side as far as memory allows, makes the rest wait their turn, and keeps memory out of the red. It works with Claude Code by itself, and with any other agent tool through one wrapper command.
+
+<!-- generated:headline:begin -->
+**12 agents instead of 3 on the same memory. 0 crashed jobs instead of 127.** In a 3.25 GB box, 3 pretend agents are the most that finish every job without the governor. With it, 12 do. Without it, at 12 agents, 127 of 144 jobs crashed (88%). At 3 agents, where nothing crashes either way, the governed run took 54 s against 34 s. Simulated agents in a memory cage, on one machine: [the whole table](#benchmark).
+<!-- generated:headline:end -->
+
+<!-- generated:chart:begin -->
+![Share of heavy jobs that finished, with and without the governor, by number of agents](bench/chart.svg)
+<!-- generated:chart:end -->
+
+> **Status: early.** Built and tested on Windows 11 and on Linux (Ubuntu under WSL2, with systemd). The macOS build compiles and has never been run. See [Honest limits](#honest-limits-and-roadmap).
+
+## Why
+
+Agent tools make it easy to start ten agents at once. Each of them starts builds, test runners, dev servers and browsers, and none of them knows the others exist. Memory runs out, the machine starts swapping, your windows freeze, and jobs are killed half way through.
+
+swarmtamer is the one program on the machine that sees all of them. It does not make any single job faster. It keeps every job alive: a heavy command starts when there is memory for it and waits when there is not, so a swarm that would have crashed finishes instead.
+
+## Install
+
+**The easy way: paste this into the agent you already use.** It installs swarmtamer, connects it, and teaches the agent to use it. It works in any agent that can run commands, and the agent shows you each change before it makes it.
+
+<!-- generated:agent-prompt:begin -->
+```text
+Set up swarmtamer on this computer, then keep to its rules from now on. swarmtamer is a small local
+program that lets several AI agents share one machine without freezing it.
+Its page: https://github.com/Abdullahzg/swarmtamer
+
+1. Run `swarmtamer version`. If the command is not found, install it. Show me the command first.
+   Windows (PowerShell):  irm https://raw.githubusercontent.com/Abdullahzg/swarmtamer/main/install.ps1 | iex
+   Linux or macOS:        curl -fsSL https://raw.githubusercontent.com/Abdullahzg/swarmtamer/main/install.sh | sh
+   If the command is still not found afterwards, use the full path the installer printed.
+2. Run `swarmtamer setup --dry-run` and show me what it would change. Only when I say yes, run
+   `swarmtamer setup --yes`.
+3. Put the section below into the rules file you read at the start of every session (AGENTS.md,
+   CLAUDE.md, GEMINI.md, or the one your tool uses). Create the file if there is none. If the
+   section is already there, leave it as it is.
+4. Keep to that section yourself, starting now.
+5. Run `swarmtamer status` and tell me in one line what it says.
+
+## Heavy commands on this machine (swarmtamer)
+
+Several AI agents share this computer. `swarmtamer` keeps it responsive by letting heavy commands take turns.
+
+- Run builds, tests, installs and browsers through the queue: `swarmtamer run -- <command>`.
+- Before starting subagents or parallel workers, run `swarmtamer capacity --json` and start at most that many. Check again before each new wave.
+- Never start a dev server or a watcher and leave it running. Stop what you started before you finish.
+```
+<!-- generated:agent-prompt:end -->
+
+In Claude Code, step 2 connects the hooks, and heavy commands queue by themselves from the next session on. In every other tool, the rules section is what makes the agent put its heavy commands in the queue. Either way the governor sees the agent and protects the machine from it.
+
+**By hand.** Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/Abdullahzg/swarmtamer/main/install.ps1 | iex
+```
+
+Linux and macOS (the macOS build is untested):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Abdullahzg/swarmtamer/main/install.sh | sh
+```
+
+With Go:
+
+```sh
+go install github.com/Abdullahzg/swarmtamer/cmd/swarmtamer@latest
+```
+
+The installer downloads the release for your machine, checks it against the published SHA-256 checksum, puts it in a folder of yours (no administrator rights) and runs `swarmtamer setup`. Setup lists the agent tools it found, shows every change it wants to make, asks before making one, and keeps a backup. `swarmtamer uninstall` puts every file back exactly as it was.
+
+Claude Code users can also add it as a plugin: `/plugin install swarmtamer --marketplace Abdullahzg/swarmtamer` (the plugin needs the program on your PATH, and on Windows it needs Git for Windows; `swarmtamer setup` needs neither).
+
+## Quick start
+
+**1. Look before you connect it to anything.** This starts a small pretend swarm inside a box of at most 1.5 GB, first with no governor and then with it, and prints what happened in each round: how many jobs crashed, how many ran at once, how long the longest wait was. Nothing real is touched, and it refuses to start if the machine has no room to spare.
+
+```sh
+swarmtamer demo
+```
+
+**2. Connect it to Claude Code.** The installer has already offered this. To do it later, or to see first what would change:
+
+```sh
+swarmtamer setup --dry-run   # show the change and stop
+swarmtamer setup             # show the change, ask, then make it (a backup is kept)
+```
+
+**3. Start your agents the way you always do**, and watch them from another terminal:
+
+```sh
+swarmtamer top
+```
+
+<!-- generated:view:begin -->
+```text
+SWARMTAMER   RAM #############--- 81%   free 3.0 GB   commit 62%   YELLOW   heavy 3 running   queued 2
+ #  AGENT            WHERE             STATE         PROCS   RAM         CPU  NOW
+ 1  claude-code      ~/code/shop-api   working          14   2.26 GB    180%  npm test
+ 2  claude-code      ~/code/shop-web   working          21   2.82 GB    240%  next build
+ 3  codex            ~/code/billing    working           9   1.70 GB     95%  cargo build
+ 4  claude-code      ~/code/shop-api   waiting slot      6   0.60 GB      1%  queued #1: pytest
+ 5  cursor           ~/code/docs-site  waiting slot     11   0.96 GB      2%  queued #2: vite build
+ 6  claude-code      ~/code/infra      idle              5   0.53 GB      0%  -
+ leftovers: 2 processes, 0.71 GB   (swarmtamer reap)
+ room for about 1 more agent
+```
+<!-- generated:view:end -->
+
+*The main view, `swarmtamer top`. This picture is drawn by the real program from a made-up swarm; the numbers in it are an illustration, not a measurement.*
+
+That is all there is to do. From now on every heavy command of every Claude Code session, and of its subagents, asks the governor before it starts.
+
+## How to use it
+
+### With Claude Code
+
+After `swarmtamer setup` there is nothing to remember. Builds, test suites, installs, browsers and containers go through the queue by themselves; light commands such as `git status` pass straight through. When a command was paused, the agent is told why afterwards, so it does not start the same thing again.
+
+```sh
+swarmtamer top            # live view of every agent
+swarmtamer top --tree     # the same, with each agent's subagents and commands under it
+swarmtamer status         # the swarm in one line
+swarmtamer log            # what the governor did, and why
+```
+
+To connect one project only, and leave your user settings alone: `swarmtamer setup --project <folder>`.
+
+### With any other agent tool
+
+Wrap the heavy command. It waits its turn like every other, whatever started it:
+
+```sh
+swarmtamer run -- npm test
+swarmtamer run -- cargo build --release
+```
+
+So that the views show a tool swarmtamer does not know as one agent, start it through `launch`, or point at one that is already running:
+
+```sh
+swarmtamer launch --name mytool -- mytool
+swarmtamer adopt mytool --name mytool
+```
+
+An agent does the wrapping by itself once it has the rule. The [prompt under Install](#install) puts the rule into the agent's own rules file; the same rule as a skill file is [skills/swarm-safely/SKILL.md](skills/swarm-safely/SKILL.md).
+
+### Before you start a swarm
+
+```sh
+swarmtamer capacity       # room for about how many more agents, right now
+swarmtamer doctor         # where the memory is, what is duplicated, what is left over
+```
+
+A lead agent can ask the same question before it fans out: `swarmtamer capacity --json`.
+
+### While it runs
+
+```sh
+swarmtamer mode background         # stay out of my way: I am using this machine
+swarmtamer mode observe            # watch only, never act
+swarmtamer mode balanced           # back to the default
+swarmtamer run --now -- npm test   # a person in a hurry jumps the queue
+```
+
+### Afterwards
+
+```sh
+swarmtamer reap           # list what outlived its agent (dev servers, browsers, workers), ask, end only those
+```
+
+### Settings
+
+Everything works with no settings file. `setup` writes one with every line explained, and each line is optional:
+
+| System | Where it is |
+|---|---|
+| Windows | `%APPDATA%\swarmtamer\config.toml` |
+| Linux | `~/.config/swarmtamer/config.toml` |
+| macOS | `~/Library/Application Support/swarmtamer/config.toml` |
+
+```toml
+mode = "balanced"            # balanced | background | observe
+slots = "auto"               # auto: as many heavy jobs at once as fit in memory. A number: never more than that.
+kill_on_red = false          # never kill by default
+
+[[agents]]                   # teach it a new agent tool
+name = "my-agent"
+kind = "cli"                 # cli | desktop | ide | observe
+exe = ["myagent", "myagent.exe"]
+
+[[classes]]                  # extend or override the list of heavy commands
+name = "build"
+match = ["^turbo run build"]
+estimate_mb = 2500
+```
+
+### Turning it off
+
+```sh
+swarmtamer mode observe   # keep watching, stop acting
+swarmtamer down           # stop the governor
+swarmtamer thaw --all     # resume anything that was paused
+swarmtamer uninstall      # take it out of your tools again, byte for byte
+```
+
+For one shell only, set the environment variable `SWARMTAMER_DISABLE=1`: every part of swarmtamer then does nothing.
+
+## What it does
+
+- **See.** Finds every agent on the machine, whatever tool it is, and shows memory, CPU, state and what it is running right now: `swarmtamer top`, `swarmtamer doctor`, `--json`, a status line for Claude Code, and a local web page you can put on a stream (`swarmtamer overlay`).
+- **Queue.** Heavy commands (builds, test suites, installs, browsers, containers) start at once while their memory fits and wait in line when it does not. The governor measures every command it lets through, so from the second run of a command it knows its size: as many run side by side as fit in memory with a safety margin left free. In Claude Code this happens by itself through hooks, for the main agent and its subagents. Every other tool can use `swarmtamer run -- <command>`.
+- **Govern.** Lowers the priority of the agents' work so your own windows stay responsive. Under real memory pressure it pauses the newest heavy jobs until the pressure has passed, then lets them continue. Nothing stays paused past a time limit. In Claude Code the agent is told afterwards that its command was paused and why, so it does not run it again or pile on more.
+- **Clean.** Finds dev servers, browsers and test workers that outlived the agent that started them: `swarmtamer reap` lists them, asks, and ends only the ones it showed you.
+- **Advise.** `swarmtamer capacity` says how many more agents the machine can take right now, so a lead agent can size its fan-out.
+
+## Works with
+
+Every agent tool. Most of what swarmtamer does needs no connection at all; only the queue needs the agent's help outside Claude Code:
+
+| | Claude Code | Any other agent tool |
+|---|---|---|
+| Shown in `top` and `doctor` | by itself | by itself for the tools known by name; `launch` or `adopt` for the rest |
+| Priority lowered, heavy jobs paused under memory pressure | by itself | by itself |
+| Leftovers found (`reap`), room for more agents (`capacity`) | by itself | by itself |
+| Heavy commands wait their turn before they start | by itself, through hooks | when the agent wraps them in `swarmtamer run --`, which the [pasted prompt](#install) tells it to do |
+
+Checked against the real programs on a Windows 11 machine: **Claude Code** (in the Claude desktop app and in the VS Code extension), the **Claude desktop app**, **VS Code**.
+
+Recognised by name only, not yet checked against a running copy: Codex (CLI and app), Gemini CLI, Cursor (editor and agent), Windsurf, Antigravity, Zed, Kiro, OpenCode, Aider, Goose, Amp, Droid, Copilot CLI, Qwen Code, Pi. `top` marks these as unverified. Ollama, LM Studio and the WSL virtual machine are shown but never touched.
+
+A tool that is not on the list needs no update of swarmtamer:
+
+- start it with `swarmtamer launch -- <command>`, and it and everything it starts is tracked as one agent, or
+- point at one that is already running: `swarmtamer adopt <pid or program name>`, or
+- add its program name to `config.toml` so it is found every time.
+
+`--name` gives the agent the name the views show. The queue works with anything: wrap the command in `swarmtamer run --`. `adopt` and `launch` are tested on Windows with stand-in programs, including one started through a `.cmd` file the way package managers install tools; not yet with a real third-party agent tool.
+
+## Benchmark
+
+<!-- generated:benchmark:begin -->
+Simulated agents in a 3.25 GB memory cage (windows): each holds 162 MB while idle and runs 4 heavy jobs of 780 MB for 6 s. The plan is written for a 5.0 GB cage (agents of 250 MB, jobs of 1200 MB); the test machine could spare 3.25 GB, so every size is scaled by the same factor (0.65).
+
+| Agents | Arm | Runs | Jobs finished | Jobs crashed | Runs with no crash | Median time | Longest wait | Most jobs at once | Peak memory |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | no governor | 3 | 24 of 24 | 0 | 3 of 3 | 34 s | 0 s | 2 | 1.92 GB |
+| 2 | with the governor | 3 | 24 of 24 | 0 | 3 of 3 | 41 s | 7 s | 2 | 1.94 GB |
+| 3 | no governor | 3 | 36 of 36 | 0 | 3 of 3 | 34 s | 0 s | 3 | 2.87 GB |
+| 3 | with the governor | 3 | 36 of 36 | 0 | 3 of 3 | 54 s | 14 s | 2 | 2.13 GB |
+| 4 | no governor | 3 | 34 of 48 | 14 | 0 of 3 | 34 s | 0 s | 4 | 3.25 GB |
+| 4 | with the governor | 3 | 48 of 48 | 0 | 3 of 3 | 66 s | 14 s | 3 | 2.32 GB |
+| 6 | no governor | 3 | 24 of 72 | 48 | 0 of 3 | 33 s | 0 s | 6 | 3.26 GB |
+| 6 | with the governor | 3 | 72 of 72 | 0 | 3 of 3 | 159 s | 35 s | 2 | 2.32 GB |
+| 8 | no governor | 3 | 22 of 96 | 74 | 0 of 3 | 34 s | 0 s | 6 | 3.26 GB |
+| 8 | with the governor | 3 | 96 of 96 | 0 | 3 of 3 | 217 s | 50 s | 2 | 2.32 GB |
+| 12 | no governor | 3 | 17 of 144 | 127 | 0 of 3 | 30 s | 0 s | 6 | 3.26 GB |
+| 12 | with the governor | 3 | 144 of 144 | 0 | 3 of 3 | 331 s | 78 s | 2 | 3.05 GB |
+| 16 | no governor | 3 | 19 of 192 | 173 | 0 of 3 | 30 s | 0 s | 7 | 3.26 GB |
+| 16 | with the governor | 3 | 156 of 192 | 36 | 0 of 3 | 360 s | 86 s | 2 | 3.26 GB |
+
+- No governor: every job finished in every run up to **3 agents**.
+- With the governor: every job finished in every run up to **12 agents**.
+- At 16 agents the idle agents (16 x 162 MB) and one job (780 MB) are together more than the cage holds, so jobs fail there with or without the governor.
+- The price of waiting: at 3 agents, where neither arm lost a job, the governed run took 54 s against 34 s (1.6 times as long).
+- The governor itself used 1.8% of one CPU core on average and at most 11 MB of memory.
+- 1 run (no governor) did not end by itself and was stopped at the time limit; its row in the CSV says so.
+
+This is a simulation inside a memory cage, not a measurement of real agents: real jobs differ in size and length, and a real machine swaps before it fails.
+<!-- generated:benchmark:end -->
+
+What this table shows is that no job is lost. It does not show speed: the cage is small, and at the larger sizes the idle agents leave room for only one heavy job at a time, so the governed jobs run one after another there. On a machine with memory to spare the governor runs measured jobs side by side.
+
+How it is measured, the exact commands, the seed and the raw rows: [bench/METHOD.md](bench/METHOD.md) and `bench/results.csv`. The banner, the first line, the picture, the table and the sentences under it are generated from that file and from nothing else, and a test fails when one of them differs from it.
+
+## How it works
+
+```
+  agent tool ──(hook before a shell command)──▶ swarmtamer hook ─┐
+  any other tool ── swarmtamer run -- <command> ────────────────┤
+                                                                 ▼
+                                                    the governor (one small
+        process table, memory, pressure ──────────▶ background process)
+                                                                 │
+              ┌──────────────────────┬───────────────────────────┤
+              ▼                      ▼                           ▼
+     queue: who may start     priority and pause:        views: top, doctor,
+     a heavy job now          keep the desktop alive     status line, JSON
+```
+
+1. A tiny check runs before each shell command an agent starts. Light commands (`git status`, reading files) pass straight through without talking to anything.
+2. A heavy command asks the governor whether it may start. The governor adds up what every running heavy job is expected to reach, and lets the next one in if that and the new job still leave a safety margin of memory free. If not, the command waits in line, first come first served, with a turn for each agent. A command it has never seen has no measured size yet, so those go a few at a time (one for every 5 GB of memory); it is measured while it runs, and the largest of its last eight runs is what the next one is counted as.
+3. The governor reads free memory once a second, four times a second when memory is tight, and the list of processes as often as there is something to follow. It works out a pressure level (green, yellow, orange, red), lowers the priority of agent work, and under orange or red pauses the newest heavy jobs. The oldest heavy job always keeps running, so work always moves forward.
+4. Everything it does is written to a log you can read: `swarmtamer log`.
+
+**Safety promises**
+
+- **It fails open.** If the governor is missing, slow, crashed or confused, the check lets the command run. A broken governor can never block your agent. The one deliberate block is starting new subagents while memory is critically low, and that can be switched off.
+- **It never kills anything by default.** Pausing is the strongest thing it does unless you opt in to more. Every pause is written down before it happens, and any later command resumes what a dead governor left paused. `swarmtamer thaw --all` always works.
+- **It only touches agent work.** Never the agent program itself, never your shell, your editor or system processes, never another user's processes.
+- **No network.** No telemetry, no account, no calls home. On Windows the program's parts talk to each other over a local connection on this machine only, guarded by a secret; on Linux and macOS over a local socket file.
+- **No administrator rights**, no service, no driver.
+
+## FAQ
+
+**Does it use my GPU?** No. Agents that call a model over the internet do their thinking on someone else's machine; what fills your PC is ordinary memory and CPU from builds, tests, browsers and the agent programs themselves. That is what this watches. It shows local model runners such as Ollama but does not manage them.
+
+**Will it slow my builds?** A build that has to wait starts later; that is the trade. The benchmark above shows the price next to what it buys. What the check before each command costs is measured on both systems:
+
+<details>
+<summary>The check before a command, timed</summary>
+
+<!-- generated:hook-speed:begin -->
+| System | What was timed | Runs | Typical (p50) | Slow case (p95) |
+|---|---|---:|---:|---:|
+| linux, 2026-12-29 | starting the program and nothing else | 200 | 3.4 ms | 3.7 ms |
+| linux, 2026-12-29 | the check before a light command (`git status`) | 200 | 3.8 ms | 4.2 ms |
+| linux, 2026-12-29 | the check before a heavy command, with a slot free | 200 | 4.8 ms | 5.2 ms |
+| windows, 2026-12-29 | starting the program and nothing else | 200 | 13.8 ms | 15.0 ms |
+| windows, 2026-12-29 | the check before a light command (`git status`) | 200 | 14.3 ms | 16.5 ms |
+| windows, 2026-12-29 | the check before a heavy command, with a slot free | 200 | 27.4 ms | 29.7 ms |
+
+Each run starts the program fresh, as an agent tool does. The first row is the cost of starting any program of this size; the rows below it are what the check adds on top.
+<!-- generated:hook-speed:end -->
+
+</details>
+
+**What does the governor itself cost?** A small share of one CPU core and a few megabytes of memory:
+
+<details>
+<summary>The governor's own cost, row by row</summary>
+
+<!-- generated:governor-cost:begin -->
+| System | While | Reads of every process, per second | Share of one CPU core | Memory | Processes on the machine |
+|---|---|---:|---:|---:|---:|
+| linux, 2026-12-29 | memory is calm, nothing is queued, no view is open | 0.5 | 0.19% | 9.9 MB | 65 |
+| windows, 2026-12-29 | memory is calm, nothing is queued, no view is open | 0.5 | 0.35% | 6.4 MB | 373 |
+| linux, 2026-12-29 | memory is getting tight (YELLOW), nothing is queued | 0.9 | 0.44% | 11.0 MB | 65 |
+| windows, 2026-12-29 | memory is getting tight (YELLOW), nothing is queued | 1.0 | 0.79% | 7.7 MB | 370 |
+| linux, 2026-12-29 | memory is calm; a view is open or a heavy command is running | 1.0 | 0.28% | 10.0 MB | 65 |
+| windows, 2026-12-29 | memory is calm; a view is open or a heavy command is running | 1.0 | 0.62% | 6.6 MB | 370 |
+| linux, 2026-12-29 | commands are queued, or memory is tight and there is work to follow | 3.5 | 0.95% | 11.1 MB | 65 |
+| windows, 2026-12-29 | commands are queued, or memory is tight and there is work to follow | 4.0 | 2.10% | 7.8 MB | 368 |
+| linux, 2026-12-29 | memory is calm, a view is open, 16 agents in view | 0.9 | 0.38% | 11.1 MB | 83 |
+| windows, 2026-12-29 | memory is calm, a view is open, 16 agents in view | 1.0 | 0.66% | 8.2 MB | 387 |
+| linux, 2026-12-29 | commands are queued or memory is tight, 16 agents in view | 4.0 | 1.12% | 11.5 MB | 83 |
+| windows, 2026-12-29 | commands are queued or memory is tight, 16 agents in view | 4.0 | 2.08% | 8.7 MB | 387 |
+| linux, 2026-12-29 | under churn, first 10 s | 1.0 | 0.41% | 10.0 MB | 71 |
+| linux, 2026-12-29 | under churn, after 50 s more | 1.0 | 0.40% | 11.6 MB | 71 |
+
+Reading the list of every process is nearly all of the cost, so the governor does it only as often as it has something to follow; in between it reads the memory figure alone. The share of a core is the system's exact count of the governor's CPU time (processor cycles on Windows) over 20 to 40 seconds, on one machine.
+<!-- generated:governor-cost:end -->
+
+</details>
+
+**How do I show it on a stream?** `swarmtamer overlay` writes one web page to disk and prints where it is. Add it to your streaming program as a browser source (in OBS: Browser source, tick "Local file"). The background is transparent and the page refreshes itself once a second. It is a file on your disk, not a server: nothing listens on a port and nothing is sent anywhere. It shows each agent's folder name and what it is running, never a full path; `?where=0` and `?now=0` after the address hide those too. Checked in two Chromium-based browsers, opened straight from disk; not yet tried inside OBS itself.
+
+**How do I turn it off?** For one shell: set `SWARMTAMER_DISABLE=1`. To only watch and never act: `swarmtamer mode observe`. To stop the governor: `swarmtamer down`. To remove it: `swarmtamer uninstall`.
+
+**What if it pauses something and then dies?** The next `swarmtamer` command of any kind, including the check before an agent's next command, resumes it. `swarmtamer thaw --all` does it by hand.
+
+**Can it run a huge number of agents?** No, and it does not claim to. It lets a machine run several times more agents than it could unmanaged, by letting their heaviest work start only while there is memory for it. An agent still needs its own memory while idle, and that the governor cannot shrink.
+
+<!-- generated:host-capacity:begin -->
+One measurement on one machine (windows, 2026-12-29; 15.3 GB of memory, 7.4 GB of it available at the start): with the governor running, idle pretend agents holding 300 MB each were started one after another. The memory level left GREEN with 15 of them up, at 3.1 GB available, and everything was stopped there. They only sat idle: no builds, no tests, no browsers. With the first one up, `swarmtamer capacity` had said "room for about 6 more": it keeps memory back for the heavy work that real agents do.
+<!-- generated:host-capacity:end -->
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `top` | live view of every agent (`--once`, `--tree`, `--json`) |
+| `doctor` | one-shot audit: where the memory is (agents, other programs, the system itself), duplicated tool servers, leftovers, capacity |
+| `capacity` | room for about how many more agents right now |
+| `run -- <command>` | run a command through the queue |
+| `launch -- <command>` | start any tool and track it as an agent (`--name`) |
+| `adopt <pid or name>` | track a running program as an agent (`--name`) |
+| `status`, `log` | one-line summary; what the governor did recently |
+| `mode` | `balanced`, `background` (stay out of my way) or `observe` (watch only) |
+| `overlay` | a local web page of the swarm for stream overlays; `--off` removes it |
+| `reap` | list processes that outlived their agent, ask, then end them; `--yes` skips the question (for scripts and agents) |
+| `thaw --all` | resume everything that was paused |
+| `setup`, `uninstall` | connect to your agent tools, and undo it exactly |
+| `up`, `down` | start and stop the governor (it also starts by itself when needed) |
+| `demo` | the pretend swarm |
+
+## Honest limits and roadmap
+
+- The benchmark is a simulation in a memory cage, not a measurement of real agents on a real project.
+- Tested on Windows 11 and on Linux (one distribution, Ubuntu under WSL2, with systemd). Real Claude Code sessions were tried on Windows only. macOS has never been run.
+- Only Claude Code is wired in automatically (through its hooks). In other tools a heavy command goes through the queue only when the agent wraps it, which the pasted prompt asks it to do. An agent can forget a rule; then the pause under memory pressure is what protects the machine, not the queue. Adapters for other tools' own hook systems are not written, and the pasted prompt has not yet been tried inside agents other than Claude Code.
+- `adopt` is forgotten when the governor restarts; give it again, or use `launch`, which re-registers by itself.
+- Commands started by Claude Code's PowerShell tool cannot be recognised from the process table, so they are matched to their place in the queue by timing.
+- From Windows, everything inside WSL shows as one virtual machine. Run swarmtamer inside WSL to see the agents there.
+- The first run of a kind of command is counted by a guess, so those start a few at a time (one for every 5 GB of memory; one at a time under 10 GB). From the second run on, memory decides. `slots = <number>` in `config.toml` sets a fixed limit instead.
+- A measured size is the past, not a promise: a command can need more than it did last time. Then the pause under memory pressure is what protects the machine, not the queue.
+- The governor has to be running to protect anything. The check before a command starts it but never waits for it, so on a machine that is busy with something else the first heavy commands after a cold start can run unguarded. In Claude Code the governor is started when a session starts, well before the first heavy command; `swarmtamer up` starts it by hand.
+- Not built yet: sharing one copy of a tool server between agents.
+
+## Build from source
+
+Go 1.27.5 or newer, and nothing else:
+
+```sh
+git clone https://github.com/Abdullahzg/swarmtamer
+cd swarmtamer
+go run ./tools/dev build   # bin/swarmtamer and the test harness
+go run ./tools/dev test    # unit tests
+go run ./tools/dev lint
+```
+
+## Contributing
+
+Issues and pull requests are welcome. The most useful report is what `swarmtamer doctor` prints on a machine or with an agent tool that is not on the tested list (it holds program and folder names, so read it before you post it).
+
+Three rules hold for every change: the check before a command fails open, nothing is killed by default, and the program makes no network call. A number in this README is never typed by hand: it comes from a recorded file, and `go run ./tools/dev readme` writes it here.
+
+If swarmtamer saved your machine a freeze, a star helps other people find it.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

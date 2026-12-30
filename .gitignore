@@ -1,0 +1,18 @@
+# build output
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+
+# test scratch space (S9: tests write only here, capped at 1 GB)
+/.tmp/
+
+# local agent settings used during the build
+.claude/settings.local.json
+
+# editor / OS noise
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,432 @@
+//go:build pkg
+
+// Package pkg tests the packaging: the release build and both install
+// scripts, against a local folder of release files (the repo is not public
+// yet). Run with: go run ./tools/dev pkg
+//
+// Nothing here touches the real PATH, the real home or any real agent
+// settings: every run gets a scratch home, a scratch Claude Code folder, a
+// scratch folder for the program's own files and an explicit install folder.
+package pkg
+
+import (
+	"bytes"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"sync"
+	"testing"
+
+	"github.com/Abdullahzg/swarmtamer/internal/brand"
+	"github.com/Abdullahzg/swarmtamer/internal/setup"
+)
+
+const windows = runtime.GOOS == "windows"
+
+func repoRoot(t *testing.T) string {
+	t.Helper()
+	dir, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for {
+		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
+			return dir
+		}
+		up := filepath.Dir(dir)
+		if up == dir {
+			t.Fatal("no go.mod above the test")
+		}
+		dir = up
+	}
+}
+
+var (
+	distOnce sync.Once
+	distDir  string
+	distErr  string
+)
+
+// dist returns a folder of release files. SWARMTAMER_PKG_DIST names one
+// built elsewhere (the Linux run uses the folder built on Windows);
+// otherwise the release task builds the two platforms the tests need.
+func dist(t *testing.T) string {
+	t.Helper()
+	distOnce.Do(func() {
+		if d := os.Getenv("SWARMTAMER_PKG_DIST"); d != "" {
+			distDir = d
+			return
+		}
+		root := repoRoot(t)
+		distDir = filepath.Join(root, ".tmp", "pkg-dist")
+		c := exec.Command("go", "run", "./tools/dev", "release", "--out="+distDir, "--only=windows/amd64,linux/amd64")
+		c.Dir = root
+		if out, err := c.CombinedOutput(); err != nil {
+			distErr = string(out) + err.Error()
+		}
+	})
+	if distErr != "" {
+		t.Fatalf("release build failed:\n%s", distErr)
+	}
+	return distDir
+}
+
+// scratch is one user's world for one install.
+type scratch struct {
+	t        *testing.T
+	root     string
+	home     string
+	claude   string
+	settings string
+	own      string
+	inst     string
+	env      []string
+}
+
+const theirSettings = "{\n  \"model\": \"opus\"\n}\n"
+
+func newScratch(t *testing.T) *scratch {
+	t.Helper()
+	root := t.TempDir()
+	s := &scratch{t: t, root: root, home: filepath.Join(root, "home"), own: filepath.Join(root, "own"), inst: filepath.Join(root, "apps", "st")}
+	s.claude = filepath.Join(s.home, ".claude")
+	s.settings = filepath.Join(s.claude, "settings.json")
+	if err := os.MkdirAll(s.claude, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(s.settings, []byte(theirSettings), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	// The real environment, minus everything that names a real user folder.
+	drop := map[string]bool{"HOME": true, "USERPROFILE": true, "APPDATA": true, "LOCALAPPDATA": true, "CLAUDE_CONFIG_DIR": true,
+		"XDG_CONFIG_HOME": true, "XDG_STATE_HOME": true, "SHELL": true,
+		strings.ToUpper(brand.Env("HOME")): true, strings.ToUpper(brand.Env("DISABLE")): true}
+	for _, kv := range os.Environ() {
+		if k, _, _ := strings.Cut(kv, "="); !drop[strings.ToUpper(k)] {
+			s.env = append(s.env, kv)
+		}
+	}
+	s.env = append(s.env, "HOME="+s.home, "USERPROFILE="+s.home,
+		"APPDATA="+filepath.Join(s.home, "AppData", "Roaming"), "LOCALAPPDATA="+filepath.Join(s.home, "AppData", "Local"),
+		"CLAUDE_CONFIG_DIR="+s.claude, brand.Env("HOME")+"="+s.own, "SHELL=/bin/bash")
+	return s
+}
+
+func (s *scratch) run(extraEnv []string, name string, args ...string) (string, int) {
+	s.t.Helper()
+	c := exec.Command(name, args...)
+	c.Dir = repoRoot(s.t)
+	c.Env = append(append([]string{}, s.env...), extraEnv...)
+	var out bytes.Buffer
+	c.Stdout, c.Stderr = &out, &out
+	err := c.Run()
+	code := 0
+	if err != nil {
+		code = -1
+		if ee, ok := err.(*exec.ExitError); ok {
+			code = ee.ExitCode()
+		}
+	}
+	return out.String(), code
+}
+
+func read(t *testing.T, path string) string {
+	t.Helper()
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("read %s: %v", path, err)
+	}
+	return string(b)
+}
+
+func exists(path string) bool {
+	_, err := os.Lstat(path)
+	return err == nil
+}
+
+// tampered returns a copy of the release folder in which one byte of the
+// archive for this test has been changed.
+func tampered(t *testing.T, suffix string) string {
+	t.Helper()
+	src, dst := dist(t), filepath.Join(t.TempDir(), "rel")
+	os.MkdirAll(dst, 0o755)
+	es, err := os.ReadDir(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	hit := false
+	for _, e := range es {
+		if e.IsDir() {
+			continue
+		}
+		data := []byte(read(t, filepath.Join(src, e.Name())))
+		if strings.HasSuffix(e.Name(), suffix) {
+			data[len(data)/2] ^= 0xFF
+			hit = true
+		}
+		os.WriteFile(filepath.Join(dst, e.Name()), data, 0o644)
+	}
+	if !hit {
+		t.Fatalf("no archive ending in %s in %s", suffix, src)
+	}
+	return dst
+}
+
+// ---- install.ps1 (Windows) ----
+
+func ps(s *scratch, args ...string) (string, int) {
+	a := append([]string{"-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass"}, args...)
+	return s.run(nil, "powershell.exe", a...)
+}
+
+func userPath(t *testing.T) string {
+	t.Helper()
+	out, err := exec.Command("powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+		"[Environment]::GetEnvironmentVariable('Path','User')").Output()
+	if err != nil {
+		t.Fatalf("cannot read the user PATH: %v", err)
+	}
+	return strings.TrimSpace(string(out))
+}
+
+func TestInstallPs1FromALocalFolder(t *testing.T) {
+	if !windows {
+		t.Skip("install.ps1 is the Windows installer; install.sh is tested on this system")
+	}
+	rel := dist(t)
+	s := newScratch(t)
+	before := userPath(t)
+
+	out, code := ps(s, "-File", "install.ps1", "-FromDir", rel, "-InstallDir", s.inst, "-PathScope", "Process", "-Yes")
+	if code != 0 {
+		t.Fatalf("install.ps1 exit %d:\n%s", code, out)
+	}
+	for _, want := range []string{"Checksum OK: swarmtamer_" + brand.Version + "_windows_amd64.zip", "Installed swarmtamer " + brand.Version,
+		"Added " + s.inst + " to your PATH", "Wrote " + s.settings, "swarmtamer uninstall"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("the installer does not say %q:\n%s", want, out)
+		}
+	}
+	exe := filepath.Join(s.inst, "swarmtamer.exe")
+	for _, p := range []string{exe, filepath.Join(s.inst, "swt.exe")} {
+		if v, code := s.run(nil, p, "version"); code != 0 || strings.TrimSpace(v) != "swarmtamer "+brand.Version {
+			t.Errorf("%s version: exit %d, %q", filepath.Base(p), code, v)
+		}
+	}
+	// Setup ran against the scratch settings and wired the installed program.
+	o := setup.HookOptions{Exe: setup.HookExe(exe), MaxWaitSecs: 480, SpawnWaitSecs: 120}
+	if !setup.Installed([]byte(read(t, s.settings)), o) {
+		t.Errorf("the hooks for %s are not in the settings file:\n%s", o.Exe, read(t, s.settings))
+	}
+	if !exists(filepath.Join(s.own, "config.toml")) {
+		t.Errorf("setup did not write the program's own settings into the scratch folder")
+	}
+
+	// Installing again over a copy that exists (an upgrade) works and leaves
+	// no stray files.
+	out, code = ps(s, "-File", "install.ps1", "-FromDir", rel, "-InstallDir", s.inst, "-NoPath", "-NoSetup")
+	if code != 0 || !strings.Contains(out, "PATH was not changed") || !strings.Contains(out, "Next: swarmtamer setup") {
+		t.Fatalf("second install exit %d:\n%s", code, out)
+	}
+	es, _ := os.ReadDir(s.inst)
+	if len(es) != 2 {
+		var names []string
+		for _, e := range es {
+			names = append(names, e.Name())
+		}
+		t.Errorf("the install folder should hold the program and its short name, has %v", names)
+	}
+
+	// And it all comes out again.
+	if out, code := s.run(nil, exe, "uninstall", "--yes", "--purge"); code != 0 {
+		t.Errorf("uninstall exit %d:\n%s", code, out)
+	}
+	if got := read(t, s.settings); got != theirSettings {
+		t.Errorf("after uninstall the settings are not the original:\n%s", got)
+	}
+	if exists(s.own) {
+		t.Errorf("uninstall --purge left the program's own folder behind")
+	}
+	if after := userPath(t); after != before {
+		t.Fatalf("THE REAL USER PATH CHANGED during the test.\nbefore: %s\nafter:  %s", before, after)
+	}
+}
+
+func TestInstallPs1RefusesWhatDoesNotMatchItsChecksum(t *testing.T) {
+	if !windows {
+		t.Skip("install.ps1 is the Windows installer")
+	}
+	s := newScratch(t)
+	out, code := ps(s, "-File", "install.ps1", "-FromDir", tampered(t, "_windows_amd64.zip"), "-InstallDir", s.inst, "-PathScope", "Process", "-Yes")
+	if code == 0 || !strings.Contains(out, "does not match its published checksum. Nothing was installed.") {
+		t.Errorf("a changed archive must be refused: exit %d\n%s", code, out)
+	}
+	if exists(s.inst) || read(t, s.settings) != theirSettings {
+		t.Errorf("something was installed or changed after a failed checksum")
+	}
+
+	// A release with no build for this machine is refused before anything is read.
+	empty := filepath.Join(t.TempDir(), "rel")
+	os.MkdirAll(empty, 0o755)
+	os.WriteFile(filepath.Join(empty, "checksums.txt"), []byte(strings.Repeat("0", 64)+"  swarmtamer_9.9.9_linux_amd64.tar.gz\n"), 0o644)
+	out, code = ps(s, "-File", "install.ps1", "-FromDir", empty, "-InstallDir", s.inst)
+	if code == 0 || !strings.Contains(out, "no Windows amd64 build") {
+		t.Errorf("a release without a Windows build: exit %d\n%s", code, out)
+	}
+	out, code = ps(s, "-File", "install.ps1", "-FromDir", t.TempDir(), "-InstallDir", s.inst)
+	if code == 0 || !strings.Contains(out, "No checksums.txt") {
+		t.Errorf("a folder without checksums: exit %d\n%s", code, out)
+	}
+	if exists(s.inst) {
+		t.Errorf("a refused install created the install folder")
+	}
+}
+
+func TestInstallPs1PathRule(t *testing.T) {
+	if !windows {
+		t.Skip("install.ps1 is the Windows installer")
+	}
+	s := newScratch(t)
+	script := `$env:SWARMTAMER_INSTALL_LIB = '1'; . .\install.ps1
+Get-PathWith 'C:\a;C:\b' 'C:\B\'
+Get-PathWith 'C:\a' 'C:\new\'
+Get-PathWith '' 'C:\new'
+Get-PathWith 'C:\a;;C:\b;' 'C:\c'
+Get-PathWith 'C:\Program Files\x;C:\a' 'C:\program files\X'`
+	out, code := ps(s, "-Command", script)
+	want := "C:\\a;C:\\b\nC:\\a;C:\\new\nC:\\new\nC:\\a;C:\\b;C:\\c\nC:\\Program Files\\x;C:\\a\n"
+	if got := strings.ReplaceAll(out, "\r\n", "\n"); code != 0 || got != want {
+		t.Errorf("PATH rule: exit %d\n--- want\n%s--- got\n%s", code, want, got)
+	}
+	if exists(s.inst) {
+		t.Errorf("loading the functions installed something")
+	}
+}
+
+// ---- install.sh (Linux and macOS; its logic also under Git Bash) ----
+
+// shell returns the shell to run install.sh with, and whether the installed
+// program can be executed here.
+func shell(t *testing.T) (sh string, native bool) {
+	t.Helper()
+	if !windows {
+		return "sh", true
+	}
+	// Not "bash" from PATH: on Windows that can be the WSL launcher.
+	gitBash := `C:\Program Files\Git\bin\bash.exe`
+	if !exists(gitBash) {
+		t.Skip("Git Bash is not installed; install.sh is tested on Linux")
+	}
+	return gitBash, false
+}
+
+func TestInstallShFromALocalFolder(t *testing.T) {
+	sh, native := shell(t)
+	rel := dist(t)
+	s := newScratch(t)
+	var env []string
+	args := []string{"install.sh", "--from-dir", rel, "--install-dir", s.inst}
+	if native {
+		args = append(args, "--yes")
+	} else {
+		// Git Bash on Windows: the script's own steps are checked with the
+		// Linux build; the installed program is not run.
+		env = []string{"SWARMTAMER_INSTALL_OS=Linux", "SWARMTAMER_INSTALL_ARCH=x86_64"}
+		args = append(args, "--no-setup")
+	}
+	out, code := s.run(env, sh, args...)
+	if code != 0 {
+		t.Fatalf("install.sh exit %d:\n%s", code, out)
+	}
+	prog := filepath.Join(s.inst, "swarmtamer")
+	profile := filepath.Join(s.home, ".bashrc")
+	for _, want := range []string{"Checksum OK: swarmtamer_" + brand.Version + "_linux_amd64.tar.gz", "Installed swarmtamer", "to your PATH in "} {
+		if !strings.Contains(out, want) {
+			t.Errorf("the installer does not say %q:\n%s", want, out)
+		}
+	}
+	if !exists(prog) || !exists(filepath.Join(s.inst, "swt")) {
+		t.Fatalf("the program or its short name is not in %s", s.inst)
+	}
+	line := "# added by swarmtamer install"
+	if got := read(t, profile); strings.Count(got, line) != 1 || !strings.Contains(got, "export PATH=") {
+		t.Errorf("the profile should gain one marked PATH line:\n%s", got)
+	}
+	if native {
+		if v, code := s.run(nil, prog, "version"); code != 0 || strings.TrimSpace(v) != "swarmtamer "+brand.Version {
+			t.Errorf("version: exit %d, %q", code, v)
+		}
+		o := setup.HookOptions{Exe: setup.HookExe(prog), MaxWaitSecs: 480, SpawnWaitSecs: 120}
+		if !setup.Installed([]byte(read(t, s.settings)), o) {
+			t.Errorf("the hooks for %s are not in the settings file:\n%s", o.Exe, read(t, s.settings))
+		}
+	} else if read(t, s.settings) != theirSettings {
+		t.Errorf("--no-setup changed the settings")
+	}
+
+	// Again: the profile is not given a second line.
+	out, code = s.run(env, sh, append(args, "--no-setup")...)
+	if code != 0 {
+		t.Fatalf("second install exit %d:\n%s", code, out)
+	}
+	if got := read(t, profile); strings.Count(got, line) != 1 {
+		t.Errorf("a second install added a second PATH line:\n%s", got)
+	}
+	// --no-path leaves every profile alone.
+	s2 := newScratch(t)
+	out, code = s2.run(env, sh, "install.sh", "--from-dir", rel, "--install-dir", s2.inst, "--no-path", "--no-setup")
+	if code != 0 || !strings.Contains(out, "PATH was not changed") {
+		t.Fatalf("--no-path exit %d:\n%s", code, out)
+	}
+	for _, p := range []string{".bashrc", ".zshrc", ".profile"} {
+		if exists(filepath.Join(s2.home, p)) {
+			t.Errorf("--no-path wrote %s", p)
+		}
+	}
+	if native {
+		if out, code := s.run(nil, prog, "uninstall", "--yes", "--purge"); code != 0 {
+			t.Errorf("uninstall exit %d:\n%s", code, out)
+		}
+		if got := read(t, s.settings); got != theirSettings {
+			t.Errorf("after uninstall the settings are not the original:\n%s", got)
+		}
+	}
+}
+
+func TestInstallShRefusesWhatDoesNotMatchItsChecksum(t *testing.T) {
+	sh, native := shell(t)
+	s := newScratch(t)
+	var env []string
+	if !native {
+		env = []string{"SWARMTAMER_INSTALL_OS=Linux", "SWARMTAMER_INSTALL_ARCH=x86_64"}
+	}
+	out, code := s.run(env, sh, "install.sh", "--from-dir", tampered(t, "_linux_amd64.tar.gz"), "--install-dir", s.inst, "--yes")
+	if code == 0 || !strings.Contains(out, "does not match its published checksum. Nothing was installed.") {
+		t.Errorf("a changed archive must be refused: exit %d\n%s", code, out)
+	}
+	if exists(s.inst) || exists(filepath.Join(s.home, ".bashrc")) || read(t, s.settings) != theirSettings {
+		t.Errorf("something was installed or changed after a failed checksum")
+	}
+
+	for name, tc := range map[string]struct {
+		env  []string
+		args []string
+		say  string
+	}{
+		"no build for this processor": {[]string{"SWARMTAMER_INSTALL_OS=Linux", "SWARMTAMER_INSTALL_ARCH=riscv64"}, []string{"--from-dir", dist(t)}, "no build for this processor"},
+		"windows":                     {[]string{"SWARMTAMER_INSTALL_OS=MINGW64_NT-10.0", "SWARMTAMER_INSTALL_ARCH=x86_64"}, []string{"--from-dir", dist(t)}, "On Windows use install.ps1"},
+		"release without this build":  {[]string{"SWARMTAMER_INSTALL_OS=Darwin", "SWARMTAMER_INSTALL_ARCH=arm64"}, []string{"--from-dir", dist(t)}, "no darwin arm64 build"},
+		"no checksums":                {env, []string{"--from-dir", t.TempDir()}, "no checksums.txt"},
+		"unknown option":              {env, []string{"--frobnicate"}, "unknown option --frobnicate"},
+	} {
+		out, code := s.run(tc.env, sh, append([]string{"install.sh", "--install-dir", s.inst}, tc.args...)...)
+		if code == 0 || !strings.Contains(out, tc.say) {
+			t.Errorf("%s: exit %d, want a refusal saying %q:\n%s", name, code, tc.say, out)
+		}
+	}
+	if exists(s.inst) {
+		t.Errorf("a refused install created the install folder")
+	}
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="chart-title chart-desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="chart-title">Share of heavy jobs that finished, with and without the governor, by number of agents</title>
+<desc id="chart-desc">At 2 agents: 24 of 24 jobs finished with no governor, 24 of 24 with the governor. At 3 agents: 36 of 36 jobs finished with no governor, 36 of 36 with the governor. At 4 agents: 34 of 48 jobs finished with no governor, 48 of 48 with the governor. At 6 agents: 24 of 72 jobs finished with no governor, 72 of 72 with the governor. At 8 agents: 22 of 96 jobs finished with no governor, 96 of 96 with the governor. At 12 agents: 17 of 144 jobs finished with no governor, 144 of 144 with the governor. At 16 agents: 19 of 192 jobs finished with no governor, 156 of 192 with the governor.</desc>
+<rect x="0.5" y="0.5" width="719" height="379" rx="8" fill="#ffffff" stroke="#0b0b0b" stroke-opacity="0.1"/>
+<text x="56" y="34" font-size="16" font-weight="600" fill="#191919">Heavy jobs that ran to the end, out of all that were started</text>
+<text x="56" y="54" font-size="12" fill="#666666">Simulated agents in a 3.25 GB memory cage, on one machine.</text>
+<rect x="56" y="68" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="72" y="77" font-size="12" fill="#666666">No governor</text>
+<rect x="168" y="68" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="184" y="77" font-size="12" fill="#666666">With the governor</text>
+<text x="696" y="77" font-size="12" text-anchor="end" fill="#666666">4 heavy jobs of 780 MB per agent, 3 runs per bar</text>
+<line x1="56" y1="100.0" x2="696" y2="100.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48" y="100.0" dy="0.35em" font-size="11" text-anchor="end" fill="#666666">100%</text>
+<line x1="56" y1="154.5" x2="696" y2="154.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48" y="154.5" dy="0.35em" font-size="11" text-anchor="end" fill="#666666">75%</text>
+<line x1="56" y1="209.0" x2="696" y2="209.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48" y="209.0" dy="0.35em" font-size="11" text-anchor="end" fill="#666666">50%</text>
+<line x1="56" y1="263.5" x2="696" y2="263.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="48" y="263.5" dy="0.35em" font-size="11" text-anchor="end" fill="#666666">25%</text>
+<line x1="56" y1="318.0" x2="696" y2="318.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="48" y="318.0" dy="0.35em" font-size="11" text-anchor="end" fill="#666666">0%</text>
+<path data-arm="none" data-agents="2" d="M78.7,318 V104.0 Q78.7,100.0 82.7,100.0 H96.7 Q100.7,100.0 100.7,104.0 V318 Z" fill="#f47230"/>
+<path data-arm="hook" data-agents="2" d="M102.7,318 V104.0 Q102.7,100.0 106.7,100.0 H120.7 Q124.7,100.0 124.7,104.0 V318 Z" fill="#257de0"/>
+<text x="101.7" y="336" font-size="12" text-anchor="middle" fill="#666666">2</text>
+<path data-arm="none" data-agents="3" d="M170.1,318 V104.0 Q170.1,100.0 174.1,100.0 H188.1 Q192.1,100.0 192.1,104.0 V318 Z" fill="#f47230"/>
+<path data-arm="hook" data-agents="3" d="M194.1,318 V104.0 Q194.1,100.0 198.1,100.0 H212.1 Q216.1,100.0 216.1,104.0 V318 Z" fill="#257de0"/>
+<text x="193.1" y="336" font-size="12" text-anchor="middle" fill="#666666">3</text>
+<path data-arm="none" data-agents="4" d="M261.6,318 V167.2 Q261.6,163.2 265.6,163.2 H279.6 Q283.6,163.2 283.6,167.2 V318 Z" fill="#f47230"/>
+<text data-value="none" x="272.6" y="158.2" font-size="11" text-anchor="middle" fill="#191919">71%</text>
+<path data-arm="hook" data-agents="4" d="M285.6,318 V104.0 Q285.6,100.0 289.6,100.0 H303.6 Q307.6,100.0 307.6,104.0 V318 Z" fill="#257de0"/>
+<text x="284.6" y="336" font-size="12" text-anchor="middle" fill="#666666">4</text>
+<path data-arm="none" data-agents="6" d="M353.0,318 V250.1 Q353.0,246.1 357.0,246.1 H371.0 Q375.0,246.1 375.0,250.1 V318 Z" fill="#f47230"/>
+<text data-value="none" x="364.0" y="241.1" font-size="11" text-anchor="middle" fill="#191919">33%</text>
+<path data-arm="hook" data-agents="6" d="M377.0,318 V104.0 Q377.0,100.0 381.0,100.0 H395.0 Q399.0,100.0 399.0,104.0 V318 Z" fill="#257de0"/>
+<text x="376.0" y="336" font-size="12" text-anchor="middle" fill="#666666">6</text>
+<path data-arm="none" data-agents="8" d="M444.4,318 V271.9 Q444.4,267.9 448.4,267.9 H462.4 Q466.4,267.9 466.4,271.9 V318 Z" fill="#f47230"/>
+<text data-value="none" x="455.4" y="262.9" font-size="11" text-anchor="middle" fill="#191919">23%</text>
+<path data-arm="hook" data-agents="8" d="M468.4,318 V104.0 Q468.4,100.0 472.4,100.0 H486.4 Q490.4,100.0 490.4,104.0 V318 Z" fill="#257de0"/>
+<text x="467.4" y="336" font-size="12" text-anchor="middle" fill="#666666">8</text>
+<path data-arm="none" data-agents="12" d="M535.9,318 V295.8 Q535.9,291.8 539.9,291.8 H553.9 Q557.9,291.8 557.9,295.8 V318 Z" fill="#f47230"/>
+<text data-value="none" x="546.9" y="286.8" font-size="11" text-anchor="middle" fill="#191919">12%</text>
+<path data-arm="hook" data-agents="12" d="M559.9,318 V104.0 Q559.9,100.0 563.9,100.0 H577.9 Q581.9,100.0 581.9,104.0 V318 Z" fill="#257de0"/>
+<text x="558.9" y="336" font-size="12" text-anchor="middle" fill="#666666">12</text>
+<path data-arm="none" data-agents="16" d="M627.3,318 V300.2 Q627.3,296.2 631.3,296.2 H645.3 Q649.3,296.2 649.3,300.2 V318 Z" fill="#f47230"/>
+<text data-value="none" x="638.3" y="291.2" font-size="11" text-anchor="middle" fill="#191919">10%</text>
+<path data-arm="hook" data-agents="16" d="M651.3,318 V145.4 Q651.3,141.4 655.3,141.4 H669.3 Q673.3,141.4 673.3,145.4 V318 Z" fill="#257de0"/>
+<text data-value="hook" x="662.3" y="136.4" font-size="11" text-anchor="middle" fill="#191919">81%</text>
+<text x="650.3" y="336" font-size="12" text-anchor="middle" fill="#666666">16</text>
+<text x="376.0" y="358" font-size="12" text-anchor="middle" fill="#666666">Agents running at the same time</text>
+</svg>

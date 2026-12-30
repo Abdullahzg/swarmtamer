@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="banner-title banner-desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="banner-title">swarmtamer: run more AI coding agents on one PC without the freeze</title>
+<desc id="banner-desc">A small background governor for swarms of AI coding agents. It shows what every agent is using, queues heavy commands, and keeps memory out of the red. In a 3.25 GB memory cage, the most agents that finish every job: 3 with no governor, 12 with swarmtamer. At 12 agents, 127 of 144 jobs crashed with no governor and none with it. Simulated agents, on one machine.</desc>
+<rect x="0.5" y="0.5" width="1279" height="359" rx="16" fill="#191919" stroke="#ffffff" stroke-opacity="0.1"/>
+<path d="M92,70 L118,85 V115 L92,130 L66,115 V85 Z" fill="none" stroke="#efefef" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="80" cy="100" r="4" fill="#338ced"/>
+<circle cx="92" cy="100" r="4" fill="#338ced"/>
+<circle cx="104" cy="100" r="4" fill="#338ced"/>
+<text x="134" y="118" font-size="52" font-weight="700" letter-spacing="-1" fill="#efefef">swarmtamer</text>
+<text x="64" y="186" font-size="28" font-weight="600" fill="#efefef">Run more AI coding agents on one PC</text>
+<text x="64" y="222" font-size="28" font-weight="600" fill="#efefef">without the freeze.</text>
+<text x="64" y="276" font-size="16" fill="#9c9c9c">Shows what every agent is using. Queues heavy commands.</text>
+<text x="64" y="300" font-size="16" fill="#9c9c9c">Keeps memory out of the red.</text>
+<line x1="692" y1="56" x2="692" y2="304" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+<text x="728" y="78" font-size="12" font-weight="600" letter-spacing="1.2" fill="#9c9c9c">MOST AGENTS THAT FINISH EVERY JOB</text>
+<text x="728" y="118" dy="0.35em" font-size="16" fill="#9c9c9c">No governor</text>
+<circle data-arm="none" cx="901.7" cy="118" r="7.8" fill="#e76624"/>
+<circle data-arm="none" cx="925.0" cy="118" r="7.8" fill="#e76624"/>
+<circle data-arm="none" cx="948.3" cy="118" r="7.8" fill="#e76624"/>
+<text data-count="none" x="970.0" y="118" dy="0.35em" font-size="20" font-weight="700" fill="#efefef">3</text>
+<text x="728" y="154" dy="0.35em" font-size="16" fill="#9c9c9c">With swarmtamer</text>
+<circle data-arm="hook" cx="901.7" cy="154" r="7.8" fill="#338ced"/>
+<circle data-arm="hook" cx="925.0" cy="154" r="7.8" fill="#338ced"/>
+<circle data-arm="hook" cx="948.3" cy="154" r="7.8" fill="#338ced"/>
+<circle data-arm="hook" cx="971.7" cy="154" r="7.8" fill="#338ced"/>
+<circle data-arm="hook" cx="995.0" cy="154" r="7.8" fill="#338ced"/>
+<circle data-arm="hook" cx="1018.3" cy="154" r="7.8" fill="#338ced"/>
+<circle data-arm="hook" cx="1041.7" cy="154" r="7.8" fill="#338ced"/>
+<circle data-arm="hook" cx="1065.0" cy="154" r="7.8" fill="#338ced"/>
+<circle data-arm="hook" cx="1088.3" cy="154" r="7.8" fill="#338ced"/>
+<circle data-arm="hook" cx="1111.7" cy="154" r="7.8" fill="#338ced"/>
+<circle data-arm="hook" cx="1135.0" cy="154" r="7.8" fill="#338ced"/>
+<circle data-arm="hook" cx="1158.3" cy="154" r="7.8" fill="#338ced"/>
+<text data-count="hook" x="1180.0" y="154" dy="0.35em" font-size="20" font-weight="700" fill="#efefef">12</text>
+<text x="728" y="228" font-size="36" font-weight="700" fill="#efefef">12 agents instead of 3</text>
+<text x="728" y="264" font-size="22" font-weight="600" fill="#efefef">0 crashed jobs instead of 127</text>
+<text x="728" y="318" font-size="13" fill="#9c9c9c">Simulated agents in a 3.25 GB memory cage, on one machine.</text>
+</svg>

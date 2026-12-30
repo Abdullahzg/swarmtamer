@@ -1,0 +1,15 @@
+{
+  "name": "swarmtamer",
+  "version": "0.1.0",
+  "description": "Heavy commands from all your agents take turns, so the PC stays responsive. Needs the swarmtamer program installed.",
+  "author": {
+    "name": "Abdullahzg"
+  },
+  "homepage": "https://github.com/Abdullahzg/swarmtamer",
+  "repository": "https://github.com/Abdullahzg/swarmtamer",
+  "license": "MIT",
+  "network": {
+    "hosts": []
+  },
+  "keywords": ["agents", "memory", "queue", "governor", "subagents"]
+}

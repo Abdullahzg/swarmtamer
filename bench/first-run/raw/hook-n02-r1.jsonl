@@ -1,0 +1,8 @@
+{"agent":"a01","job":1,"gate":"hook","class":"build","mb":780,"wait_ms":33,"run_ms":7147,"exit":0,"ok":true,"alloc_fail":false,"start_ms":1798570658426,"end_ms":1798570665607,"hog_start_ms":2873346,"hog_end_ms":2880474}
+{"agent":"a02","job":1,"gate":"hook","class":"build","mb":780,"wait_ms":6607,"run_ms":7150,"exit":0,"ok":true,"alloc_fail":false,"start_ms":1798570659000,"end_ms":1798570672758,"hog_start_ms":2880493,"hog_end_ms":2887626}
+{"agent":"a01","job":2,"gate":"hook","class":"build","mb":780,"wait_ms":6645,"run_ms":7151,"exit":0,"ok":true,"alloc_fail":false,"start_ms":1798570666113,"end_ms":1798570679910,"hog_start_ms":2887645,"hog_end_ms":2894777}
+{"agent":"a02","job":2,"gate":"hook","class":"build","mb":780,"wait_ms":6184,"run_ms":7149,"exit":0,"ok":true,"alloc_fail":false,"start_ms":1798570673725,"end_ms":1798570687060,"hog_start_ms":2894796,"hog_end_ms":2901929}
+{"agent":"a01","job":3,"gate":"hook","class":"build","mb":780,"wait_ms":6407,"run_ms":7151,"exit":0,"ok":true,"alloc_fail":false,"start_ms":1798570680653,"end_ms":1798570694212,"hog_start_ms":2901946,"hog_end_ms":2909080}
+{"agent":"a02","job":3,"gate":"hook","class":"build","mb":780,"wait_ms":6179,"run_ms":7149,"exit":0,"ok":true,"alloc_fail":false,"start_ms":1798570688032,"end_ms":1798570701361,"hog_start_ms":2909098,"hog_end_ms":2916230}
+{"agent":"a01","job":4,"gate":"hook","class":"build","mb":780,"wait_ms":5566,"run_ms":7157,"exit":0,"ok":true,"alloc_fail":false,"start_ms":1798570695795,"end_ms":1798570708519,"hog_start_ms":2916248,"hog_end_ms":2923387}
+{"agent":"a02","job":4,"gate":"hook","class":"build","mb":780,"wait_ms":5915,"run_ms":7150,"exit":0,"ok":true,"alloc_fail":false,"start_ms":1798570702604,"end_ms":1798570715670,"hog_start_ms":2923405,"hog_end_ms":2930538}

@@ -1,0 +1,7 @@
+when,os,arm,agents,repeat,seed,cage_mb,idle_mb,job_mb,jobs_per_agent,job_work_s,jobs,completed,failed,alloc_failed,max_at_once,peak_cage_mb,oom_kills,wall_s,longest_wait_s,mean_wait_s,forced_admissions,daemon_cpu_pct,daemon_rss_mb,watchdog_tripped,lowest_host_avail_mb,note
+2026-12-29T13:17:26,windows,hook,1,1,20261229,3328,162,780,4,6.0,4,4,0,0,1,1017,0,33.5,0.0,0.0,0,2.1,8.4,false,6191,
+2026-12-29T13:18:20,windows,hook,2,1,20261229,3328,162,780,4,6.0,8,8,0,0,1,1207,0,58.9,6.7,5.4,0,1.1,9.0,false,5829,
+2026-12-29T13:19:39,windows,hook,4,1,20261229,3328,162,780,4,6.0,16,16,0,0,1,1589,0,116.2,21.0,18.0,0,1.5,9.6,false,5575,
+2026-12-29T13:22:16,windows,hook,6,1,20261229,3328,162,780,4,6.0,24,24,0,0,1,1970,0,173.4,35.3,30.5,0,1.1,10.1,false,4905,
+2026-12-29T13:25:30,windows,hook,8,1,20261229,3328,162,780,4,6.0,32,32,0,0,1,2351,0,230.5,49.6,42.9,0,1.6,10.4,false,4735,
+2026-12-29T13:29:41,windows,hook,12,1,20261229,3328,162,780,4,6.0,48,48,0,0,1,3112,0,345.4,78.5,67.8,0,1.4,10.3,false,2088,
