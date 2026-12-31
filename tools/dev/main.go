@@ -13,6 +13,8 @@
 //	gate         lint + test + triptest + l3 here, then wsl-unit and wsl-l3
 //	ladder       the stress ladder: 1 to 16 simulated agents with the governor (needs 6 GB free)
 //	bench        the benchmark: with and without the governor, results in bench/ (needs 6 GB free)
+//	swarm        real Claude Code sessions on the small projects in examples/swarm, all at once (needs 6 GB free;
+//	             spends Claude usage unless --rehearse sim or --rehearse nokey)
 //	readme       rewrite the generated parts of README.md from the recorded files
 //	overlay-preview  the stream overlay page with made-up data on 127.0.0.1 (stops by itself)
 //	release      cross-compile into dist/: one archive per platform and checksums.txt
@@ -35,7 +37,7 @@ const name = "swarmtamer"
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: go run ./tools/dev build|test|lint|l3|triptest|ladder|bench|rehearse|cap|soak|readme|overlay-preview|release|pkg|sync-wsl|wsl <task>|wsl-unit|wsl-pkg|wsl-l3|gate")
+		fmt.Fprintln(os.Stderr, "usage: go run ./tools/dev build|test|lint|l3|triptest|ladder|bench|rehearse|cap|soak|swarm|readme|overlay-preview|release|pkg|sync-wsl|wsl <task>|wsl-unit|wsl-pkg|wsl-l3|gate")
 		os.Exit(2)
 	}
 	root, err := repoRoot()
@@ -271,6 +273,13 @@ cd "$dst/test/l3" && "$tests/test_l3.test" -test.count=1 -test.timeout=45m -test
 		return wsl(root, `pkg="$src/.tmp/linux-pkg"
 cd "$dst/test/pkg" && `+strings.ToUpper(name)+`_PKG_DIST="$pkg/dist" "$pkg/test_pkg.test" -test.count=1 -test.timeout=10m -test.v
 `)
+	case "swarm":
+		// Real Claude Code sessions on real tasks, all at once, inside the
+		// safety rig (examples/swarm). It spends the owner's Claude usage
+		// unless it is a rehearsal.
+		return taskSwarm(root, args)
+	case "swarm-inner":
+		return swarmInner(args) // the part of `swarm` that runs inside the cage
 	case "gate":
 		for _, step := range []string{"lint", "test", "triptest", "l3"} {
 			fmt.Fprintln(os.Stderr, "== "+runtime.GOOS+": "+step)

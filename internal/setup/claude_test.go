@@ -102,6 +102,8 @@ func TestMergeWritesTheHooksTheSpecLists(t *testing.T) {
 		timeout float64
 	}{
 		"SessionStart|":                      {"session-start", true, 0},
+		"UserPromptSubmit|":                  {"user-prompt-submit", true, 0},
+		"Stop|":                              {"stop", true, 0},
 		"PreToolUse|Bash|PowerShell":         {"pre-tool-use", false, 540},
 		"PreToolUse|Agent|Task":              {"pre-tool-use", false, 150},
 		"PostToolUse|Bash|PowerShell":        {"post-tool-use", true, 0},
@@ -311,8 +313,8 @@ func TestMergeReplacesAnOlderCopyOfOurHooks(t *testing.T) {
 			}
 		}
 	}
-	if n != 8 {
-		t.Errorf("%d handlers of ours after an upgrade, want 8", n)
+	if n != 10 {
+		t.Errorf("%d handlers of ours after an upgrade, want 10", n)
 	}
 }
 
@@ -467,7 +469,7 @@ func TestEmptyContainersComeBackByMeaning(t *testing.T) {
 		"{ }",
 	} {
 		merged := mustMerge(t, src, opts)
-		if len(handlers(t, decode(t, merged))) != 8 {
+		if len(handlers(t, decode(t, merged))) != 10 {
 			t.Errorf("Merge into %q did not add the hooks:\n%s", src, merged)
 		}
 		back := decode(t, mustRemove(t, merged))
@@ -485,7 +487,7 @@ func TestEmptyContainersComeBackByMeaning(t *testing.T) {
 
 func TestANullHooksValueIsFilledIn(t *testing.T) {
 	out := mustMerge(t, "{\n  \"hooks\": null,\n  \"model\": \"opus\"\n}\n", opts)
-	if len(handlers(t, decode(t, out))) != 8 || decode(t, out)["model"] != "opus" {
+	if len(handlers(t, decode(t, out))) != 10 || decode(t, out)["model"] != "opus" {
 		t.Errorf("unexpected result:\n%s", out)
 	}
 }

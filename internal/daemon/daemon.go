@@ -60,6 +60,9 @@ type Options struct {
 	// for heavy jobs of a measured size. Zero asks the system. Tests set it so
 	// that they do not depend on the machine they run on.
 	Threads int
+	// TurnQuiet replaces the time after which an open turn that nobody closed
+	// is forgotten (turnQuiet). Tests use it to run in less time.
+	TurnQuiet time.Duration
 }
 
 func (d *Daemon) threads() int {
@@ -111,6 +114,92 @@ type session struct {
 	cwd     string
 	started time.Time
 	subs    map[string]*subagent
+	// turn is true while the agent works on a prompt: from the prompt, or the
+	// first heavy command or subagent we hear of, until the agent says it has
+	// finished its answer. The model thinks on a server, so in between the
+	// agent's own processes may burn nothing at all.
+	turn bool
+	// told is true once the session itself has reported a turn's start or
+	// end. A turn of a session that never has (an older set of hooks, another
+	// agent tool) is only inferred from its commands.
+	told bool
+	// heard is when the session last gave a sign of life: one of its hooks
+	// ran, or its processes used the processor.
+	heard time.Time
+}
+
+// turnQuiet is how long an open turn may give no sign of life before it is
+// forgotten. The end of a turn does not always reach us (the user pressed Esc,
+// the connection to the model broke), and an agent must not read "working"
+// for hours after that. It is longer than the longest wait for a slot.
+const turnQuiet = 10 * time.Minute
+
+// inferredShare shortens that time for a turn we only inferred from a command
+// or a subagent, in a session that has never reported a turn itself (an older
+// set of hooks, a governor started in the middle of a turn). Such a turn has
+// no end we can count on, so it is forgotten after turnQuiet/inferredShare
+// (100 s) without a sign of life.
+const inferredShare = 6
+
+// turnBusyCPU is the processor use (percent of one core, over all of an
+// agent's processes) from which an agent counts as showing a sign of life.
+const turnBusyCPU = 1.0
+
+// turnQuiet is the quiet time after which a session's open turn is forgotten.
+func (d *Daemon) turnQuiet(s *session) time.Duration {
+	q := turnQuiet
+	if d.o.TurnQuiet > 0 {
+		q = d.o.TurnQuiet
+	}
+	if !s.told {
+		q /= inferredShare
+	}
+	return q
+}
+
+// inTurn notes that a session is in the middle of a turn. The caller holds the
+// lock.
+func (d *Daemon) inTurn(s *session) {
+	if s == nil {
+		return
+	}
+	if !s.turn {
+		d.fastTill = time.Now().Add(2 * time.Second) // whoever watches sees it at once
+	}
+	s.turn, s.heard = true, time.Now()
+}
+
+// closeTurns forgets the turns that nobody closed: the session has been
+// silent, has no command queued or running, and its agent's processes have
+// been still for turnQuiet. The caller holds the lock.
+func (d *Daemon) closeTurns(now time.Time) {
+	var working map[string]bool
+	for _, s := range d.sessions {
+		if !s.turn {
+			continue
+		}
+		if working == nil {
+			working = map[string]bool{}
+			for _, tk := range d.tickets {
+				working[tk.req.Session] = true
+			}
+		}
+		alive := working[s.id]
+		if a := d.tracker.AgentByRoot(s.agent); a != nil && !alive {
+			var cpu float64
+			for _, m := range a.Members {
+				cpu += m.CPUPct
+			}
+			alive = cpu >= turnBusyCPU
+		}
+		switch quiet := d.turnQuiet(s); {
+		case alive:
+			s.heard = now
+		case now.Sub(s.heard) > quiet:
+			s.turn = false
+			d.event(ipc.Event{Kind: "turn-end", Session: s.id, Note: "no sign of life for " + quiet.String()})
+		}
+	}
 }
 
 // Daemon is the running governor.
@@ -1070,6 +1159,7 @@ func (d *Daemon) prune(now time.Time) {
 			delete(d.sessions, id)
 		}
 	}
+	d.closeTurns(now)
 }
 
 // snapshot builds the published state. The caller holds the lock.
@@ -1142,6 +1232,15 @@ func (d *Daemon) snapshot(vo detect.ViewOptions) *state.Snapshot {
 			holding[j.Agent] = true
 		}
 	}
+	// So is an agent in the middle of a turn: the model does its thinking on a
+	// server, and the agent's own processes only wait for the words. Without
+	// this a swarm of real agents read "idle" for most of the time it worked.
+	inTurn := map[string]bool{}
+	for _, se := range d.sessions {
+		if se.turn {
+			inTurn[se.id] = true
+		}
+	}
 	for i := range s.Agents {
 		a := &s.Agents[i]
 		a.Subagents = subs[a.Session]
@@ -1154,6 +1253,20 @@ func (d *Daemon) snapshot(vo detect.ViewOptions) *state.Snapshot {
 		}
 		if a.State == state.StateIdle && holding[a.N] {
 			a.State = state.StateWorking
+		}
+		if a.Session != "" && inTurn[a.Session] {
+			if a.State == state.StateIdle {
+				a.State = state.StateWorking
+			}
+			// Nothing of its own to name (or only the helpers it always keeps
+			// around): what it does now is wait for the model.
+			if a.Now == "-" || (len(a.MCP) > 0 && strings.Contains(a.Now, "MCP server")) {
+				a.Now = state.NowThinking
+				// It handed the work to subagents and waits for them.
+				if n := len(a.Subagents); n > 0 {
+					a.Now = state.NowSubagents(n)
+				}
+			}
 		}
 		// NOW names the subagent when the command shown is one a subagent started.
 		for _, it := range a.Items {

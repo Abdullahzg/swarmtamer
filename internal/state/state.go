@@ -2,7 +2,10 @@
 // The schema is versioned: additive changes keep Schema, breaking changes bump it.
 package state
 
-import "time"
+import (
+	"strconv"
+	"time"
+)
 
 // Levels of memory pressure.
 const (
@@ -19,6 +22,19 @@ const (
 	StateWaiting = "waiting slot"
 	StateFrozen  = "frozen"
 )
+
+// NowThinking is what the NOW column says for an agent that is in the middle
+// of a turn and runs nothing of its own: it waits for the model.
+const NowThinking = "thinking"
+
+// NowSubagents is what the NOW column says for an agent in a turn that has
+// nothing of its own to name and waits for the subagents it started.
+func NowSubagents(n int) string {
+	if n == 1 {
+		return "1 subagent at work"
+	}
+	return strconv.Itoa(n) + " subagents at work"
+}
 
 // Snapshot is the full published state.
 type Snapshot struct {

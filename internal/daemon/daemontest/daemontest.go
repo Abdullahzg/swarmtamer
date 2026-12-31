@@ -128,6 +128,16 @@ func (t *Table) SetMem(pid uint32, memMB int) {
 	}
 }
 
+// SetCPU sets the processor time a process has used since it started.
+func (t *Table) SetCPU(pid uint32, used time.Duration) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	if p, ok := t.procs[pid]; ok {
+		p.CPU = used
+		t.procs[pid] = p
+	}
+}
+
 // SetAvail changes the machine's available memory.
 func (t *Table) SetAvail(mb int) {
 	t.mu.Lock()

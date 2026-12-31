@@ -131,6 +131,15 @@ func liveTop(e *Env, src snapshotSource, opt ui.Options, tree bool, every time.D
 			fmt.Fprintf(e.Stderr, "%s: %v\n", brand.Name, err)
 			return 1
 		}
+		// The views fit the window they are drawn in: its width for the rows,
+		// its height for the frame.
+		width, height := 0, 0
+		if f, ok := e.Stdout.(*os.File); ok && !plain {
+			if w, h, err := term.GetSize(int(f.Fd())); err == nil {
+				width, height = w, h
+				opt.Width = w
+			}
+		}
 		var frame string
 		switch {
 		case tree && sel > 0:
@@ -144,6 +153,7 @@ func liveTop(e *Env, src snapshotSource, opt ui.Options, tree bool, every time.D
 			fmt.Fprint(e.Stdout, frame, "\n")
 		} else {
 			help := "  q quit   t tree/table   1-9 pick agent   0 all"
+			frame = fitFrame(frame, width, height)
 			fmt.Fprint(e.Stdout, "\x1b[H", strings.ReplaceAll(frame, "\n", "\x1b[K\n"), "\x1b[K\n", help, "\x1b[K\x1b[J")
 		}
 	wait:
@@ -172,6 +182,61 @@ func liveTop(e *Env, src snapshotSource, opt ui.Options, tree bool, every time.D
 			}
 		}
 	}
+}
+
+// fitFrame cuts a live frame that is taller than the window. A frame that
+// scrolls loses its header, and the next redraw starts in the wrong place. So
+// the top stays, one line says how many lines were left out, and the frame's
+// last line (the count of the swarm) stays. Two rows of the window belong to
+// the blank line and the help line under the frame. A line wider than the
+// window is counted as the rows it takes.
+func fitFrame(frame string, width, height int) string {
+	room := height - 2
+	if room < 4 {
+		return frame
+	}
+	lines := strings.Split(strings.TrimRight(frame, "\n"), "\n")
+	rows := func(l string) int {
+		if width <= 0 {
+			return 1
+		}
+		return max(1, (visibleLen(l)+width-1)/width)
+	}
+	total := 0
+	for _, l := range lines {
+		total += rows(l)
+	}
+	if total <= room {
+		return frame
+	}
+	last := lines[len(lines)-1]
+	budget := room - rows(last) - 1 // one row for the note
+	keep, used := 0, 0
+	for keep < len(lines)-1 && used+rows(lines[keep]) <= budget {
+		used += rows(lines[keep])
+		keep++
+	}
+	note := fmt.Sprintf("  ... %d more lines: press 1-9 for one agent, or make the window taller", len(lines)-1-keep)
+	return strings.Join(lines[:keep], "\n") + "\n" + note + "\n" + last + "\n"
+}
+
+// visibleLen is how many columns a line takes: its characters without the
+// colour codes.
+func visibleLen(l string) int {
+	n, esc := 0, false
+	for _, r := range l {
+		switch {
+		case esc:
+			if r != '[' && r >= '@' && r <= '~' {
+				esc = false
+			}
+		case r == '\x1b':
+			esc = true
+		default:
+			n++
+		}
+	}
+	return n
 }
 
 func cmdDoctor(e *Env, args []string) int {

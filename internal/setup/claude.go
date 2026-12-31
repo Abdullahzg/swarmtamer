@@ -39,6 +39,10 @@ type hookGroup struct {
 // Only shell tools and the subagent tool are hooked, so reads and edits pay
 // nothing. Each handler runs our program directly (the exec form): no shell
 // is started and PATH does not matter.
+//
+// UserPromptSubmit and Stop say when a turn begins and ends, so the views can
+// tell an agent that waits for the model (working) from one that waits for
+// its user (idle). Both run in the background and print nothing.
 func hookGroups(o HookOptions) []hookGroup {
 	return hookGroupsWith(o, func(event string, more ...kv) ov {
 		h := ov{{"type", "command"}, {"command", o.Exe}, {"args", []any{"hook", event}}}
@@ -57,6 +61,7 @@ func hookGroupsWith(o HookOptions, handler func(event string, more ...kv) ov) []
 	async := kv{"async", true}
 	return []hookGroup{
 		{"SessionStart", group("", handler("session-start", async))},
+		{"UserPromptSubmit", group("", handler("user-prompt-submit", async))},
 		{"PreToolUse", group(ShellTools, handler("pre-tool-use",
 			kv{"timeout", o.MaxWaitSecs + 60}, kv{"statusMessage", brand.Name + ": waiting for a free slot"}))},
 		{"PreToolUse", group(SubagentTools, handler("pre-tool-use",
@@ -65,6 +70,7 @@ func hookGroupsWith(o HookOptions, handler func(event string, more ...kv) ov) []
 		{"PostToolUseFailure", group(ShellTools, handler("post-tool-use-failure", async))},
 		{"SubagentStart", group("", handler("subagent-start", async))},
 		{"SubagentStop", group("", handler("subagent-stop", async))},
+		{"Stop", group("", handler("stop", async))},
 		{"SessionEnd", group("", handler("session-end", async))},
 	}
 }

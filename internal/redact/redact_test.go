@@ -98,6 +98,8 @@ func TestShort(t *testing.T) {
 		"node --max-old-space-size=4096 ./node_modules/.bin/jest --runInBand": "jest",
 		"powershell.exe -NoProfile -NonInteractive -NoLogo -EncodedCommand JABhACAAPQAgACcAaABpACcAOwA=": "powershell",
 		`C:\WINDOWS\System32\cmd.exe /q /d /s /c ""C:\WINDOWS\System32\chcp.com" 65001 >nul & "C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$__claudeCodeScript = $env:CLAUDE_CODE_SHELL_LAUNCHER_SCRIPT; $env:CLAUDE_CODE_SHELL_LAUNCHER_SCRIPT = $null; & ([scriptblock]::Create($__claudeCodeScript))""`: "powershell",
+		// What Claude Code's shell tool really starts: its scaffolding around the command.
+		`"C:\Program Files\Git\bin\..\usr\bin\bash.exe" -c "source /c/Users/u/.claude/shell-snapshots/snapshot-bash-abc123.sh 2>/dev/null || true && export TEMP='C:\Users\u\AppData\Local\Temp' && \builtin shopt -u extglob failglob 2>/dev/null || true && { \builtin unalias -- 'which'; \builtin unset -f -- 'which'; } >/dev/null 2>&1 || true && _cc_keep=/c/Users/u/AppData && { eval 'go test ./cart/' < /dev/null; } && { case ${PWD-} in /?|/?/*|//*) false;; esac && pwd -PW 2>/dev/null >| /c/Users/u/AppData/Local/Temp/claude-69a7-cwd || pwd -P >| /c/Users/u/AppData/Local/Temp/claude-69a7-cwd; }"`: "go test",
 		"": "",
 	}
 	for in, want := range cases {

@@ -13,6 +13,18 @@
         ]
       }
     ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v swarmtamer >/dev/null 2>&1 || exit 0; exec swarmtamer hook user-prompt-submit",
+            "shell": "bash",
+            "async": true
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Bash|PowerShell",
@@ -83,6 +95,18 @@
           {
             "type": "command",
             "command": "command -v swarmtamer >/dev/null 2>&1 || exit 0; exec swarmtamer hook subagent-stop",
+            "shell": "bash",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v swarmtamer >/dev/null 2>&1 || exit 0; exec swarmtamer hook stop",
             "shell": "bash",
             "async": true
           }

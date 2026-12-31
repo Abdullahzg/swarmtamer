@@ -210,7 +210,8 @@ func (d *Daemon) handleAcquire(r *ipc.Req) {
 		send(l)
 		return
 	}
-	d.sessionFor(req.Caller)
+	// A command comes from a turn, whether or not we heard the prompt.
+	d.inTurn(d.sessionFor(req.Caller))
 	tk := d.parked(&req)
 	if tk == nil {
 		j := d.engine.Enqueue(govern.Request{Session: req.Session, Subagent: req.Subagent, ToolUseID: req.ToolUseID,
@@ -315,6 +316,9 @@ func (d *Daemon) handleRelease(r *ipc.Req) {
 	} else {
 		j = d.engine.ByToolUse(req.Session, req.ToolUseID)
 	}
+	if s := d.sessions[req.Session]; s != nil && req.Session != "" {
+		s.heard = now
+	}
 	note := "no such job"
 	resp := ipc.ReleaseResp{OK: true}
 	if j != nil && !j.Told {
@@ -400,6 +404,29 @@ func (d *Daemon) handleSession(r *ipc.Req) {
 		}
 		delete(d.sessions, req.Session)
 		d.event(ipc.Event{Kind: "session-end", Session: req.Session})
+	case "turn-start":
+		// The user sent a prompt: the agent works on it until it says it is done.
+		if s := d.sessionFor(req.Caller); s != nil {
+			opened := !s.turn
+			s.told = true
+			d.inTurn(s)
+			if opened {
+				n := 0
+				if a := d.tracker.AgentByRoot(s.agent); a != nil {
+					n = a.N
+				}
+				d.event(ipc.Event{Kind: "turn-start", Session: req.Session, Agent: n})
+			}
+		}
+	case "turn-end":
+		// The agent finished its answer: it waits for its user again.
+		if s := d.sessions[req.Session]; s != nil && req.Session != "" {
+			s.told = true
+			if s.turn {
+				s.turn = false
+				d.event(ipc.Event{Kind: "turn-end", Session: req.Session})
+			}
+		}
 	default:
 		if s := d.sessionFor(req.Caller); s != nil {
 			n := 0
@@ -424,8 +451,12 @@ func (d *Daemon) handleSubagent(r *ipc.Req) {
 	if s := d.sessionFor(req.Caller); s != nil && req.ID != "" {
 		if req.Event == "stop" {
 			delete(s.subs, req.ID)
-		} else if len(s.subs) < 64 {
-			s.subs[req.ID] = &subagent{id: req.ID, typ: req.Type, started: time.Now()}
+			s.heard = time.Now()
+		} else {
+			if len(s.subs) < 64 {
+				s.subs[req.ID] = &subagent{id: req.ID, typ: req.Type, started: time.Now()}
+			}
+			d.inTurn(s) // a subagent is started from a turn
 		}
 	}
 	d.mu.Unlock()
@@ -439,7 +470,7 @@ func (d *Daemon) handleSpawn(r *ipc.Req) {
 	}
 	d.mu.Lock()
 	d.touch()
-	d.sessionFor(req.Caller)
+	d.inTurn(d.sessionFor(req.Caller))
 	resp := ipc.SpawnResp{Level: d.level.String(), Agents: len(d.tracker.Agents())}
 	switch {
 	case d.cfg.Mode == config.ModeObserve, d.level < govern.Orange:

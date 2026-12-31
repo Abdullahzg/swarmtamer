@@ -52,10 +52,12 @@ func agentPrompt() string {
 // The README holds parts that are generated, never typed: the headline, the
 // key numbers under it, the sample view, the benchmark, its sizes in
 // percentages, what a single job sees, the hook speed, the governor's cost
-// and the capacity measurement. Each sits between two marker lines.
+// the capacity measurement and the real swarm. Each sits between two marker
+// lines.
 // `go run ./tools/dev readme` rewrites them; a test fails when the README
 // differs from what the recorded files give. So a number in the README can
-// only come from bench/results.csv, bench/raw/*.jsonl or bench/perf/*.json.
+// only come from bench/results.csv, bench/raw/*.jsonl, bench/perf/*.json or
+// bench/swarm/result.json.
 
 func markers(name string) (string, string) {
 	return "<!-- generated:" + name + ":begin -->", "<!-- generated:" + name + ":end -->"
@@ -100,7 +102,10 @@ func sampleSnapshot() *state.Snapshot {
 			{N: 3, Name: "codex", Where: "~/code/billing", State: state.StateWorking, Procs: 9, Mem: mb(1740), CPU: 264, Now: "cargo build"},
 			{N: 4, Name: "claude-code", Where: "~/code/shop-api", State: state.StateWaiting, Procs: 6, Mem: mb(610), CPU: 12, Now: "queued #1: pytest"},
 			{N: 5, Name: "cursor", Where: "~/code/docs-site", State: state.StateWaiting, Procs: 11, Mem: mb(980), CPU: 12, Now: "queued #2: vite build"},
-			{N: 6, Name: "claude-code", Where: "~/code/infra", State: "idle", Procs: 5, Mem: mb(540), CPU: 0, Now: "-"},
+			{N: 6, Name: "claude-code", Where: "~/code/shop-web", State: state.StateWorking, Procs: 4, Mem: mb(450), CPU: 12, Now: state.NowThinking},
+			{N: 7, Name: "claude-code", Where: "~/code/mobile", State: state.StateWorking, Procs: 5, Mem: mb(620), CPU: 24, Now: state.NowSubagents(2),
+				Subagents: []state.Subagent{{ID: "a", Type: "general-purpose", State: "thinking"}, {ID: "b", Type: "general-purpose", State: "thinking"}}},
+			{N: 8, Name: "claude-code", Where: "~/code/infra", State: "idle", Procs: 5, Mem: mb(540), CPU: 0, Now: "-"},
 		},
 		Leftovers:   []state.Proc{{PID: 1}, {PID: 2}},
 		LeftoverMem: mb(730),
@@ -362,6 +367,8 @@ func readmeBlocks(root string) (map[string]string, error) {
 	out["hook-speed"] = hookSpeed(filepath.Join(root, "bench", "perf"))
 	out["governor-cost"] = governorCost(filepath.Join(root, "bench", "perf"))
 	out["host-capacity"] = hostCapacity(filepath.Join(root, "bench", "perf"))
+	// The real swarm the terminal screenshots were taken of (bench/swarm).
+	out["real-swarm"] = realSwarm(filepath.Join(root, "bench", "swarm"))
 	return out, nil
 }
 

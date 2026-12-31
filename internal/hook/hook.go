@@ -111,8 +111,29 @@ func Main(event string, e Env) (code int) {
 		subagent(in, e, "start")
 	case "subagent-stop", "subagentstop":
 		subagent(in, e, "stop")
+	case "user-prompt-submit", "userpromptsubmit":
+		turn(in, e, "turn-start")
+	case "stop":
+		turn(in, e, "turn-end")
 	}
 	return Allow
+}
+
+// turn tells a running governor that a turn of the session began (the user
+// sent a prompt) or ended (the agent finished its answer). That is how the
+// views tell an agent that waits for the model from one that waits for its
+// user. A governor that is not running is not started for it: a prompt is
+// nothing to govern. Of the input only the session's id and folder are read;
+// the prompt and the answer are never looked at, kept or sent anywhere. And
+// nothing is printed: whatever a prompt hook prints is added to what the
+// model reads.
+func turn(in Input, e Env, event string) {
+	if in.SessionID == "" {
+		return
+	}
+	if c, err := ipc.Dial(e.Paths); err == nil {
+		c.Post("/v1/session", ipc.SessionReq{Caller: caller(in), Event: event}, nil, 700*time.Millisecond)
+	}
 }
 
 // readInput reads the hook JSON without ever blocking for long.

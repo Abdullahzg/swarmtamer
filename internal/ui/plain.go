@@ -160,8 +160,14 @@ func FleetTable(s *state.Snapshot, o Options) string {
 			st = "observe-only"
 		}
 		line := fmt.Sprintf(" %-2d %-*s %-*s ", a.N, wName, displayName(a), wWhere, clip(a.Where, wWhere))
-		line += o.paint(stateColor(st), fmt.Sprintf("%-13s", st))
-		line += fmt.Sprintf(" %5d   %-9s %4.0f%%  %s", a.Procs, GB(a.Mem), Share(a.CPU, s), a.Now)
+		nums := fmt.Sprintf(" %5d   %-9s %4.0f%%  ", a.Procs, GB(a.Mem), Share(a.CPU, s))
+		// In a window the row ends at its right edge: NOW, the last column,
+		// gives way. A row that wraps would push every row under it down.
+		now := a.Now
+		if room := o.Width - len(line) - 13 - len(nums); o.Width > 0 && room >= 4 {
+			now = clip(now, room)
+		}
+		line += o.paint(stateColor(st), fmt.Sprintf("%-13s", st)) + nums + now
 		if o.Width > 0 && !o.Color {
 			line = clip(line, o.Width)
 		}
@@ -187,8 +193,54 @@ func FleetTable(s *state.Snapshot, o Options) string {
 			break
 		}
 	}
-	b.WriteString(" " + CapacityLine(s) + "\n")
+	if line := swarmLine(s, o); line != "" {
+		b.WriteString(" " + line + "   " + CapacityLine(s) + "\n")
+	} else {
+		b.WriteString(" " + CapacityLine(s) + "\n")
+	}
 	return b.String()
+}
+
+// SwarmLine counts the swarm in one line: how many agents there are, how many
+// of them are in each state, and how many subagents work for them. It is
+// empty when there is no agent. Programs that are only watched are not agents.
+func SwarmLine(s *state.Snapshot) string {
+	n := len(s.Agents)
+	if n == 0 {
+		return ""
+	}
+	count := map[string]int{}
+	subs := 0
+	for _, a := range s.Agents {
+		count[a.State]++
+		subs += len(a.Subagents)
+	}
+	var parts []string
+	for _, st := range []string{state.StateWorking, state.StateWaiting, state.StateFrozen, state.StateIdle} {
+		if count[st] > 0 {
+			parts = append(parts, fmt.Sprintf("%d %s", count[st], st))
+		}
+	}
+	line := fmt.Sprintf("%d agents: %s", n, strings.Join(parts, ", "))
+	if n == 1 {
+		line = "1 agent: " + strings.Join(parts, ", ")
+	}
+	switch {
+	case subs == 1:
+		line += "   1 subagent"
+	case subs > 1:
+		line += fmt.Sprintf("   %d subagents", subs)
+	}
+	return line
+}
+
+// swarmLine is SwarmLine with the count in bold.
+func swarmLine(s *state.Snapshot, o Options) string {
+	line := SwarmLine(s)
+	if i := strings.Index(line, ":"); i > 0 {
+		return o.paint(cBold, line[:i+1]) + line[i+1:]
+	}
+	return line
 }
 
 func displayName(a state.Agent) string {
@@ -260,6 +312,10 @@ func Tree(s *state.Snapshot, n int, o Options) string {
 			}
 			fmt.Fprintf(&b, "   %s %-*s %9s %4.0f%%   pid %d (was %s)\n", branch, w, clip(p.Cmd, w), GB(p.Mem), Share(p.CPU, s), p.PID, p.Agent)
 		}
+	}
+	// The whole swarm in one line, under the tree of all agents.
+	if line := swarmLine(s, o); n == 0 && line != "" {
+		b.WriteString(" " + line + "\n")
 	}
 	return b.String()
 }

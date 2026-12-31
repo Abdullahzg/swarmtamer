@@ -107,7 +107,7 @@ type BindReq struct {
 // SessionReq reports an agent session starting or ending.
 type SessionReq struct {
 	Caller
-	Event  string `json:"event"` // start | end
+	Event  string `json:"event"` // start | end | turn-start | turn-end
 	Source string `json:"source,omitempty"`
 }
 

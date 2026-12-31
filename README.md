@@ -16,12 +16,20 @@
   <a href="#install">Install</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#how-to-use-it">How to use it</a> ·
+  <a href="#how-it-connects-to-your-agents">Your agents</a> ·
+  <a href="#a-real-swarm">A real swarm</a> ·
   <a href="#benchmark">Benchmark</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#faq">FAQ</a>
 </p>
 
-**swarmtamer** is a small background governor for swarms of AI coding agents. **Swarm without filling up your RAM:** it shows what every agent on the machine is using, runs heavy commands side by side as far as memory allows, makes the rest wait their turn, and keeps memory out of the red. It works with Claude Code by itself, and with any other agent tool through one wrapper command.
+**swarmtamer** is a small background governor for swarms of AI coding agents. **Swarm without filling up your RAM:** your agents keep working side by side, and swarmtamer shows what each of them is doing and using, runs their heavy commands (builds, tests, installs, browsers) at the same time as far as memory allows, makes the rest wait their turn, and keeps memory out of the red. It works with Claude Code by itself, and with any other agent tool through one wrapper command.
+
+<p align="center">
+  <img src="docs/social/terminal.png" alt="A screenshot of swarmtamer in Windows Terminal while real Claude Code agents work at the same time: above, the governor's start banner; below, the main view with every agent, the folder it works in, its state, its memory, its share of the processor and what it is doing right now" width="100%">
+</p>
+
+*A real screenshot of Windows Terminal, nothing drawn or edited: real Claude Code agents at work at the same time on one laptop. Above, the governor starting. Below, `swarmtamer top`: every agent, the folder it works in, what it is doing right now, its memory and its share of the processor. At this moment 5 agents are at work with 4 subagents, 7 of their test runs are going side by side, nothing is waiting, and memory is GREEN. Two of the agents share one project (`~/code/shop`), one has a project of its own, and two have handed their work to subagents. [What this run was, in numbers](#a-real-swarm).*
 
 <!-- generated:headline:begin -->
 **747% more work finished on the same memory.** With 12 pretend agents in a 3.25 GB box, 144 of 144 heavy jobs finished with the governor and 17 of 144 without it; the other 127 crashed (88%). Without the governor 3 agents are the most that finish every job; with it, 12 do. At 3 agents, where nothing crashes either way, the governed run took 54 s against 34 s. Simulated agents in a memory cage, on one machine: [every number](#benchmark).
@@ -43,23 +51,34 @@
 Simulated agents in a memory cage, on one machine. Every figure is worked out from [`bench/results.csv`](bench/results.csv); the sizes one by one are [further down](#every-size-in-percentages).
 <!-- generated:numbers:end -->
 
-<p align="center">
-  <img src="docs/social/terminal.png" alt="A screenshot of swarmtamer in Windows Terminal: above, its start banner and the built-in demo at work; below, the main view with every agent, its state, its memory, its share of the processor, and which heavy jobs wait their turn" width="100%">
-</p>
-
-*A real screenshot of one Windows Terminal window, nothing drawn. Above: the built-in demo (`swarmtamer demo --quick`) running its pretend agents. Below: `swarmtamer top --once` at the same moment, showing which agents run a heavy job and which wait their turn.*
-
 <!-- generated:chart:begin -->
 ![Share of heavy jobs that finished, with and without the governor, by number of agents](bench/chart.svg)
 <!-- generated:chart:end -->
 
 > **Status: early.** Built and tested on Windows 11 and on Linux (Ubuntu under WSL2, with systemd). **macOS does not work yet:** the build runs, but most of its real-process tests fail there. See [Honest limits](#honest-limits-and-roadmap).
+>
+> This page describes the code on `main`. The latest release, v0.1.0, is older in a few points: it has no start banner, no CPU column and no line that counts the swarm, it shows an agent that waits for the model as `idle`, and it names a command that Claude Code runs by the shell set-up in front of it. The installers fetch the latest release; `go install github.com/Abdullahzg/swarmtamer/cmd/swarmtamer@main` or [building from source](#build-from-source) gives what is described here.
 
 ## Why
 
 Agent tools make it easy to start ten agents at once. Each of them starts builds, test runners, dev servers and browsers, and none of them knows the others exist. Memory runs out, the machine starts swapping, your windows freeze, and jobs are killed half way through.
 
 swarmtamer is the one program on the machine that sees all of them. It does not make any single job faster. It keeps every job alive: a heavy command starts when there is memory for it and waits when there is not, so a swarm that would have crashed finishes instead.
+
+## What runs side by side, and what takes turns
+
+A swarm is only worth having if the agents really work at the same time. swarmtamer does not make agents take turns. It makes their heaviest commands take turns, and only while memory is short.
+
+| | Side by side | Takes turns |
+|---|---|---|
+| Agents thinking, reading and editing files | always | never |
+| Several agents on the same job: one project, a part for each | always | never |
+| Agents on different jobs in different folders | always | never |
+| An agent's own subagents | always; starting new ones is refused only while memory is critically low | never |
+| Light commands: `git status`, a search, a small script | always | never |
+| Heavy commands: builds, test suites, installs, browsers, containers | as many as fit in memory | the rest wait in line, first come first served, with a turn for each agent |
+
+The view says which is which. An agent is `working` while it is in the middle of a turn, and the last column says what it does: `thinking`, the command it runs, or how many subagents are at work for it. `waiting slot` means its heavy command is in the line. `idle` means it waits for you. `frozen` means the governor paused its heavy job because memory was nearly gone; the job continues by itself.
 
 ## Install
 
@@ -147,9 +166,11 @@ SWARMTAMER   RAM #############--- 81%   free 3.0 GB   commit 62%   YELLOW   heav
  3  codex            ~/code/billing    working           9   1.70 GB     22%  cargo build
  4  claude-code      ~/code/shop-api   waiting slot      6   0.60 GB      1%  queued #1: pytest
  5  cursor           ~/code/docs-site  waiting slot     11   0.96 GB      1%  queued #2: vite build
- 6  claude-code      ~/code/infra      idle              5   0.53 GB      0%  -
+ 6  claude-code      ~/code/shop-web   working           4   0.44 GB      1%  thinking
+ 7  claude-code      ~/code/mobile     working           5   0.61 GB      2%  2 subagents at work
+ 8  claude-code      ~/code/infra      idle              5   0.53 GB      0%  -
  leftovers: 2 processes, 0.71 GB   (swarmtamer reap)
- room for about 1 more agent
+ 8 agents: 5 working, 2 waiting slot, 1 idle   2 subagents   room for about 1 more agent
 ```
 <!-- generated:view:end -->
 
@@ -161,7 +182,7 @@ That is all there is to do. From now on every heavy command of every Claude Code
 
 ### With Claude Code
 
-After `swarmtamer setup` there is nothing to remember. Builds, test suites, installs, browsers and containers go through the queue by themselves; light commands such as `git status` pass straight through. When a command was paused, the agent is told why afterwards, so it does not start the same thing again.
+After `swarmtamer setup` there is nothing to remember. Builds, test suites, installs, browsers and containers go through the queue by themselves; light commands such as `git status` pass straight through. When a command was paused, the agent is told why afterwards, so it does not start the same thing again. Each session shows as `working` from your prompt until its answer, with what it is doing, and its subagents show under it. [What exactly is connected](#how-it-connects-to-your-agents).
 
 ```sh
 swarmtamer top            # live view of every agent
@@ -259,9 +280,28 @@ For one shell only, set the environment variable `SWARMTAMER_DISABLE=1`: every p
 - **Clean.** Finds dev servers, browsers and test workers that outlived the agent that started them: `swarmtamer reap` lists them, asks, and ends only the ones it showed you.
 - **Advise.** `swarmtamer capacity` says how many more agents the machine can take right now, so a lead agent can size its fan-out.
 
-## Works with
+## How it connects to your agents
 
-Every agent tool. Most of what swarmtamer does needs no connection at all; only the queue needs the agent's help outside Claude Code:
+You start your agents the way you always do. swarmtamer never sits between you and an agent, and nothing has to be started through it. It learns about the agents in three ways, and the first one needs nothing from you or from the agent.
+
+**1. By looking. Every agent tool.** The governor reads the machine's list of running programs and knows the agent tools by name: Claude Code, Codex, Gemini CLI, Cursor, Windsurf, Aider and the others listed below. Everything an agent starts (shells, builds, test runners, browsers, tool servers) is counted as part of that agent. That is all it needs to show every agent in `top` and `doctor`, to say how many more fit (`capacity`), to find what an agent left behind (`reap`), to lower the priority of agent work and to pause heavy jobs when memory is nearly gone. A tool it does not know by name is added with one command: `swarmtamer launch -- <command>`, `swarmtamer adopt <program>`, or a line in `config.toml`.
+
+**2. Through hooks. Claude Code.** Claude Code can call a program at fixed moments of a session. `swarmtamer setup` adds these calls to Claude Code's settings (it shows the change first and keeps a backup), and `swarmtamer uninstall` takes them out again:
+
+| When Claude Code | swarmtamer |
+|---|---|
+| starts or ends a session | starts the governor if it is not running, and learns which session belongs to which agent |
+| gets a prompt, and when it has finished its answer | shows the agent as `working` in between, also while it only waits for the model. It reads the session's id and its folder; the prompt and the answer are not read, kept or sent anywhere |
+| is about to run a shell command | lets a light command straight through. A heavy one asks the governor, and waits in line if memory is short |
+| is about to start a subagent | checks memory first, and refuses only while memory is critically low |
+| has run a shell command | gives the slot back, notes how much memory the command really used, and tells the agent if the command had been paused |
+| starts or ends a subagent | shows the subagent under its agent, with the command it runs or waits for (`swarmtamer top --tree`) |
+
+This is the same in the terminal, in the Claude desktop app and in the VS Code extension: all three run the same Claude Code with the same settings. The plugin installs the same calls. If you set swarmtamer up with an older version, run `swarmtamer setup` once more after you update, so that the calls for prompts and answers are added too.
+
+**3. By the agent's own rules. Every other agent tool.** For the other tools no hook is written yet, so there the agent itself puts its heavy commands in the queue: it runs them as `swarmtamer run -- <command>`. The [prompt under Install](#install) writes that rule into the file the agent reads at the start of every session (`AGENTS.md`, `GEMINI.md`, or the one your tool uses). A lead agent of any kind can ask `swarmtamer capacity --json` before it starts subagents or workers.
+
+What that comes to:
 
 | | Claude Code | Any other agent tool |
 |---|---|---|
@@ -269,8 +309,9 @@ Every agent tool. Most of what swarmtamer does needs no connection at all; only 
 | Priority lowered, heavy jobs paused under memory pressure | by itself | by itself |
 | Leftovers found (`reap`), room for more agents (`capacity`) | by itself | by itself |
 | Heavy commands wait their turn before they start | by itself, through hooks | when the agent wraps them in `swarmtamer run --`, which the [pasted prompt](#install) tells it to do |
+| `working` while the agent thinks, subagents shown under their agent | by itself, through hooks | not yet: such an agent reads `working` while its processes are busy or its command runs |
 
-Checked against the real programs on a Windows 11 machine: **Claude Code** (in the Claude desktop app and in the VS Code extension), the **Claude desktop app**, **VS Code**.
+Checked against the real programs on a Windows 11 machine: **Claude Code** (started from a script with `claude -p`, in the Claude desktop app and in the VS Code extension), the **Claude desktop app**, **VS Code**.
 
 Recognised by name only, not yet checked against a running copy: Codex (CLI and app), Gemini CLI, Cursor (editor and agent), Windsurf, Antigravity, Zed, Kiro, OpenCode, Aider, Goose, Amp, Droid, Copilot CLI, Qwen Code, Pi. `top` marks these as unverified. Ollama, LM Studio and the WSL virtual machine are shown but never touched.
 
@@ -281,6 +322,72 @@ A tool that is not on the list needs no update of swarmtamer:
 - add its program name to `config.toml` so it is found every time.
 
 `--name` gives the agent the name the views show. The queue works with anything: wrap the command in `swarmtamer run --`. `adopt` and `launch` are tested on Windows with stand-in programs, including one started through a `.cmd` file the way package managers install tools; not yet with a real third-party agent tool.
+
+## A real swarm
+
+The screenshot at the top of this page and the one below are of the same run.
+
+<p align="center">
+  <img src="docs/social/terminal-tree.png" alt="A screenshot of swarmtamer top --tree in Windows Terminal during the same run: under each agent, its subagents and the commands they run or wait for" width="100%">
+</p>
+
+*`swarmtamer top --tree` at the same moment, also a real screenshot: under each agent, its subagents and the commands they run or wait for.*
+
+In these two pictures a command that an agent runs through Claude Code's shell is named `shopt extglob`: that is the first word of the shell set-up Claude Code puts in front of every command, and the command itself (`go test`) comes after it. The code on `main` now reads past that set-up and shows the command, and it cuts a row that is wider than the window instead of letting it wrap. The pictures are left as they were taken.
+
+<!-- generated:real-swarm:begin -->
+One real run on one machine (windows, 2027-01-01; 15.3 GB of memory, 6.3 GB of it available at the start). **12 real Claude Code sessions** (model `sonnet`) were started in steps and did their work on this laptop, up to **5 at the same time**; the next one started when one had finished. They ran inside a memory cage of 2.9 GB, with the governor watching them. The limit of 5 came from the test's caution, not from the governor: the test counts every agent as 400 MB of that cage and keeps 900 MB of it free for heavy commands, while everything in the cage together held at most 1.7 GB. Each had a small coding task of its own in one of 7 small Go projects:
+
+- **The same job, shared out:** 6 agents in one project folder, each writing one package of it, up to 3 of them at the same moment.
+- **Different jobs:** 4 agents, each alone in a project of its own (code, a document, a picture).
+- **Agents with subagents:** 2 lead agents that handed the work to subagents of their own; at most 4 subagents were at work at once.
+
+| What the run's records show | |
+|---|---:|
+| Agents running at the same moment, at most | 5 |
+| Of them at work at the same moment, at most | 5 |
+| Heavy commands (`go test`) the agents ran | 39 |
+| Heavy commands running side by side, at most | 7 |
+| Heavy commands that waited a second or more for their turn | 0 |
+| Longest wait of a heavy command | 0 s |
+| Memory level | GREEN the whole time |
+| Lowest available memory during the run | 4.8 GB |
+| Memory of all agents together, at most | 0.7 GB |
+| From the first agent's start to the last one's end | 170 s |
+| Agents that ended by themselves with their task done | 12 of 12 |
+| The work, tested once more after the run | 15 of 15 packages pass |
+| What the sessions cost, at API prices | $1.64 |
+
+An agent is at work while it is in the middle of a turn: thinking, editing files or running a command. Only the heavy commands take turns; everything else the agents do runs side by side.
+
+One of the agents had a picture to draw. This is the logo it left, as it left it:
+
+<p align="center">
+  <img src="bench/swarm/logo.svg" alt="The logo one of the agents drew for its task" width="128">
+</p>
+
+<details>
+<summary>Agent by agent</summary>
+
+| # | Agent | Project | Kind of work | Ran for | Turns | Its last words |
+|---:|---|---|---|---:|---:|---|
+| 1 | shop-cart | shop | one package of a shared project | 51 s | 7 | DONE cart |
+| 2 | storefront | storefront | lead, with subagents | 77 s | 2 | DONE storefront |
+| 3 | shop-pricing | shop | one package of a shared project | 25 s | 6 | DONE pricing |
+| 4 | blog | blog | alone | 50 s | 5 | DONE blog |
+| 5 | shop-tax | shop | one package of a shared project | 28 s | 6 | DONE tax |
+| 6 | todo-api | todo-api | lead, with subagents | 102 s | 2 | DONE todo-api |
+| 7 | shop-shipping | shop | one package of a shared project | 17 s | 5 | DONE shipping |
+| 8 | logo | logo | alone | 53 s | 6 | DONE logo |
+| 9 | shop-inventory | shop | one package of a shared project | 31 s | 7 | DONE inventory |
+| 10 | csv-report | csv-report | alone | 59 s | 8 | Tests now pass with the change to `report/report.go`; finish... |
+| 11 | shop-search | shop | one package of a shared project | 25 s | 6 | DONE search |
+| 12 | docs | docs | alone | 45 s | 7 | DONE docs |
+
+</details>
+
+What was arranged for this run, and how to repeat it: [examples/swarm](examples/swarm/README.md). The record itself is [`bench/swarm/result.json`](bench/swarm/result.json).
+<!-- generated:real-swarm:end -->
 
 ## Benchmark
 
@@ -358,19 +465,19 @@ How it is measured, the exact commands, the seed and the raw rows: [bench/METHOD
 ## How it works
 
 ```
-  agent tool ──(hook before a shell command)──▶ swarmtamer hook ─┐
-  any other tool ── swarmtamer run -- <command> ────────────────┤
-                                                                 ▼
-                                                    the governor (one small
-        process table, memory, pressure ──────────▶ background process)
-                                                                 │
-              ┌──────────────────────┬───────────────────────────┤
-              ▼                      ▼                           ▼
-     queue: who may start     priority and pause:        views: top, doctor,
-     a heavy job now          keep the desktop alive     status line, JSON
+  Claude Code ──(hooks: session, prompt, command, subagent)──▶ swarmtamer hook ─┐
+  any other tool ── swarmtamer run -- <command> ───────────────────────────────┤
+                                                                                ▼
+                                                                   the governor (one small
+        the machine's programs, memory, pressure ────────────────▶ background process)
+                                                                                │
+              ┌──────────────────────┬──────────────────────────────────────────┤
+              ▼                      ▼                                          ▼
+     queue: who may start     priority and pause:                       views: top, doctor,
+     a heavy job now          keep the desktop alive                    status line, JSON
 ```
 
-1. A tiny check runs before each shell command an agent starts. Light commands (`git status`, reading files) pass straight through without talking to anything.
+1. A tiny check runs before each shell command an agent starts. Light commands (`git status`, reading files) pass straight through without talking to anything. Everything else an agent does (thinking, reading, editing, its subagents) is never held up: the governor is only told about it, so that the views can show it.
 2. A heavy command asks the governor whether it may start. The governor adds up what every running heavy job is expected to reach, and lets the next one in if that and the new job still leave a safety margin of memory free. If not, the command waits in line, first come first served, with a turn for each agent. A command it has never seen has no measured size yet, so those go a few at a time (one for every 5 GB of memory); it is measured while it runs, and the largest of its last eight runs is what the next one is counted as.
 3. The governor reads free memory once a second, four times a second when memory is tight, and the list of processes as often as there is something to follow. It works out a pressure level (green, yellow, orange, red), lowers the priority of agent work, and under orange or red pauses the newest heavy jobs. The oldest heavy job always keeps running, so work always moves forward.
 4. Everything it does is written to a log you can read: `swarmtamer log`.
@@ -384,6 +491,10 @@ How it is measured, the exact commands, the seed and the raw rows: [bench/METHOD
 - **No administrator rights**, no service, no driver.
 
 ## FAQ
+
+**Will ten or fifteen agents crash my PC?** They should not, and that is what swarmtamer is for. Agents that think, read and edit files are light. What fills a PC is what they start: several builds, test suites or browsers at the same moment. Those are the commands swarmtamer lets through only while there is memory for them, and if memory gets short all the same, it pauses the newest heavy job instead of letting the machine freeze. Two limits remain. Every agent needs some memory just to be there, and the governor cannot shrink that: `swarmtamer capacity` says how many more fit right now. And in tools other than Claude Code the agent has to put its heavy commands in the queue itself, which the [pasted prompt](#install) tells it to do.
+
+**Does it make my agents wait for each other?** No. Agents think, edit and run light commands side by side, always. Only heavy commands wait, and only while memory is short: [what runs side by side](#what-runs-side-by-side-and-what-takes-turns). In the [real run](#a-real-swarm) on this page memory was never short, and none of the agents' test runs had to wait.
 
 **Does it use my GPU?** No. Agents that call a model over the internet do their thinking on someone else's machine; what fills your PC is ordinary memory and CPU from builds, tests, browsers and the agent programs themselves. That is what this watches. It shows local model runners such as Ollama but does not manage them.
 
@@ -469,6 +580,9 @@ One measurement on one machine (windows, 2026-12-29; 15.3 GB of memory, 7.4 GB o
 ## Honest limits and roadmap
 
 - The benchmark is a simulation in a memory cage, not a measurement of real agents on a real project.
+- The real swarm in the screenshots is one run on one machine, with small tasks and a set-up that [examples/swarm](examples/swarm/README.md) describes. It shows the parts working together on real agents. It is not a measurement of speed or of safety.
+- An agent reads `working` while it thinks, and its subagents are shown, only where hooks say so: in Claude Code. An agent in another tool reads `working` while its processes are busy or its command runs, and `idle` in between.
+- A turn whose end never arrives (the user pressed Esc, the connection to the model broke) is forgotten after ten quiet minutes, so such an agent can read `working` that long after it stopped.
 - Tested on Windows 11 and on Linux (one distribution, Ubuntu under WSL2, with systemd). Real Claude Code sessions were tried on Windows only.
 - **macOS does not work yet.** Nobody has used it on a Mac. Its only run so far is the test job on GitHub's macOS machine: most unit tests pass there, and more than half of the real-process tests fail (pausing, lower priority, the queue, catching heavy commands that never asked). The macOS build is in the release for whoever wants to fix it, not to rely on. The same test job runs the Windows and Linux tests on every change, and those must pass.
 - Only Claude Code is wired in automatically (through its hooks). In other tools a heavy command goes through the queue only when the agent wraps it, which the pasted prompt asks it to do. An agent can forget a rule; then the pause under memory pressure is what protects the machine, not the queue. Adapters for other tools' own hook systems are not written, and the pasted prompt has not yet been tried inside agents other than Claude Code.
@@ -491,6 +605,8 @@ go run ./tools/dev build   # bin/swarmtamer and the test harness
 go run ./tools/dev test    # unit tests
 go run ./tools/dev lint
 ```
+
+The run behind the screenshots can be rehearsed with pretend agents, which spends nothing (Windows): `go run ./tools/dev swarm --rehearse sim`. What it does and how the real one is started: [examples/swarm](examples/swarm/README.md).
 
 ## Contributing
 

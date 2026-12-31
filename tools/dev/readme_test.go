@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -79,7 +80,7 @@ func TestReadmeHasNoHandTypedMeasurements(t *testing.T) {
 		t.Fatal(err)
 	}
 	doc := strings.ReplaceAll(string(data), "\r\n", "\n")
-	for _, name := range []string{"headline", "numbers", "chart", "view", "agent-prompt", "benchmark", "by-size", "job-times", "hook-speed", "governor-cost", "host-capacity"} {
+	for _, name := range []string{"headline", "numbers", "chart", "view", "agent-prompt", "benchmark", "by-size", "job-times", "hook-speed", "governor-cost", "host-capacity", "real-swarm"} {
 		begin, end := markers(name)
 		i, j := strings.Index(doc, begin), strings.Index(doc, end)
 		if i < 0 || j < i {
@@ -239,5 +240,132 @@ func TestHookSpeedTable(t *testing.T) {
 	got := hookSpeed(dir)
 	if !strings.Contains(got, "| windows, 2026-12-29 | program start alone | 200 | 13.8 ms | 15.3 ms |") {
 		t.Errorf("table:\n%s", got)
+	}
+}
+
+// The real swarm is told from its record and from nothing else: how many real
+// sessions ran, the three kinds of parallel work, what the timeline showed and
+// how the work tested afterwards. A run that had room for fewer agents than
+// planned, or that was ended early, says so.
+func TestRealSwarmText(t *testing.T) {
+	dir := t.TempDir()
+	if got := realSwarm(dir); got != "Not run yet.\n" {
+		t.Errorf("no record: %q", got)
+	}
+	file := filepath.Join(dir, "result.json")
+	// A rehearsal is not a real swarm and is never shown as one.
+	os.WriteFile(file, []byte(`{"kind":"sim","started":4,"planned":4}`), 0o644)
+	if got := realSwarm(dir); got != "Not run yet.\n" {
+		t.Errorf("a rehearsal's record was shown: %q", got)
+	}
+	os.WriteFile(file, []byte(`{"run":"swarm-1","kind":"claude","when":"2027-01-01T03:10:00+05:00","os":"windows","model":"sonnet",
+		"total_mb":15710,"avail_start_mb":7536,"cage_mb":4036,"planned":4,"started":4,"seconds":251.4,
+		"sessions":[
+		 {"name":"shop-cart","project":"shop","role":"shared","start_s":1,"end_s":141,"exit":0,"ended":true,"turns":9,"answer":"DONE cart","cost_usd":0.2},
+		 {"name":"storefront","project":"storefront","role":"lead","start_s":21,"end_s":251,"exit":0,"ended":true,"turns":6,"answer":"DONE storefront"},
+		 {"name":"shop-pricing","project":"shop","role":"shared","start_s":33,"end_s":190,"exit":0,"ended":true,"turns":8,"answer":"DONE pricing"},
+		 {"name":"blog","project":"blog","role":"alone","start_s":34,"end_s":200,"exit":0,"ended":true,"turns":7,"answer":"DONE blog | ok"}],
+		"most_agents_at_once":4,"most_working_at_once":4,"most_waiting_for_a_slot":1,"most_heavy_commands_at_once":3,"most_queued":1,
+		"most_subagents_at_once":2,"levels_seen":["GREEN"],"lowest_available_mb":4198,"most_agent_memory_mb":1322,"cage_peak_mb":2100,
+		"heavy_commands_run":14,"heavy_commands_that_waited":3,"longest_wait_s":21.6,"cost_usd":1.234,
+		"tests":[{"project":"shop","package":"shop/cart","pass":true},{"project":"shop","package":"shop/pricing","pass":true},{"project":"blog","package":"blog/render","pass":true}]}`), 0o644)
+	got := realSwarm(dir)
+	for _, want := range []string{
+		"One real run on one machine (windows, 2027-01-01; 15.3 GB of memory, 7.4 GB of it available at the start).",
+		"**4 real Claude Code sessions** (model `sonnet`) were started in steps and did their work on this laptop, all of them at the same time.",
+		"inside a memory cage of 3.9 GB",
+		"in one of 3 small Go projects",
+		"**The same job, shared out:** 2 agents in one project folder at the same time, each writing one package of it.",
+		"**Different jobs:** 1 agent, each alone",
+		"**Agents with subagents:** 1 lead agent that handed the work to subagents of their own; at most 2 subagents were at work at once.",
+		"| Agents running at the same moment, at most | 4 |",
+		"| Of them at work at the same moment, at most | 4 |",
+		"| Heavy commands (`go test`) the agents ran | 14 |",
+		"| Heavy commands running side by side, at most | 3 |",
+		"| Heavy commands that waited a second or more for their turn | 3 |",
+		"| Longest wait of a heavy command | 22 s |",
+		"| Memory level | GREEN the whole time |",
+		"| Lowest available memory during the run | 4.1 GB |",
+		"| From the first agent's start to the last one's end | 251 s |",
+		"| Agents that ended by themselves with their task done | 4 of 4 |",
+		"| The work, tested once more after the run | 3 of 3 packages pass |",
+		"| What the sessions cost, at API prices | $1.23 |",
+		"| 1 | shop-cart | shop | one package of a shared project | 140 s | 9 | DONE cart |",
+		"| 4 | blog | blog | alone | 166 s | 7 | DONE blog / ok |",
+		"[examples/swarm](examples/swarm/README.md)",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("the text does not say %q:\n%s", want, got)
+		}
+	}
+	// More sessions than there was room for at once: said as that.
+	var rec map[string]any
+	data, _ := os.ReadFile(file)
+	if err := json.Unmarshal(data, &rec); err != nil {
+		t.Fatal(err)
+	}
+	rec["most_agents_at_once"], rec["most_working_at_once"] = 3, 3
+	data, _ = json.Marshal(rec)
+	os.WriteFile(file, data, 0o644)
+	if waves := realSwarm(dir); !strings.Contains(waves, "up to **3 at the same time**: there was room for that many, and the next one started when one had finished.") ||
+		!strings.Contains(waves, "| Agents running at the same moment, at most | 3 |") {
+		t.Errorf("four sessions, three at once:\n%s", waves)
+	}
+	// When the number at once is exactly what the cage's planning figure gives,
+	// the text says that the limit was the test's caution, with the figures.
+	rec["cage_mb"] = 2200
+	data, _ = json.Marshal(rec)
+	os.WriteFile(file, data, 0o644)
+	if cautious := realSwarm(dir); !strings.Contains(cautious, "up to **3 at the same time**; the next one started when one had finished.") ||
+		!strings.Contains(cautious, "The limit of 3 came from the test's caution, not from the governor: the test counts every agent as 400 MB of that cage and keeps 900 MB of it free for heavy commands, while everything in the cage together held at most 2.1 GB.") {
+		t.Errorf("a limit set by the cage's planning figure:\n%s", cautious)
+	}
+	// Agents that shared a folder one after another are not said to have been
+	// in it together.
+	rec["sessions"].([]any)[2].(map[string]any)["start_s"] = 150
+	data, _ = json.Marshal(rec)
+	os.WriteFile(file, data, 0o644)
+	if apart := realSwarm(dir); !strings.Contains(apart, "**The same job, shared out:** 2 agents in one project folder, each writing one package of it, up to 1 of them at the same moment.") {
+		t.Errorf("two agents that shared a folder one after the other:\n%s", apart)
+	}
+	// The picture an agent drew is shown when the run kept it.
+	if strings.Contains(got, "logo.svg") {
+		t.Errorf("a logo is shown that the run did not keep:\n%s", got)
+	}
+	os.WriteFile(filepath.Join(dir, "logo.svg"), []byte("<svg/>"), 0o644)
+	if drawn := realSwarm(dir); !strings.Contains(drawn, `<img src="bench/swarm/logo.svg"`) {
+		t.Errorf("the kept logo is not shown:\n%s", drawn)
+	}
+	os.Remove(filepath.Join(dir, "logo.svg"))
+	for _, not := range []string{"was planned for", "ended early", "did not end by themselves"} {
+		if strings.Contains(got, not) {
+			t.Errorf("a clean run is told as a troubled one (%q):\n%s", not, got)
+		}
+	}
+
+	// Fewer agents than planned, an early end, a session that was ended and a
+	// package that fails: each is said.
+	os.WriteFile(file, []byte(`{"kind":"claude","when":"2027-01-01T03:10:00+05:00","os":"windows","model":"sonnet","total_mb":15710,
+		"avail_start_mb":7536,"cage_mb":4036,"planned":12,"started":2,"seconds":60,
+		"stopped_adding":"no room for agent 3: the cage holds 3000 of 4036 MB, an agent counted as 400 MB",
+		"aborted":"the memory level left GREEN (YELLOW, 3200 MB available): safety rule S5",
+		"sessions":[{"name":"shop-cart","project":"shop","role":"shared","start_s":1,"end_s":50,"exit":0,"ended":true,"answer":"DONE cart"},
+		 {"name":"storefront","project":"storefront","role":"lead","start_s":21,"end_s":60,"exit":1,"ended":true,"killed":true}],
+		"levels_seen":["GREEN","YELLOW"],"most_agents_at_once":2,"most_working_at_once":2,
+		"tests":[{"project":"shop","package":"shop/cart","pass":true},{"project":"storefront","package":"storefront/handlers","pass":false}]}`), 0o644)
+	got = realSwarm(dir)
+	for _, want := range []string{
+		"**2 real Claude Code sessions**",
+		"The run was planned for 12 agents and started 2: no room for agent 3: the cage holds 3000 of 4036 MB, an agent counted as 400 MB.",
+		"The run was ended early: the memory level left GREEN (YELLOW, 3200 MB available): safety rule S5.",
+		"1 session did not end by itself with exit code 0.",
+		"| Memory level | GREEN, YELLOW |",
+		"| Agents that ended by themselves with their task done | 1 of 2 |",
+		"| The work, tested once more after the run | 1 of 2 packages pass |",
+		"| 2 | storefront | storefront | lead, with subagents | 39 s (ended by the run) | 0 |  |",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("the text does not say %q:\n%s", want, got)
+		}
 	}
 }

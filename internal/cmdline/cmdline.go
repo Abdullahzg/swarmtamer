@@ -85,9 +85,17 @@ func segments(s string) []string {
 				i++
 			}
 		case '$':
-			// $( ... ) command substitution stays inside the word.
+			// $( ... ) command substitution stays inside the word, and so does a
+			// ${ ... } parameter expansion.
 			cur.WriteRune(r)
-			if i+1 < len(rs) && rs[i+1] == '(' {
+			if i+1 < len(rs) && rs[i+1] == '{' {
+				for i++; i < len(rs); i++ {
+					cur.WriteRune(rs[i])
+					if rs[i] == '}' {
+						break
+					}
+				}
+			} else if i+1 < len(rs) && rs[i+1] == '(' {
 				depth := 0
 				for i++; i < len(rs); i++ {
 					cur.WriteRune(rs[i])
@@ -107,6 +115,9 @@ func segments(s string) []string {
 			if n := len(str); n > 0 && str[n-1] >= '0' && str[n-1] <= '9' && (n == 1 || str[n-2] == ' ') {
 				cur.Reset()
 				cur.WriteString(str[:n-1])
+			}
+			if r == '>' && i+1 < len(rs) && rs[i+1] == '|' {
+				i++ // >| writes over an existing file; it is no pipe
 			}
 			for i+1 < len(rs) && (rs[i+1] == '>' || rs[i+1] == '&' || rs[i+1] == '<') {
 				i++
@@ -195,6 +206,10 @@ func unwrap(raw string, argv []string) (string, bool) {
 		for i := 1; i < len(argv); i++ {
 			a := argv[i]
 			if a == "-c" || (len(a) > 2 && a[0] == '-' && a[1] != '-' && strings.HasSuffix(a, "c")) {
+				// More options may stand between -c and the script (`zsh -c -l "..."`).
+				for i+2 < len(argv) && strings.HasPrefix(argv[i+1], "-") {
+					i++
+				}
 				if i+1 < len(argv) {
 					return argv[i+1], true
 				}
@@ -225,10 +240,22 @@ func unwrap(raw string, argv []string) (string, bool) {
 // in order. Shell wrappers are unwrapped (`bash -c "a && b"` yields a and b),
 // environment assignments and prefix words such as `env` or `sudo` are
 // dropped, and PowerShell variable assignments are skipped.
+//
+// The text of an `eval '...'` is read as the commands it runs: an agent's
+// harness starts `bash -c "<its own set-up> && eval '<the command>' && <its
+// own bookkeeping>"`, and the command is what matters.
 func Simple(raw string) [][]string {
-	var out [][]string
-	collect(raw, 0, &out)
-	return out
+	var c collector
+	c.collect(raw, 0)
+	return c.out
+}
+
+// collector gathers simple commands. body counts those that stood inside an
+// eval and bodyAt is the place of the first of them in out.
+type collector struct {
+	out    [][]string
+	body   int
+	bodyAt int
 }
 
 // unwrapCmd handles `cmd /c <rest of line>`. Everything after /c belongs to
@@ -256,11 +283,12 @@ func unwrapCmd(raw string) (string, bool) {
 	return inner, inner != ""
 }
 
-func collect(raw string, depth int, out *[][]string) {
+func (c *collector) collect(raw string, depth int) {
+	out := &c.out
 	if depth < 4 {
 		if inner, ok := unwrapCmd(raw); ok {
 			before := len(*out)
-			collect(inner, depth+1, out)
+			c.collect(inner, depth+1)
 			if len(*out) == before {
 				*out = append(*out, []string{"cmd"})
 			}
@@ -281,7 +309,7 @@ func collect(raw string, depth int, out *[][]string) {
 				for len(argv) > 1 && (strings.HasPrefix(argv[0], "-") || isNumber(argv[0])) {
 					argv = argv[1:]
 				}
-			case w == "&" || w == ".":
+			case w == "&" || w == "." || w == "{" || w == "}" || w == "!":
 				argv = argv[1:]
 			default:
 				goto stripped
@@ -297,23 +325,52 @@ func collect(raw string, depth int, out *[][]string) {
 		if depth < 4 {
 			if Base(argv[0]) == "cmd" {
 				before := len(*out)
-				collect(seg, depth+1, out) // re-enter through unwrapCmd
+				c.collect(seg, depth+1) // re-enter through unwrapCmd
 				if len(*out) > before {
 					continue
 				}
 			} else if inner, ok := unwrap(seg, argv); ok {
 				before := len(*out)
-				collect(inner, depth+1, out)
+				c.collect(inner, depth+1)
 				if len(*out) > before {
 					continue
 				}
 				// Nothing recognisable inside: keep just the shell name.
 				*out = append(*out, argv[:1])
 				continue
+			} else if inner, ok := evalText(argv); ok {
+				before := len(*out)
+				c.collect(inner, depth+1)
+				if n := len(*out) - before; n > 0 {
+					if c.body == 0 {
+						c.bodyAt = before
+					}
+					c.body += n
+					continue
+				}
 			}
 		}
 		*out = append(*out, argv)
 	}
+}
+
+// evalText returns the text an `eval` runs, when it is written out. The
+// output of a command substitution (eval "$(ssh-agent)") cannot be known.
+func evalText(argv []string) (string, bool) {
+	if Base(argv[0]) != "eval" || len(argv) < 2 {
+		return "", false
+	}
+	var words []string
+	for _, a := range argv[1:] {
+		if a != `\` { // what is left of an escaped redirection (\< /dev/null)
+			words = append(words, a)
+		}
+	}
+	text := strings.Join(words, " ")
+	if text == "" || strings.HasPrefix(text, "$") || strings.HasPrefix(text, "`") {
+		return "", false
+	}
+	return text, true
 }
 
 func isNumber(s string) bool {
@@ -329,7 +386,7 @@ func isNumber(s string) bool {
 }
 
 // trivial commands never say what a compound command is doing.
-var trivial = map[string]bool{"try": true, "catch": true, "finally": true, "if": true, "else": true, "elseif": true, "elif": true, "then": true, "fi": true, "do": true, "done": true, "while": true, "for": true, "foreach": true, "function": true, "param": true, "return": true, "begin": true, "end": true, "case": true, "esac": true, "in": true, "cd": true, "chcp": true, "set": true, "echo": true, "rem": true, "title": true, "pushd": true, "popd": true, "export": true, "source": true, "true": true, ":": true, "setlocal": true, "endlocal": true, "cls": true, "clear": true, "unset": true, "alias": true, "set-location": true, "write-host": true, "write-output": true, "sleep": true, "start-sleep": true, "exit": true, "test": true, "[": true, "printf": true, "pwd": true, "ls": true, "dir": true, "cat": true, "type": true, "mkdir": true, "which": true, "where": true, "get-date": true, "out-string": true, "select-object": true, "foreach-object": true, "where-object": true, "tee": true, "head": true, "tail": true, "grep": true, "sort": true, "wc": true, "tr": true, "cut": true, "sed": true, "awk": true, "xargs": true, "out-null": true, "format-table": true, "format-list": true}
+var trivial = map[string]bool{"try": true, "catch": true, "finally": true, "if": true, "else": true, "elseif": true, "elif": true, "then": true, "fi": true, "do": true, "done": true, "while": true, "for": true, "foreach": true, "function": true, "param": true, "return": true, "begin": true, "end": true, "case": true, "esac": true, "in": true, "cd": true, "chcp": true, "set": true, "echo": true, "rem": true, "title": true, "pushd": true, "popd": true, "export": true, "source": true, "true": true, "false": true, ":": true, "eval": true, "shopt": true, "setopt": true, "unsetopt": true, "unalias": true, "setlocal": true, "endlocal": true, "cls": true, "clear": true, "unset": true, "alias": true, "set-location": true, "write-host": true, "write-output": true, "sleep": true, "start-sleep": true, "exit": true, "test": true, "[": true, "printf": true, "pwd": true, "ls": true, "dir": true, "cat": true, "type": true, "mkdir": true, "which": true, "where": true, "get-date": true, "out-string": true, "select-object": true, "foreach-object": true, "where-object": true, "tee": true, "head": true, "tail": true, "grep": true, "sort": true, "wc": true, "tr": true, "cut": true, "sed": true, "awk": true, "xargs": true, "out-null": true, "format-table": true, "format-list": true}
 
 // reCmdlet matches PowerShell built-in cmdlets (Verb-Noun). They are plumbing:
 // Get-Content, Invoke-Expression, Out-File and so on.
@@ -339,16 +396,22 @@ var reCmdlet = regexp.MustCompile(`^(get|set|new|remove|invoke|out|write|read|se
 func IsTrivial(base string) bool { return trivial[base] || reCmdlet.MatchString(base) }
 
 // Main returns the most telling simple command: the first one that is not
-// plumbing. It returns nil when there is none.
+// plumbing. When all are plumbing it is the first command of an eval, if
+// there is one (the rest of such a script is the harness's own scaffolding),
+// else the first command. It returns nil when there is none.
 func Main(raw string) []string {
-	cmds := Simple(raw)
-	for _, c := range cmds {
-		if !IsTrivial(Base(c[0])) {
-			return c
+	var c collector
+	c.collect(raw, 0)
+	for _, cmd := range c.out {
+		if !IsTrivial(Base(cmd[0])) {
+			return cmd
 		}
 	}
-	if len(cmds) > 0 {
-		return cmds[0]
+	if c.body > 0 {
+		return c.out[c.bodyAt]
+	}
+	if len(c.out) > 0 {
+		return c.out[0]
 	}
 	return nil
 }

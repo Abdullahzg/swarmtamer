@@ -489,3 +489,77 @@ func TestRealHookInputs(t *testing.T) {
 	step("post-tool-use", "real-post-agent.json", nil)
 	step("session-end", "real-session-end.json", nil)
 }
+
+// The prompt and the end of the answer open and close a turn, so that an
+// agent which waits for the model reads "working" and one which waits for its
+// user reads "idle". The hook answers nothing (whatever a prompt hook prints
+// is added to what the model reads), and nothing of what the user wrote or
+// the agent answered is kept anywhere: only that it happened.
+func TestTurnHooksOpenAndCloseATurn(t *testing.T) {
+	r := daemontest.Start(t, slots(1), nil)
+	r.Table.Add(100, 1, "swarmtamer-sim", "swarmtamer-sim agent --name a1", 50)
+	r.Eventually(2*time.Second, "the agent", func(s *state.Snapshot) bool { return len(s.Agents) == 1 })
+	// In a real session the hook is a child of the agent. Here it runs inside
+	// the test, so tell the daemon which agent the session belongs to.
+	var ok ipc.OK
+	r.Client.Post("/v1/session", ipc.SessionReq{Caller: ipc.Caller{Session: "sess-0001", PID: 100}, Event: "start"}, &ok, time.Second)
+	if a := r.State().Agents[0]; a.State != state.StateIdle {
+		t.Fatalf("before any prompt the agent reads %q, want idle", a.State)
+	}
+
+	quiet := func(event, name string) {
+		t.Helper()
+		res := run(t, r.Paths, event, bytes.NewReader(fixture(t, name)))
+		if res.code != hook.Allow || res.stdout != "" || res.stderr != "" || res.took > time.Second {
+			t.Fatalf("%s: exit %d after %s, stdout %q, stderr %q; want a silent yes", event, res.code, res.took, res.stdout, res.stderr)
+		}
+	}
+	quiet("user-prompt-submit", "user-prompt-submit.json")
+	if a := r.State().Agents[0]; a.State != state.StateWorking || a.Now != state.NowThinking {
+		t.Errorf("after the prompt: state %q, now %q; want %q, %q", a.State, a.Now, state.StateWorking, state.NowThinking)
+	}
+	quiet("stop", "stop.json")
+	if a := r.State().Agents[0]; a.State != state.StateIdle || a.Now != "-" {
+		t.Errorf("after the answer: state %q, now %q; want idle and -", a.State, a.Now)
+	}
+
+	// The words themselves went nowhere.
+	r.Stop()
+	home := os.Getenv(brand.Env("HOME"))
+	files := 0
+	filepath.WalkDir(home, func(path string, d os.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return nil
+		}
+		b, err := os.ReadFile(path)
+		if err != nil {
+			return nil
+		}
+		files++
+		if bytes.Contains(b, []byte("MUST-NOT-LEAVE-THE-HOOK")) {
+			t.Errorf("%s holds the text of the prompt or of the answer", path)
+		}
+		return nil
+	})
+	if files == 0 {
+		t.Errorf("no file under %s was looked at: the check proves nothing", home)
+	}
+}
+
+// A turn hook with no governor running starts none and holds nothing up.
+func TestTurnHooksWithoutAGovernor(t *testing.T) {
+	for event, name := range map[string]string{"user-prompt-submit": "user-prompt-submit.json", "stop": "stop.json"} {
+		started := false
+		p := noDaemon(t)
+		old := ipc.Spawn
+		ipc.Spawn = func(config.Paths, []string) error { started = true; return os.ErrNotExist }
+		res := run(t, p, event, bytes.NewReader(fixture(t, name)))
+		ipc.Spawn = old
+		if res.code != hook.Allow || res.stdout != "" || res.took > time.Second {
+			t.Errorf("%s: exit %d after %s, stdout %q", event, res.code, res.took, res.stdout)
+		}
+		if started {
+			t.Errorf("%s tried to start a governor: a prompt is nothing to govern", event)
+		}
+	}
+}

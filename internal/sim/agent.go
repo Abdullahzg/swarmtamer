@@ -237,6 +237,11 @@ func AgentMain(args []string, stdout, stderr io.Writer) int {
 		}()
 	}
 	time.Sleep(*startDelay)
+	if *gate == "hook" && *jobs > 0 {
+		// Its user sends the prompt: from here until the last job is done the
+		// agent is in the middle of a turn, as a real one would report it.
+		hook("user-prompt-submit", map[string]any{"hook_event_name": "UserPromptSubmit", "prompt": ""})
+	}
 
 	failed := 0
 	for j := 1; j <= *jobs; j++ {
@@ -320,6 +325,10 @@ func AgentMain(args []string, stdout, stderr io.Writer) int {
 			failed++
 		}
 		appendResult(*results, res)
+	}
+	if *gate == "hook" && *jobs > 0 {
+		// The answer is finished: the agent waits for its user again.
+		hook("stop", map[string]any{"hook_event_name": "Stop", "stop_hook_active": false})
 	}
 	if *churnRate > 0 {
 		started, bad := churn(self, *name, *run, *churnRate, *churnFor)
