@@ -1,16 +1,15 @@
 name: ci
 
-# This file has not run yet: it starts working when the repository is pushed
-# to GitHub. Until a part of it has been seen green on GitHub's machines, that
-# part is marked below as "reports only": its result is shown, and a failure
-# there does not fail the workflow.
+# The required checks, and only those: lint, unit and contract tests and the
+# packaging tests on Windows and Linux, then the release build. A failure here
+# fails the workflow, and the README's badge shows this workflow.
 #
-# Required (a failure fails the workflow): lint, unit and contract tests and
-# the packaging tests on Windows and Linux, then the release build.
-# Reports only: everything on macOS (the macOS build compiles and has never
-# been run anywhere), and the trip test plus the integration tests in a memory
-# cage on all three systems (run on a Windows 11 laptop and inside WSL, never
-# on a hosted runner).
+# Everything that only reports (macOS, and the trip test plus the integration
+# tests in a memory cage on hosted machines) lives in reports.yml. It was moved
+# there on 2026-12-31: the day before, GitHub cancelled the macOS jobs of a run
+# after they had waited 15 minutes for a machine (none was ever assigned), the
+# release build was skipped with them, and this workflow went red although
+# every required job was green.
 
 on:
   push:
@@ -25,15 +24,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            reports-only: false
-          - os: ubuntu-latest
-            reports-only: false
-          - os: macos-latest
-            reports-only: true
+        os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.reports-only }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -46,24 +38,6 @@ jobs:
         run: go run ./tools/dev test
       - name: Packaging tests
         run: go run ./tools/dev pkg
-
-  integration:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
-    continue-on-error: true # reports only, see the note at the top
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-      - name: Watchdog trip test
-        run: go run ./tools/dev triptest
-      - name: Integration tests in a cage
-        run: go run ./tools/dev l3
 
   release-build:
     runs-on: ubuntu-latest

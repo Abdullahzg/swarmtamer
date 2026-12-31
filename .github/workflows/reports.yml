@@ -1,0 +1,55 @@
+name: reports
+
+# Reports only: the results are shown, and nothing here is required. A failed
+# job does not fail this workflow, and the README's badge does not show it (the
+# required checks are in ci.yml).
+#
+# What runs here: everything on macOS (the macOS build compiles; it has been
+# run only on GitHub's machines, never on one of ours), and the watchdog trip
+# test plus the integration tests in a memory cage on all three systems. Those
+# integration tests are made for a Windows 11 laptop and for WSL, where they
+# are run before a release; a hosted machine is a different place and is not
+# the measure.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-macos:
+    runs-on: macos-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Lint (gofmt, go vet for three systems)
+        run: go run ./tools/dev lint
+      - name: Unit and contract tests
+        run: go run ./tools/dev test
+      - name: Packaging tests
+        run: go run ./tools/dev pkg
+
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Watchdog trip test
+        run: go run ./tools/dev triptest
+      - name: Integration tests in a cage
+        run: go run ./tools/dev l3

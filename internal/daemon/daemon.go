@@ -1132,6 +1132,16 @@ func (d *Daemon) snapshot(vo detect.ViewOptions) *state.Snapshot {
 			subs[se.id] = append(subs[se.id], state.Subagent{ID: sa.id, Type: sa.typ, State: "thinking"}.WithWork(s.Jobs, s.Queue))
 		}
 	}
+	// An agent whose heavy command holds a slot is working, however little CPU
+	// that command burns right now (it may wait for the disk or mostly hold
+	// memory). Without this the view of a swarm read "idle" for the very
+	// agents the governor had let run.
+	holding := map[int]bool{}
+	for _, j := range s.Jobs {
+		if j.Agent != 0 {
+			holding[j.Agent] = true
+		}
+	}
 	for i := range s.Agents {
 		a := &s.Agents[i]
 		a.Subagents = subs[a.Session]
@@ -1141,6 +1151,9 @@ func (d *Daemon) snapshot(vo detect.ViewOptions) *state.Snapshot {
 			}
 			a.Now = fmt.Sprintf("queued #%d: %s", t.Pos, t.Cmd)
 			continue
+		}
+		if a.State == state.StateIdle && holding[a.N] {
+			a.State = state.StateWorking
 		}
 		// NOW names the subagent when the command shown is one a subagent started.
 		for _, it := range a.Items {
