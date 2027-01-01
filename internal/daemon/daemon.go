@@ -25,6 +25,7 @@ import (
 	"github.com/Abdullahzg/swarmtamer/internal/config"
 	"github.com/Abdullahzg/swarmtamer/internal/detect"
 	"github.com/Abdullahzg/swarmtamer/internal/govern"
+	"github.com/Abdullahzg/swarmtamer/internal/gpu"
 	"github.com/Abdullahzg/swarmtamer/internal/ipc"
 	"github.com/Abdullahzg/swarmtamer/internal/overlay"
 	"github.com/Abdullahzg/swarmtamer/internal/sample"
@@ -70,6 +71,9 @@ type Options struct {
 	// TurnQuiet replaces the time after which an open turn that nobody closed
 	// is forgotten (turnQuiet). Tests use it to run in less time.
 	TurnQuiet time.Duration
+	// GPU replaces the reader of the machine's graphics cards. Tests use it
+	// with invented cards.
+	GPU *gpu.Source
 }
 
 func (d *Daemon) threads() int {
@@ -217,6 +221,11 @@ type Daemon struct {
 	o   Options
 	cfg config.Config
 
+	// gpu reads the graphics cards for the views, and only when a view asks:
+	// nothing is governed by them. Nil when the setting `gpu` is off or the
+	// governor runs on a made-up budget instead of the machine.
+	gpu *gpu.Source
+
 	mu       sync.Mutex
 	sampler  sample.Sampler
 	tracker  *detect.Tracker
@@ -353,6 +362,14 @@ func New(o Options) (*Daemon, error) {
 	if err := d.init(); err != nil {
 		lock.Close()
 		return nil, err
+	}
+	switch {
+	case o.GPU != nil:
+		d.gpu = o.GPU
+	case o.Cfg.GPU && o.BudgetMB == 0 && o.Sampler == nil:
+		// The real cards go with the real process table: a governor on a
+		// made-up budget or an invented table (tests) does not read them.
+		d.gpu = gpu.NewSource()
 	}
 	return d, nil
 }
@@ -595,7 +612,9 @@ func (d *Daemon) loop() string {
 				d.busyPct = 100 * float64(d.busy) / float64(start.Sub(d.busyAt))
 			}
 			d.busy, d.busyAt = 0, start
-			view := d.snapshot(detect.ViewOptions{Home: collect.Home(), ShowArgs: d.cfg.ShowArgs})
+			// The graphics cards are not read for this: the state file gets
+			// what the last view asked for, while that is still recent.
+			view := d.snapshot(detect.ViewOptions{Home: collect.Home(), ShowArgs: d.cfg.ShowArgs, GPU: d.gpu.Latest(gpuKeep)})
 			pub, _ = json.Marshal(view)
 			if d.overlayOn.Load() {
 				page = overlay.Data(view)
@@ -692,6 +711,17 @@ const (
 	yellowWalk = time.Second     // YELLOW
 	// watching is how long a request for the state counts as someone looking.
 	watching = 3 * time.Second
+	// While someone looks at a view the graphics cards are read, at most
+	// this often. The state the governor writes for itself shows the last
+	// look for as long as gpuKeep.
+	gpuFresh = 900 * time.Millisecond
+	gpuKeep  = 10 * time.Second
+	// How long a view waits for the cards. A sleeping card takes a second
+	// or two to answer, so the first look waits for it, but well under the
+	// three seconds a view gives the governor to answer. After that the last
+	// reading stands in while a new one is under way.
+	gpuFirst = 2 * time.Second
+	gpuNext  = 250 * time.Millisecond
 )
 
 // glance is the cheap look. Reading the whole process table is nearly all the

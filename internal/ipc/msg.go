@@ -171,6 +171,7 @@ type OK struct {
 type StateReq struct {
 	Members bool `json:"members,omitempty"` // include every tracked process
 	Args    bool `json:"args,omitempty"`    // show command arguments
+	GPU     bool `json:"gpu,omitempty"`     // the answer is for a view that shows the graphics cards: read them
 }
 
 // EventsReq asks for the last N events.

@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/Abdullahzg/swarmtamer/internal/cmdline"
+	"github.com/Abdullahzg/swarmtamer/internal/gpu"
 	"github.com/Abdullahzg/swarmtamer/internal/redact"
 	"github.com/Abdullahzg/swarmtamer/internal/sample"
 	"github.com/Abdullahzg/swarmtamer/internal/state"
@@ -20,6 +21,9 @@ type ViewOptions struct {
 	// that made it heavy. A job's row and the NOW column show that name.
 	JobNames map[int]string
 	Others   bool // also list the largest programs that are not agents
+	// GPU is the last look at the graphics cards, or nil. With it every
+	// agent, item and process says what it uses of them.
+	GPU *gpu.Reading
 }
 
 func cmdFor(p *sample.Proc, showArgs bool) string {
@@ -70,9 +74,10 @@ func (t *Tracker) View(o ViewOptions) (agents, observed []state.Agent, leftovers
 		}
 	}
 	for _, m := range t.Leftovers() {
+		u := o.GPU.Use(m.ID.PID)
 		leftovers = append(leftovers, state.Proc{
 			PID: m.ID.PID, PPID: m.Proc.PPID, Create: m.ID.Create, Name: m.Proc.Name,
-			Cat: string(m.Cat), Mem: m.Proc.Mem, CPU: m.CPUPct,
+			Cat: string(m.Cat), Mem: m.Proc.Mem, CPU: m.CPUPct, GPU: u.Busy, GPUMem: u.Mem,
 			Cmd: cmdFor(&m.Proc, o.ShowArgs), Agent: m.Agent.Name, Frozen: m.Frozen,
 		})
 		leftoverMem += m.Proc.Mem
@@ -107,7 +112,17 @@ func (t *Tracker) agentView(a *Agent, o ViewOptions) state.Agent {
 	var items []state.Item
 	var workCPU float64
 	frozen := 0
+	// The processes of the whole agent and of its harness, for what they use
+	// of the graphics cards. A group's share is not the sum of its members'
+	// (see gpu.Use), so each group is asked for as a whole.
+	var allPIDs, harnessPIDs, itemPIDs []uint32
 	for _, m := range a.Members {
+		if o.GPU != nil {
+			allPIDs = append(allPIDs, m.ID.PID)
+			if m.Cat == CatRoot || m.Cat == CatHarness {
+				harnessPIDs = append(harnessPIDs, m.ID.PID)
+			}
+		}
 		c := av.Cats[string(m.Cat)]
 		c.Procs++
 		c.Mem += m.Proc.Mem
@@ -143,10 +158,14 @@ func (t *Tracker) agentView(a *Agent, o ViewOptions) state.Agent {
 		// by the first telling command underneath it instead.
 		bare := !o.ShowArgs && cmdline.IsShell(it.Label)
 		queue := []*Member{m}
+		itemPIDs = itemPIDs[:0]
 		for i := 0; i < len(queue); i++ {
 			x := queue[i]
 			if x.Cat != m.Cat {
 				continue
+			}
+			if o.GPU != nil {
+				itemPIDs = append(itemPIDs, x.ID.PID)
 			}
 			it.Procs++
 			it.Mem += x.Proc.Mem
@@ -163,6 +182,9 @@ func (t *Tracker) agentView(a *Agent, o ViewOptions) state.Agent {
 			ch := kids[x.ID]
 			sort.Slice(ch, func(a, b int) bool { return ch[a].Proc.Create < ch[b].Proc.Create })
 			queue = append(queue, ch...)
+		}
+		if u := o.GPU.Use(itemPIDs...); u.Busy > 0 || u.Mem > 0 {
+			it.GPU, it.GPUMem = u.Busy, u.Mem
 		}
 		if n := o.JobNames[m.JobID]; n != "" && m.JobID != 0 && !o.ShowArgs {
 			it.Label = n
@@ -193,6 +215,12 @@ func (t *Tracker) agentView(a *Agent, o ViewOptions) state.Agent {
 		return items[i].PID < items[j].PID
 	})
 	sort.Strings(av.MCP)
+	if u := o.GPU.Use(harnessPIDs...); u.Busy > 0 || u.Mem > 0 {
+		harness.GPU, harness.GPUMem = u.Busy, u.Mem
+	}
+	if u := o.GPU.Use(allPIDs...); u.Busy > 0 || u.Mem > 0 {
+		av.GPU, av.GPUMem = u.Busy, u.Mem
+	}
 	av.Items = append([]state.Item{harness}, items...)
 
 	// State and the NOW column from what the processes are doing.
@@ -241,9 +269,10 @@ func (t *Tracker) agentView(a *Agent, o ViewOptions) state.Agent {
 			return ms[i].ID.PID < ms[j].ID.PID
 		})
 		for _, m := range ms {
+			u := o.GPU.Use(m.ID.PID)
 			av.Members = append(av.Members, state.Proc{
 				PID: m.ID.PID, PPID: m.Proc.PPID, Create: m.ID.Create, Name: m.Proc.Name,
-				Cat: string(m.Cat), Mem: m.Proc.Mem, CPU: m.CPUPct,
+				Cat: string(m.Cat), Mem: m.Proc.Mem, CPU: m.CPUPct, GPU: u.Busy, GPUMem: u.Mem,
 				Cmd: cmdFor(&m.Proc, o.ShowArgs), Frozen: m.Frozen, Heavy: m.Heavy,
 			})
 		}

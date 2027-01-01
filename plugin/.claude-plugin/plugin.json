@@ -1,6 +1,6 @@
 {
   "name": "swarmtamer",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Heavy commands from all your agents take turns, so the PC stays responsive. Needs the swarmtamer program installed.",
   "author": {
     "name": "Abdullahzg"

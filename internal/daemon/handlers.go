@@ -129,6 +129,16 @@ func (d *Daemon) handleState(r *ipc.Req) {
 	// Someone is looking, so the answer also says what holds memory besides
 	// agents. The state the governor writes for itself every second does not.
 	vo := detect.ViewOptions{Home: collect.Home(), ShowArgs: q.Args, Members: q.Members, Others: true}
+	// A view that shows the graphics cards says so, and this is when they
+	// are read (at most about once a second, and before the lock). A card
+	// that is slow to answer does not hold the view up: see gpuFirst. Any
+	// other question (`status`, `capacity`) gets
+	// the last reading while it is recent, and reads nothing.
+	if q.GPU {
+		vo.GPU = d.gpu.Look(gpuFresh, gpuFirst, gpuNext)
+	} else {
+		vo.GPU = d.gpu.Latest(gpuKeep)
+	}
 	d.mu.Lock()
 	vo.ShowArgs = vo.ShowArgs || d.cfg.ShowArgs // the settings can change while the governor runs
 	d.watchTill = time.Now().Add(watching)

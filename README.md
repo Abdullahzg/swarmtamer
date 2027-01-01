@@ -254,6 +254,38 @@ swarmtamer run --now -- npm test   # a person in a hurry jumps the queue
 swarmtamer reap           # list what outlived its agent (dev servers, browsers, workers), ask, end only those
 ```
 
+### Graphics cards
+
+On a machine with a graphics card, `top` shows each card under the memory line: how full the card's own memory is, how much of it is free, how busy the card is. An agent that uses a card gets two more columns, `GPU MEM` and `GPU`, and the tree view says the same for every command under it. A local model server (llama.cpp, Ollama, LM Studio, KoboldCpp, LocalAI) gets a row of its own, marked `observe-only`: shown, never touched.
+
+```sh
+swarmtamer gpu            # every card, and the agents and programs that use them most
+```
+
+```text
+Graphics cards
+  GeForce RTX 3050 Laptop GPU        3.83 GB of 3.87 GB in use (99%)   busy 97%   and 0.10 GB of main memory
+  Radeon Graphics                    0.20 GB of 0.48 GB in use (42%)   busy 0%   and 0.09 GB of main memory
+  Who uses them
+      llama.cpp #4                       3.82 GB   94%
+      dwm                                0.19 GB    0%
+      explorer                           0.05 GB    0%
+      claude-desktop #1                  0.04 GB    0%
+      msedge                             0.03 GB    0%
+      csrss                              0.02 GB    0%
+      ShellExperienceHost                0.01 GB    0%
+  Shown, not governed: swarmtamer holds nothing back because of a graphics card.
+```
+
+That is what it printed on the laptop it was written on, while a local model was answering on the larger card. `doctor` has the same list, and warns when a card's memory is nearly all in use.
+
+- **Windows:** read from the system's own counters, the ones Task Manager shows. Every maker's card, every process, no extra program, no rights needed. Those counters miss one thing: on an NVIDIA card they do not count compute work (CUDA, which is what a local model or a training run does) as busy time, so the card reads idle while it runs flat out. For an NVIDIA card that is in use, swarmtamer therefore also asks `nvidia-smi`, the program that comes with the driver, and shows the larger figure.
+- **Linux:** read by asking `nvidia-smi`, so NVIDIA cards only, and only the cards' totals inside WSL (the driver does not name processes there). Cards of other makers are not read on Linux yet.
+- **Only while you look.** The cards are read when a view asks (`top`, `doctor`, `gpu`), never in the background. Where a look means running `nvidia-smi`, an open view gets a new answer every few seconds and not every second. On Windows it is run only for a card that already holds memory (64 MB or more), so a laptop's second card that is asleep is not woken to be asked.
+- **Shown, not governed.** swarmtamer queues and pauses by main memory. Nothing is queued, slowed or paused because a card is full or busy.
+- **How the numbers count.** `busy` is the card's busiest engine (3D, video, and on an NVIDIA card the time `nvidia-smi` says it was at work), as in Task Manager, so an agent is never shown busier than its card. It is the share of the last moment, so a model that works in bursts jumps between low and high, as it does in Task Manager. Memory is the card's own (dedicated) memory. Windows counts memory that two programs share for both, so the programs can add up to more than the card says is in use.
+- `gpu = false` in the settings turns the reading off.
+
 ### Settings
 
 Everything works with no settings file. `setup` writes one with every line explained, and each line is optional:
@@ -268,6 +300,7 @@ Everything works with no settings file. `setup` writes one with every line expla
 mode = "balanced"            # balanced | background | observe
 slots = "auto"               # auto: as many heavy jobs at once as fit in memory. A number: never more than that.
 kill_on_red = false          # never kill by default
+gpu = true                   # show the graphics cards in the views (never governed)
 
 [[agents]]                   # teach it a new agent tool
 name = "my-agent"
@@ -296,7 +329,7 @@ For one shell only, set the environment variable `SWARMTAMER_DISABLE=1`: every p
 
 ## What it does
 
-- **See.** Finds every agent on the machine, whatever tool it is, and shows memory, CPU, state and what it is running right now: `swarmtamer top`, `swarmtamer doctor`, `--json`, a status line for Claude Code, and a local web page you can put on a stream (`swarmtamer overlay`).
+- **See.** Finds every agent on the machine, whatever tool it is, and shows memory, CPU, state and what it is running right now: `swarmtamer top`, `swarmtamer doctor`, `--json`, a status line for Claude Code, and a local web page you can put on a stream (`swarmtamer overlay`). On a machine with a graphics card it also shows how full and how busy the card is, and which agent, command and program uses it ([Graphics cards](#graphics-cards)).
 - **Queue.** Heavy commands (builds, test suites, installs, browsers, containers) start at once while their memory fits and wait in line when it does not. The governor measures every command it lets through, so from the second run of a command it knows its size: as many run side by side as fit in memory with a safety margin left free. In Claude Code this happens by itself through hooks, for the main agent and its subagents. Every other tool can use `swarmtamer run -- <command>`.
 - **Govern.** Lowers the priority of the agents' work so your own windows stay responsive. Under real memory pressure it pauses the newest heavy jobs until the pressure has passed, then lets them continue. Nothing stays paused past a time limit. In Claude Code the agent is told afterwards that its command was paused and why, so it does not run it again or pile on more.
 - **Clean.** Finds dev servers, browsers and test workers that outlived the agent that started them: `swarmtamer reap` lists them, asks, and ends only the ones it showed you.
@@ -336,7 +369,7 @@ What that comes to:
 
 Checked against the real programs on a Windows 11 machine: **Claude Code** (started from a script with `claude -p`, in the Claude desktop app and in the VS Code extension), the **Claude desktop app**, **VS Code**.
 
-Recognised by name only, not yet checked against a running copy: Codex (CLI and app), Gemini CLI, Cursor (editor and agent), Windsurf, Antigravity, Zed, Kiro, OpenCode, Aider, Goose, Amp, Droid, Copilot CLI, Qwen Code, Pi. `top` marks these as unverified. Ollama, LM Studio and the WSL virtual machine are shown but never touched.
+Recognised by name only, not yet checked against a running copy: Codex (CLI and app), Gemini CLI, Cursor (editor and agent), Windsurf, Antigravity, Zed, Kiro, OpenCode, Aider, Goose, Amp, Droid, Copilot CLI, Qwen Code, Pi. `top` marks these as unverified. Local model servers (Ollama, LM Studio, llama.cpp, KoboldCpp, LocalAI) and the WSL virtual machine are shown but never touched.
 
 A tool that is not on the list needs no update of swarmtamer:
 
@@ -519,7 +552,7 @@ How it is measured, the exact commands, the seed and the raw rows: [bench/METHOD
 
 **Does it make my agents wait for each other?** No. Agents think, edit and run light commands side by side, always. Only heavy commands wait, and only while memory is short: [what runs side by side](#what-runs-side-by-side-and-what-takes-turns). In the [real run](#a-real-swarm) on this page memory was never short; its table says how many of the agents' test runs had to wait at all, and for how long.
 
-**Does it use my GPU?** No. Agents that call a model over the internet do their thinking on someone else's machine; what fills your PC is ordinary memory and CPU from builds, tests, browsers and the agent programs themselves. That is what this watches. It shows local model runners such as Ollama but does not manage them.
+**Does it use my GPU?** It does not use it, and it does not govern it. It shows it: how full and how busy each graphics card is, and which agent, command and program uses it ([Graphics cards](#graphics-cards)). Agents that call a model over the internet do their thinking on someone else's machine; what fills your PC is ordinary memory and CPU from builds, tests, browsers and the agent programs themselves, and that is what the queue and the pause go by. A local model server (llama.cpp, Ollama, LM Studio) is shown with the graphics memory it holds and is never touched.
 
 **Will it slow my builds?** A build that has to wait starts later; that is the trade. The benchmark above shows the price next to what it buys. What the check before each command costs is measured on both systems:
 
@@ -588,7 +621,8 @@ One measurement on one machine (windows, 2026-12-29; 15.3 GB of memory, 7.4 GB o
 | Command | What it does |
 |---|---|
 | `top` | live view of every agent (`--once`, `--tree`, `--json`) |
-| `doctor` | one-shot audit: where the memory is (agents, other programs, the system itself), duplicated tool servers, leftovers, capacity |
+| `doctor` | one-shot audit: where the memory is (agents, other programs, the system itself), the graphics cards, duplicated tool servers, leftovers, capacity |
+| `gpu` | the graphics cards: how full, how busy, and which agents and programs use them (`--json`) |
 | `capacity` | room for about how many more agents right now |
 | `run -- <command>` | run a command through the queue |
 | `launch -- <command>` | start any tool and track it as an agent (`--name`) |
@@ -613,6 +647,7 @@ One measurement on one machine (windows, 2026-12-29; 15.3 GB of memory, 7.4 GB o
 - **macOS does not work yet.** Nobody has used it on a Mac. Its only run so far is the test job on GitHub's macOS machine: most unit tests pass there, and more than half of the real-process tests fail (pausing, lower priority, the queue, catching heavy commands that never asked). The macOS build is in the release for whoever wants to fix it, not to rely on. The same test job runs the Windows and Linux tests on every change, and those must pass.
 - Only Claude Code is wired in automatically (through its hooks). In other tools a heavy command goes through the queue only when the agent wraps it, which the pasted prompt asks it to do. An agent can forget a rule; then the pause under memory pressure is what protects the machine, not the queue. Adapters for other tools' own hook systems are not written, and the pasted prompt has not yet been tried inside agents other than Claude Code.
 - [In every chat](#in-every-chat) tells the agent to ask; whether it asks is up to the agent, and an agent can forget a note in a long chat. Checked with the real Claude Code program: it runs the call at the start of a session and puts the note into the chat. For the other tools the block is written where each tool's own documentation says its user-level instructions are read, and it has not yet been tried inside those tools. Cursor, Windsurf, Aider, Goose, Zed and Droid get no block: add the note to their rules by hand.
+- Graphics cards are shown, not governed: a card that is full does not queue or pause anything. Tried on one Windows 11 laptop with two cards (one NVIDIA, one built-in AMD) while a local model computed on the NVIDIA card, against Windows' own counters and `nvidia-smi`. Compute work on an AMD or Intel card on Windows is counted only as far as Windows' counters count it, and a machine with two NVIDIA cards has not been tried. On Linux only NVIDIA cards are read, through `nvidia-smi`. The card's totals were read inside WSL on the same laptop; the part that reads what each process uses is tested against a stand-in for `nvidia-smi` and not on a Linux machine with a card of its own (the driver names no process inside WSL). Nothing about cards on macOS.
 - `adopt` is forgotten when the governor restarts; give it again, or use `launch`, which re-registers by itself.
 - Commands started by Claude Code's PowerShell tool cannot be recognised from the process table, so they are matched to their place in the queue by timing.
 - From Windows, everything inside WSL shows as one virtual machine. Run swarmtamer inside WSL to see the agents there.

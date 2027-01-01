@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/Abdullahzg/swarmtamer/internal/brand"
+	"github.com/Abdullahzg/swarmtamer/internal/gpu"
 	"github.com/Abdullahzg/swarmtamer/internal/state"
 )
 
@@ -100,6 +101,7 @@ func Doctor(s *state.Snapshot, info DoctorInfo, o Options) string {
 	b.WriteByte('\n')
 
 	b.WriteString(whereTheMemoryIs(s))
+	b.WriteString(GPUReport(s))
 
 	fmt.Fprintf(&b, "Agents (%d)\n", len(s.Agents))
 	if len(s.Agents) == 0 {
@@ -239,6 +241,65 @@ func whereTheMemoryIs(s *state.Snapshot) string {
 	row("  ", "available", s.Mem.Avail, "")
 	b.WriteByte('\n')
 	return b.String()
+}
+
+// GPUReport is the part of the audit about the graphics cards: each card
+// with how full and how busy it is, and who uses them most, agents and
+// other programs alike. Empty when the snapshot has no card.
+func GPUReport(s *state.Snapshot) string {
+	if len(s.GPUs) == 0 {
+		return ""
+	}
+	var b strings.Builder
+	b.WriteString("Graphics cards\n")
+	for _, g := range s.GPUs {
+		name := clip(gpu.Short(g.Name), 34)
+		if g.Total > 0 {
+			used := min(g.Used, g.Total)
+			fmt.Fprintf(&b, "  %-34s %s of %s in use (%.0f%%)   busy %.0f%%", name, GB(g.Used), GB(g.Total), 100*float64(used)/float64(g.Total), g.Busy)
+		} else {
+			fmt.Fprintf(&b, "  %-34s %s in use   busy %.0f%%", name, GB(g.Used), g.Busy)
+		}
+		if g.Shared >= 8<<20 {
+			fmt.Fprintf(&b, "   and %s of main memory", GB(g.Shared))
+		}
+		b.WriteByte('\n')
+	}
+	if len(s.GPUUsers) > 0 {
+		b.WriteString("  Who uses them\n")
+		for _, u := range s.GPUUsers {
+			name := u.Name
+			switch {
+			case u.Agent != 0:
+				name += fmt.Sprintf(" #%d", u.Agent)
+			case u.Procs > 1:
+				name += fmt.Sprintf(" (%d)", u.Procs)
+			}
+			fmt.Fprintf(&b, "      %-32s %9s  %3.0f%%\n", clip(name, 32), GB(u.Mem), u.Busy)
+		}
+	}
+	fmt.Fprintf(&b, "  Shown, not governed: %s holds nothing back because of a graphics card.\n\n", brand.Name)
+	return b.String()
+}
+
+// GPUProblem is the advice for a graphics card whose own memory is nearly
+// all in use: what is put on it from now on does not fit. Cards with less
+// than 1 GB of their own are left out (the small share a built-in card is
+// given is always nearly full, and it simply uses main memory besides).
+// Empty when there is nothing to say.
+func GPUProblem(s *state.Snapshot) string {
+	for _, g := range s.GPUs {
+		if g.Total < 1<<30 || g.Used*100 < g.Total*90 {
+			continue
+		}
+		who := ""
+		if len(s.GPUUsers) > 0 && s.GPUUsers[0].Mem*2 >= g.Used {
+			who = fmt.Sprintf(" (%s holds %s)", s.GPUUsers[0].Name, GB(s.GPUUsers[0].Mem))
+		}
+		return fmt.Sprintf("The memory of the graphics card %s is %.0f%% in use%s. Anything else that wants room on it will be slow or fail until that is closed. %s does not govern graphics memory; it only shows it.",
+			gpu.Short(g.Name), 100*float64(min(g.Used, g.Total))/float64(g.Total), who, capitalFirst(brand.Name))
+	}
+	return ""
 }
 
 func systemName(goos string) string {

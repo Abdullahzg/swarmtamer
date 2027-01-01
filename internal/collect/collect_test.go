@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/Abdullahzg/swarmtamer/internal/detect"
+	"github.com/Abdullahzg/swarmtamer/internal/gpu"
 	"github.com/Abdullahzg/swarmtamer/internal/sample"
 	"github.com/Abdullahzg/swarmtamer/internal/state"
 )
@@ -90,5 +91,70 @@ func TestBuildListsOthersOnlyWhenAskedAndNeverWhenScoped(t *testing.T) {
 	scoped.Update(snap)
 	if s := Build(scoped, snap, detect.ViewOptions{Others: true}); len(s.Others) != 0 || s.OtherMem != 0 || s.OtherProcs != 0 {
 		t.Errorf("a scoped tracker reported on the rest of the machine: %+v", s.Others)
+	}
+}
+
+// Who uses the graphics cards: every agent as one line, every other program
+// by its name with all its copies together, the one holding the most first.
+func TestGPUUsers(t *testing.T) {
+	ps := append(procs(),
+		sample.Proc{PID: 300, PPID: 1, Create: 1, Name: "swarmtamer-sim", Cmdline: "swarmtamer-sim agent --name a1", Mem: mb(20)},
+		sample.Proc{PID: 301, PPID: 300, Create: 2, Name: "python.exe", Cmdline: "python train.py", Mem: mb(900)},
+		sample.Proc{PID: 302, PPID: 300, Create: 2, Name: "node.exe", Mem: mb(50)})
+	snap := &sample.Snapshot{At: time.Now(), Procs: ps, Mem: sample.SysMem{Total: 16 << 30, Avail: 8 << 30}}
+	g := gpu.Made([]gpu.Adapter{{Name: "card", Total: 4 << 30, Used: 3 << 30, Busy: 80}}, map[uint32]gpu.Use{
+		301: {Busy: 60, Mem: 2 << 30},   // the agent's work
+		302: {Busy: 5, Mem: 16 << 20},   // the agent's helper
+		101: {Busy: 10, Mem: 100 << 20}, // msedge: two of its copies are on the card
+		103: {Mem: 60 << 20},
+		100: {Mem: 300 << 20}, // NVIDIA Share
+		105: {Mem: 1 << 20},   // too little for a line
+	})
+	whole := detect.NewTracker(detect.Options{})
+	whole.Update(snap)
+	s := Build(whole, snap, detect.ViewOptions{Others: true, GPU: g})
+	if len(s.GPUs) != 1 || s.GPUs[0] != (state.GPU{Name: "card", Total: 4 << 30, Used: 3 << 30, Busy: 80}) {
+		t.Errorf("the cards: %+v", s.GPUs)
+	}
+	if len(s.Agents) != 1 {
+		t.Fatalf("agents: %+v", s.Agents)
+	}
+	n := s.Agents[0].N
+	want := []state.GPUUser{
+		{Name: "sim-agent", Agent: n, Procs: 2, Mem: 2<<30 + 16<<20, Busy: 65},
+		{Name: "NVIDIA Share", Procs: 1, Mem: 300 << 20},
+		{Name: "msedge", Procs: 2, Mem: 160 << 20, Busy: 10},
+	}
+	if len(s.GPUUsers) != len(want) {
+		t.Fatalf("got %+v\nwant %+v", s.GPUUsers, want)
+	}
+	for i := range want {
+		if s.GPUUsers[i] != want[i] {
+			t.Errorf("line %d: got %+v, want %+v", i, s.GPUUsers[i], want[i])
+		}
+	}
+	// The agent's own row says the same.
+	if a := s.Agents[0]; a.GPU != 65 || a.GPUMem != 2<<30+16<<20 {
+		t.Errorf("the agent: gpu %.0f%%, %d MB", a.GPU, a.GPUMem>>20)
+	}
+
+	// Not asked for the rest of the machine: the cards, and no list.
+	if s := Build(whole, snap, detect.ViewOptions{GPU: g}); len(s.GPUs) != 1 || s.GPUUsers != nil {
+		t.Errorf("not asked: %+v", s.GPUUsers)
+	}
+	// A tracker that looks at one tree only lists its agents, not the rest.
+	scoped := detect.NewTracker(detect.Options{ScopeRoot: 300})
+	scoped.Update(snap)
+	if s := Build(scoped, snap, detect.ViewOptions{Others: true, GPU: g}); len(s.GPUUsers) != 1 || s.GPUUsers[0].Name != "sim-agent" {
+		t.Errorf("scoped: %+v", s.GPUUsers)
+	}
+	// No look at the cards, or a system that does not say who uses them.
+	if s := Build(whole, snap, detect.ViewOptions{Others: true}); s.GPUs != nil || s.GPUUsers != nil {
+		t.Errorf("no reading: %+v %+v", s.GPUs, s.GPUUsers)
+	}
+	cardsOnly := gpu.Made([]gpu.Adapter{{Name: "card"}}, nil)
+	cardsOnly.PerProcess = false
+	if s := Build(whole, snap, detect.ViewOptions{Others: true, GPU: cardsOnly}); len(s.GPUs) != 1 || s.GPUUsers != nil {
+		t.Errorf("cards only: %+v %+v", s.GPUs, s.GPUUsers)
 	}
 }

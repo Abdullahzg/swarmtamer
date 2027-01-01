@@ -141,7 +141,7 @@ func (d *daemonState) Snapshot() (*state.Snapshot, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
 	var s state.Snapshot
-	if err := d.c.Call(ctx, "/v1/state", ipc.StateReq{Members: d.o.Members, Args: d.o.ShowArgs}, &s); err != nil {
+	if err := d.c.Call(ctx, "/v1/state", ipc.StateReq{Members: d.o.Members, Args: d.o.ShowArgs, GPU: d.o.GPU}, &s); err != nil {
 		// The daemon went away mid-view: carry on by sampling directly.
 		if d.fallbck == nil {
 			d.fallbck = collect.NewSession(d.o)

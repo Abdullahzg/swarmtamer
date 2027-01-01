@@ -71,6 +71,14 @@ type Snapshot struct {
 	Jobs  []Job    `json:"jobs"`
 	Queue []Ticket `json:"queue"`
 
+	// GPUs are the machine's graphics cards, the largest first, and GPUUsers
+	// the programs and agents that use them most. Both are for looking at:
+	// nothing is governed by a graphics card. They are missing where the
+	// cards cannot be read, and GPUUsers also where the system does not say
+	// what each process uses.
+	GPUs     []GPU     `json:"gpus,omitempty"`
+	GPUUsers []GPUUser `json:"gpu_users,omitempty"`
+
 	Capacity Capacity `json:"capacity"`
 	Daemon   *Daemon  `json:"daemon,omitempty"`
 	Notes    []string `json:"notes,omitempty"`
@@ -81,6 +89,29 @@ type Other struct {
 	Name  string `json:"name"` // the program's name, nothing of its command line
 	Procs int    `json:"procs"`
 	Mem   uint64 `json:"mem"`
+}
+
+// GPU is one graphics card.
+type GPU struct {
+	Name string `json:"name"`
+	// Total is the card's own memory in bytes (0 when not known), Used the
+	// part of it in use, Shared the main memory the card uses besides.
+	Total  uint64 `json:"total,omitempty"`
+	Used   uint64 `json:"used"`
+	Shared uint64 `json:"shared,omitempty"`
+	// Busy is the share of time the card's busiest engine was at work, 0 to 100.
+	Busy float64 `json:"busy"`
+}
+
+// GPUUser is one agent, or every running copy of one program that is not
+// part of an agent, with what it uses of the graphics cards.
+type GPUUser struct {
+	Name   string  `json:"name"`
+	Agent  int     `json:"agent,omitempty"` // the agent's number; 0 for a program that is not an agent
+	Procs  int     `json:"procs"`
+	Mem    uint64  `json:"mem"`
+	Shared uint64  `json:"shared,omitempty"`
+	Busy   float64 `json:"busy"`
 }
 
 // Host describes the machine.
@@ -122,15 +153,20 @@ type CatSum struct {
 
 // Agent is one detected agent tree.
 type Agent struct {
-	N       int     `json:"n"`
-	Name    string  `json:"name"`
-	Label   string  `json:"label,omitempty"`
-	Kind    string  `json:"kind"`
-	Where   string  `json:"where"`
-	State   string  `json:"state"`
-	Procs   int     `json:"procs"`
-	Mem     uint64  `json:"mem"`
-	CPU     float64 `json:"cpu"`
+	N     int     `json:"n"`
+	Name  string  `json:"name"`
+	Label string  `json:"label,omitempty"`
+	Kind  string  `json:"kind"`
+	Where string  `json:"where"`
+	State string  `json:"state"`
+	Procs int     `json:"procs"`
+	Mem   uint64  `json:"mem"`
+	CPU   float64 `json:"cpu"`
+	// GPU is the share of time the agent's processes kept a graphics card's
+	// busiest engine at work (0 to 100), GPUMem the cards' own memory they
+	// hold. Both are zero where the cards cannot be read per process.
+	GPU     float64 `json:"gpu,omitempty"`
+	GPUMem  uint64  `json:"gpu_mem,omitempty"`
 	Now     string  `json:"now"`
 	RootPID uint32  `json:"root_pid"`
 	Started int64   `json:"started"`
@@ -160,6 +196,8 @@ type Item struct {
 	Procs  int     `json:"procs"`
 	Mem    uint64  `json:"mem"`
 	CPU    float64 `json:"cpu"`
+	GPU    float64 `json:"gpu,omitempty"`
+	GPUMem uint64  `json:"gpu_mem,omitempty"`
 	JobID  int     `json:"job_id,omitempty"`
 	Frozen bool    `json:"frozen,omitempty"`
 	Heavy  bool    `json:"heavy,omitempty"`
@@ -211,6 +249,8 @@ type Proc struct {
 	Cat    string  `json:"cat"`
 	Mem    uint64  `json:"mem"`
 	CPU    float64 `json:"cpu"`
+	GPU    float64 `json:"gpu,omitempty"`
+	GPUMem uint64  `json:"gpu_mem,omitempty"`
 	Cmd    string  `json:"cmd"`
 	Agent  string  `json:"agent,omitempty"`
 	Frozen bool    `json:"frozen,omitempty"`

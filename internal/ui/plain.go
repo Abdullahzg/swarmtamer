@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/Abdullahzg/swarmtamer/internal/brand"
+	"github.com/Abdullahzg/swarmtamer/internal/gpu"
 	"github.com/Abdullahzg/swarmtamer/internal/state"
 )
 
@@ -101,7 +102,55 @@ func clip(s string, w int) string {
 	return s[:w-2] + ".."
 }
 
-// Header is the one-line summary at the top of the fleet table.
+// gpuShown is how many graphics cards the header gives a line each.
+const gpuShown = 2
+
+// gpuLines are the header's lines about the graphics cards, one per card,
+// under the memory line and laid out like it: how full the card's own
+// memory is, how much of it is free, how busy the card is, and its name.
+// The cards are shown, not governed, so the bar has no level colour.
+func gpuLines(s *state.Snapshot, o Options) []string {
+	var out []string
+	pad := strings.Repeat(" ", len(brand.Title)+3)
+	for i, g := range s.GPUs {
+		if i == gpuShown {
+			break
+		}
+		var line string
+		if g.Total > 0 {
+			used := min(g.Used, g.Total)
+			pct := 100 * float64(used) / float64(g.Total)
+			line = fmt.Sprintf("%sGPU %s %2.0f%%   free %s   busy %2.0f%%   %s", pad, bar(pct, 16), pct, GB1(g.Total-used), g.Busy, gpu.Short(g.Name))
+		} else {
+			line = fmt.Sprintf("%sGPU busy %2.0f%%   memory in use %s   %s", pad, g.Busy, GB1(g.Used), gpu.Short(g.Name))
+		}
+		if i == gpuShown-1 && len(s.GPUs) > gpuShown {
+			line += fmt.Sprintf("   (+%d more: %s gpu)", len(s.GPUs)-gpuShown, brand.Name)
+		}
+		if o.Width > 0 {
+			line = clip(line, o.Width)
+		}
+		out = append(out, line)
+	}
+	return out
+}
+
+// usesGPU reports whether what something uses of the graphics cards is
+// worth showing: at least 8 MB of their memory, or half a percent of their
+// time.
+func usesGPU(busy float64, mem uint64) bool { return gpu.Use{Busy: busy, Mem: mem}.Shown() }
+
+// gpuNote is the note on a row of the tree view: "gpu 0.81 GB 34%".
+func gpuNote(busy float64, mem uint64) string {
+	if !usesGPU(busy, mem) {
+		return ""
+	}
+	return fmt.Sprintf("gpu %s %.0f%%", GB(mem), busy)
+}
+
+// Header is the summary at the top of the fleet table: one line about memory
+// and the governor, and under it one line for each graphics card the
+// machine reports on.
 func Header(s *state.Snapshot, o Options) string {
 	var b strings.Builder
 	b.WriteString(o.paint(cBold, brand.Title))
@@ -133,6 +182,9 @@ func Header(s *state.Snapshot, o Options) string {
 	} else {
 		b.WriteString("   " + o.paint(cDim, "governor not running"))
 	}
+	for _, line := range gpuLines(s, o) {
+		b.WriteString("\n" + line)
+	}
 	return b.String()
 }
 
@@ -148,7 +200,15 @@ func FleetTable(s *state.Snapshot, o Options) string {
 		wName = max(wName, len(displayName(a))+1)
 		wWhere = max(wWhere, min(len(a.Where)+1, 30))
 	}
-	head := fmt.Sprintf(" %-2s %-*s %-*s %-13s %5s   %-9s %5s  %s", "#", wName, "AGENT", wWhere, "WHERE", "STATE", "PROCS", "RAM", "CPU", "NOW")
+	// The two columns about the graphics cards are there when an agent uses one.
+	gpuHead, withGPU := "", false
+	for _, a := range rows {
+		if usesGPU(a.GPU, a.GPUMem) {
+			gpuHead, withGPU = fmt.Sprintf("%-9s %4s  ", "GPU MEM", "GPU"), true
+			break
+		}
+	}
+	head := fmt.Sprintf(" %-2s %-*s %-*s %-13s %5s   %-9s %5s  %s%s", "#", wName, "AGENT", wWhere, "WHERE", "STATE", "PROCS", "RAM", "CPU", gpuHead, "NOW")
 	b.WriteString(o.paint(cDim, head))
 	b.WriteByte('\n')
 	if len(rows) == 0 {
@@ -164,6 +224,9 @@ func FleetTable(s *state.Snapshot, o Options) string {
 		}
 		line := fmt.Sprintf(" %-2d %-*s %-*s ", a.N, wName, displayName(a), wWhere, clip(a.Where, wWhere))
 		nums := fmt.Sprintf(" %5d   %-9s %4.0f%%  ", a.Procs, GB(a.Mem), Share(a.CPU, s))
+		if withGPU {
+			nums += fmt.Sprintf("%-9s %3.0f%%  ", GB(a.GPUMem), a.GPU)
+		}
 		// In a window the row ends at its right edge: NOW, the last column,
 		// gives way. A row that wraps would push every row under it down.
 		now := a.Now
@@ -332,6 +395,17 @@ type treeRow struct {
 	blank bool // no measurable process (in-process subagent that is thinking)
 }
 
+// withGPU adds what the row uses of the graphics cards to its note.
+func (r treeRow) withGPU(busy float64, mem uint64) treeRow {
+	if n := gpuNote(busy, mem); n != "" {
+		if r.extra != "" {
+			r.extra += "  "
+		}
+		r.extra += n
+	}
+	return r
+}
+
 // want is the width the row needs to show its label whole.
 func (r treeRow) want() int {
 	if r.name == "" {
@@ -385,10 +459,14 @@ func agentRows(a state.Agent, s *state.Snapshot) []treeRow {
 	}
 	claimed := map[int]bool{} // job ids shown under a subagent
 	inLine := map[int]bool{}  // places in line shown under a subagent
+	itemOfJob := map[int]state.Item{}
 	var rows []treeRow
 	for _, it := range a.Items {
 		if it.Kind == "harness" {
-			rows = append(rows, treeRow{label: "harness", mem: it.Mem, cpu: Share(it.CPU, s)})
+			rows = append(rows, treeRow{label: "harness", mem: it.Mem, cpu: Share(it.CPU, s)}.withGPU(it.GPU, it.GPUMem))
+		}
+		if it.JobID != 0 {
+			itemOfJob[it.JobID] = it
 		}
 	}
 	for _, sa := range a.Subagents {
@@ -405,6 +483,9 @@ func agentRows(a state.Agent, s *state.Snapshot) []treeRow {
 					r.extra += fmt.Sprintf("  %d procs", j.Procs)
 				}
 				claimed[sa.JobID] = true
+			}
+			if it, ok := itemOfJob[sa.JobID]; ok && sa.JobID != 0 {
+				r = r.withGPU(it.GPU, it.GPUMem)
 			}
 			rows = append(rows, r)
 		case "queued":
@@ -432,7 +513,7 @@ func agentRows(a state.Agent, s *state.Snapshot) []treeRow {
 			}
 			r.extra += fmt.Sprintf("%d procs", it.Procs)
 		}
-		rows = append(rows, r)
+		rows = append(rows, r.withGPU(it.GPU, it.GPUMem))
 	}
 	// What waits in line and is not on a subagent's row: the agent's own
 	// commands, a subagent's second one, and commands of a subagent whose
@@ -450,7 +531,11 @@ func agentRows(a state.Agent, s *state.Snapshot) []treeRow {
 func renderAgent(a state.Agent, cpu float64, rows []treeRow, w int, o Options) string {
 	var b strings.Builder
 	title := fmt.Sprintf("v %d %s  %s", a.N, displayName(a), a.Where)
-	fmt.Fprintf(&b, "%-*s %9s %4.0f%%   %s\n", w+6, clip(title, w+6), GB(a.Mem), cpu, o.paint(stateColor(a.State), a.State))
+	st := o.paint(stateColor(a.State), a.State)
+	if n := gpuNote(a.GPU, a.GPUMem); n != "" {
+		st += "   " + n
+	}
+	fmt.Fprintf(&b, "%-*s %9s %4.0f%%   %s\n", w+6, clip(title, w+6), GB(a.Mem), cpu, st)
 	for i, r := range rows {
 		branch := "|-"
 		if i == len(rows)-1 {

@@ -180,6 +180,9 @@ func Builtin() []Signature {
 		// Observe only: shown, never governed.
 		{Name: "ollama", Kind: KindObserve, Exe: []string{"ollama", "ollama app", "ollama_llama_server"}},
 		{Name: "lm-studio", Kind: KindObserve, Exe: []string{"lm studio", "lm-studio", "lms"}},
+		{Name: "llama.cpp", Kind: KindObserve, Exe: []string{"llama-server", "llama-cli", "llama-cpp-server"}},
+		{Name: "koboldcpp", Kind: KindObserve, Exe: []string{"koboldcpp*"}},
+		{Name: "localai", Kind: KindObserve, Exe: []string{"local-ai", "localai"}},
 		{Name: "wsl-vm", Kind: KindObserve, Exe: []string{"vmmemwsl", "vmmem"}},
 
 		// Simulated agents (tests and `demo`).

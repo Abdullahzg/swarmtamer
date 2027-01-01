@@ -117,12 +117,26 @@ func TestRunPassesEverythingThrough(t *testing.T) {
 		}
 	})
 	t.Run("a light command is not queued", func(t *testing.T) {
-		before := len(events(t, s))
+		// The governor writes the end of a job into its log a moment after
+		// the command has returned. The commands before this one are let
+		// finish writing first, or their last entry is counted as this one's
+		// (seen once on a hosted Linux machine).
+		quiet := func() int {
+			n, since := len(events(t, s)), time.Now()
+			for deadline := time.Now().Add(10 * time.Second); time.Now().Before(deadline) && time.Since(since) < time.Second; {
+				time.Sleep(200 * time.Millisecond)
+				if m := len(events(t, s)); m != n {
+					n, since = m, time.Now()
+				}
+			}
+			return n
+		}
+		before := quiet()
 		r := runGov(t, env, s.GovExe, "", "run", "--", s.GovExe, "version")
 		if r.code != 0 || !strings.HasPrefix(r.stdout, brand.Name) {
 			t.Errorf("exit %d, stdout %q", r.code, r.stdout)
 		}
-		if after := len(events(t, s)); after != before {
+		if after := quiet(); after != before {
 			t.Errorf("a light command made %d log entries", after-before)
 		}
 	})

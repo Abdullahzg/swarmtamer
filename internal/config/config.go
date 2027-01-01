@@ -70,6 +70,10 @@ type Config struct {
 	HeavyDetectCPU   float64 `toml:"heavy_detect_cpu"`
 	LowerPriority    bool    `toml:"lower_priority"`
 	TrimFrozen       bool    `toml:"trim_frozen"` // Windows: release the memory of frozen processes
+	// GPU: read the graphics cards for the views (how busy, how much of their
+	// memory, and which agent and process uses them). Only read, and only
+	// while someone looks at a view.
+	GPU bool `toml:"gpu"`
 
 	Thresholds Thresholds `toml:"thresholds"`
 	Agents     []AgentSig `toml:"agents"`
@@ -81,7 +85,7 @@ func Default() Config {
 	return Config{
 		Mode: ModeBalanced, Slots: "auto", MaxFreezeSecs: 180, MaxWaitSecs: 480, BlockSpawnAtRed: true,
 		GateMode: "A", SoftGraceSecs: 20, ServerWarmSecs: 20, SpawnWaitSecs: 120, IdleExitSecs: 900,
-		HeavyDetectMB: 1024, HeavyDetectCPU: 150, LowerPriority: true, TrimFrozen: true,
+		HeavyDetectMB: 1024, HeavyDetectCPU: 150, LowerPriority: true, TrimFrozen: true, GPU: true,
 	}
 }
 
@@ -403,6 +407,7 @@ max_freeze_secs = 180
 max_wait_secs = 480
 block_spawn_at_red = true
 show_args = false            # full command lines in views (secrets are always redacted)
+gpu = true                   # show the graphics cards in the views (read only while a view is open; never governed)
 
 [thresholds]                 # omit to use defaults scaled to this machine's memory
 # yellow_free_mb = 3200

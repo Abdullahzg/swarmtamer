@@ -9,7 +9,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Abdullahzg/swarmtamer/internal/gpu"
 	"github.com/Abdullahzg/swarmtamer/internal/sample"
+	"github.com/Abdullahzg/swarmtamer/internal/state"
 )
 
 const sec = int64(time.Second)
@@ -581,5 +583,61 @@ func TestTypedInto(t *testing.T) {
 		if got := IsShell(name); got != want {
 			t.Errorf("IsShell(%q) = %v, want %v", name, got, want)
 		}
+	}
+}
+
+// With a look at the graphics cards, the agent, each of its items and each of
+// its processes says what it uses of them. A group is as busy as its busiest
+// engine, so the agent's share is not simply the sum of its items'.
+func TestViewSaysWhoUsesTheGraphicsCards(t *testing.T) {
+	tr := NewTracker(Options{})
+	update(tr, 100,
+		proc(100, 1, 1, claudePath, "claude"),
+		proc(110, 100, 2, "/usr/bin/python3", "python train.py"),
+		proc(111, 110, 3, "/usr/bin/python3", "python worker.py"),
+		proc(120, 100, 2, "/usr/bin/node", "node server.js"),
+		proc(900, 1, 1, "/opt/llama/llama-server", "llama-server -m model.gguf"))
+	g := gpu.Made([]gpu.Adapter{{Name: "card", Total: 8 << 30}}, map[uint32]gpu.Use{
+		100: {Mem: 40 << 20},            // the harness draws its window
+		110: {Busy: 50, Mem: 2 << 30},   // the training run
+		111: {Busy: 20, Mem: 512 << 20}, // and its worker
+		900: {Mem: 3 << 30},             // a local model server, only watched
+	})
+	agents, observed, _, _ := tr.View(ViewOptions{Members: true, GPU: g})
+	if len(agents) != 1 || len(observed) != 1 {
+		t.Fatalf("agents %d, observed %d", len(agents), len(observed))
+	}
+	a := agents[0]
+	if a.GPU != 70 || a.GPUMem != 2<<30+512<<20+40<<20 {
+		t.Errorf("the agent: gpu %.0f%%, %d MB", a.GPU, a.GPUMem>>20)
+	}
+	byLabel := map[string]state.Item{}
+	for _, it := range a.Items {
+		byLabel[it.Label] = it
+	}
+	if h := byLabel["harness"]; h.GPU != 0 || h.GPUMem != 40<<20 {
+		t.Errorf("the harness: %+v", h)
+	}
+	if w := byLabel["train"]; w.GPU != 70 || w.GPUMem != 2<<30+512<<20 || w.Procs != 2 {
+		t.Errorf("the training run with its worker: %+v (items %+v)", w, a.Items)
+	}
+	if n := byLabel["server"]; n.GPU != 0 || n.GPUMem != 0 {
+		t.Errorf("an item that uses no card: %+v", n)
+	}
+	for _, m := range a.Members {
+		want := g.Use(m.PID)
+		if m.GPU != want.Busy || m.GPUMem != want.Mem {
+			t.Errorf("process %d: gpu %.0f%%, %d MB", m.PID, m.GPU, m.GPUMem>>20)
+		}
+	}
+	// A local model server is recognised, shown and never governed.
+	if o := observed[0]; o.Name != "llama.cpp" || o.Kind != string(KindObserve) || o.GPUMem != 3<<30 {
+		t.Errorf("the model server: %+v", o)
+	}
+
+	// No look at the cards: nothing about them, and nothing breaks.
+	agents, _, _, _ = tr.View(ViewOptions{Members: true})
+	if a := agents[0]; a.GPU != 0 || a.GPUMem != 0 || a.Items[0].GPUMem != 0 {
+		t.Errorf("no reading, yet: %+v", a)
 	}
 }

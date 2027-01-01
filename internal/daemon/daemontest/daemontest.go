@@ -244,7 +244,7 @@ func (r *Rig) State() *state.Snapshot {
 	var s state.Snapshot
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
-	if err := r.Client.Call(ctx, "/v1/state", ipc.StateReq{Members: true}, &s); err != nil {
+	if err := r.Client.Call(ctx, "/v1/state", ipc.StateReq{Members: true, GPU: true}, &s); err != nil {
 		r.T.Fatalf("state: %v", err)
 	}
 	return &s

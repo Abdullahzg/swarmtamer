@@ -21,6 +21,7 @@ import (
 func init() {
 	register(command{name: "top", short: "live view of every agent (--once, --plain, --json, --tree)", run: cmdTop})
 	register(command{name: "doctor", short: "one-shot audit: where the memory is, agents, duplicated MCP servers, leftovers, capacity", run: cmdDoctor})
+	register(command{name: "gpu", short: "the graphics cards: how full, how busy, and which agents and programs use them (--json)", run: cmdGPU})
 	register(command{name: "debug", short: "debug helpers (debug ps)", hidden: true, run: cmdDebug})
 }
 
@@ -73,7 +74,7 @@ func cmdTop(e *Env, args []string) int {
 	if fs.Parse(args) != nil {
 		return 2
 	}
-	o := collect.Options{ScopeRoot: uint32(*scope), ShowArgs: *showArgs, Members: *asJSON}
+	o := collect.Options{ScopeRoot: uint32(*scope), ShowArgs: *showArgs, Members: *asJSON, GPU: true}
 	var src snapshotSource
 	if *local {
 		src = collect.NewSession(o)
@@ -249,7 +250,7 @@ func cmdDoctor(e *Env, args []string) int {
 	if fs.Parse(args) != nil {
 		return 2
 	}
-	o := collect.Options{ScopeRoot: uint32(*scope), ShowArgs: *showArgs, Members: *asJSON, Settle: time.Second}
+	o := collect.Options{ScopeRoot: uint32(*scope), ShowArgs: *showArgs, Members: *asJSON, Settle: time.Second, GPU: true}
 	var src snapshotSource
 	if *local {
 		src = collect.NewSession(o)
@@ -286,6 +287,9 @@ func doctorProblems(s *state.Snapshot) []string {
 		}
 	}
 	if p := ui.KernelProblem(s); p != "" {
+		out = append(out, p)
+	}
+	if p := ui.GPUProblem(s); p != "" {
 		out = append(out, p)
 	}
 	for _, f := range doctorProblemHooks {
@@ -361,4 +365,60 @@ func cmdDebug(e *Env, args []string) int {
 		}
 	}
 	return 0
+}
+
+// cmdGPU shows the machine's graphics cards and who uses them. It is for
+// looking: nothing is governed by a graphics card.
+func cmdGPU(e *Env, args []string) int {
+	fs := newFlags(e, "gpu")
+	asJSON := fs.Bool("json", false, "print the cards and their users as JSON")
+	local := fs.Bool("local", false, "sample directly even if the governor is running")
+	if fs.Parse(args) != nil {
+		return 2
+	}
+	o := collect.Options{GPU: true}
+	var s *state.Snapshot
+	var err error
+	if !*local {
+		s, err = newSource(o).Snapshot()
+	}
+	// A governor of an older version, or one that has the setting `gpu`
+	// off, says nothing about the cards: then they are read here.
+	if *local || err != nil || len(s.GPUs) == 0 {
+		s, err = collect.NewSession(o).Snapshot()
+	}
+	if err != nil {
+		fmt.Fprintf(e.Stderr, "%s: %v\n", brand.Name, err)
+		return 1
+	}
+	if *asJSON {
+		gpus, users := s.GPUs, s.GPUUsers
+		if gpus == nil {
+			gpus = []state.GPU{}
+		}
+		if users == nil {
+			users = []state.GPUUser{}
+		}
+		return writeJSON(e, struct {
+			GPUs  []state.GPU     `json:"gpus"`
+			Users []state.GPUUser `json:"gpu_users"`
+		}{gpus, users})
+	}
+	if len(s.GPUs) == 0 {
+		fmt.Fprintln(e.Stdout, noGPUText())
+		return 0
+	}
+	fmt.Fprint(e.Stdout, strings.TrimRight(ui.GPUReport(s), "\n")+"\n")
+	return 0
+}
+
+// noGPUText says why there is nothing to show about graphics cards here.
+func noGPUText() string {
+	switch collect.HostInfo().OS {
+	case "windows":
+		return "No graphics card that Windows reports on was found on this machine."
+	case "linux":
+		return "No graphics card could be read. On Linux " + brand.Name + " reads NVIDIA cards through nvidia-smi, and that program was not found."
+	}
+	return "Graphics cards are not read on this system yet."
 }
