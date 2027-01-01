@@ -65,3 +65,26 @@ func TestSegmentsKeepExpansionsAndForcedRedirectionsWhole(t *testing.T) {
 		}
 	}
 }
+
+// A shell script that is only plumbing (a harness reading the user's shell
+// set-up at the start of a session, say) is named by its shell, never by a
+// word of the plumbing: "bash" says more than "source" or "declare".
+func TestMainNamesAScriptOfOnlyPlumbingByItsShell(t *testing.T) {
+	snapshot := `"C:\Program Files\Git\bin\bash.exe" -c -l "SNAPSHOT_FILE=/c/Users/u/.claude/shell-snapshots/snapshot-bash-1.sh; ` +
+		`source /c/Users/u/.bashrc < /dev/null; echo '# Snapshot file' >| $SNAPSHOT_FILE; declare -f > /dev/null 2>&1; ` +
+		`declare -F | cut -d' ' -f3 | grep -vE '^_' | while read func; do encoded=$(declare -f $func | base64); echo $encoded >> $SNAPSHOT_FILE; done; ` +
+		`shopt -p | head -n 1000 >> $SNAPSHOT_FILE; set -o | grep on | awk '{print $1}' >> $SNAPSHOT_FILE; ` +
+		`alias | sed 's/^alias //g' | head -n 1000 >> $SNAPSHOT_FILE; export PATH=/usr/bin"`
+	cases := map[string]string{
+		snapshot:                           `C:\Program Files\Git\bin\bash.exe`,
+		`bash -c "cd /repo && echo done"`:  "bash",
+		`sh -c "export A=1; unset B"`:      "sh",
+		`bash -c "cd /repo && next build"`: "next build", // a telling command inside is still the answer
+		"cd /tmp":                          "cd /tmp",    // no shell around it: as before
+	}
+	for in, want := range cases {
+		if got := strings.Join(Main(in), " "); got != want {
+			t.Errorf("Main(%q) = %q, want %q", in, got, want)
+		}
+	}
+}

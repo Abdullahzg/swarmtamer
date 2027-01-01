@@ -206,7 +206,7 @@ func preToolUse(in Input, e Env, guard *time.Timer) int {
 	guard.Reset(limit + 10*time.Second)
 
 	req := ipc.AcquireReq{Caller: caller(in), Source: "hook", ToolUseID: in.ToolUseID, Subagent: in.AgentID,
-		Class: res.Class, Cmd: label(in.ToolInput.Command, res.Sig), Sig: res.Sig, EstMB: res.EstMB,
+		Class: res.Class, Cmd: label(words, in.ToolInput.Command, res.Sig), Sig: res.Sig, EstMB: res.EstMB,
 		Exclusive: res.Exclusive, Server: res.Server, Tokens: classify.Tokens(words), Park: modeB}
 	ctx, cancel := context.WithTimeout(context.Background(), limit)
 	defer cancel()
@@ -241,8 +241,13 @@ func preToolUse(in Input, e Env, guard *time.Timer) int {
 	return Allow
 }
 
-// label is the redacted short form shown in views and logs.
-func label(cmd, sig string) string {
+// label is the redacted short form shown in views and logs. A heavy job is
+// named by the command that makes it heavy (words), not by whatever stands
+// first in the command line: `git status; go test ./...` is a `go test`.
+func label(words []string, cmd, sig string) string {
+	if s := redact.ShortWords(words); s != "" {
+		return s
+	}
 	if s := redact.Short(cmd); s != "" {
 		return s
 	}

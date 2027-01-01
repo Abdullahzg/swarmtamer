@@ -53,9 +53,14 @@ func Split(s string) []string {
 // && || ; | & and newlines. Redirections and their targets are dropped, and
 // grouping parentheses are treated as separators. Each segment is returned as
 // raw text.
+//
+// The text of a here-document (cat > file <<'EOF' ... EOF) is left out: it is
+// what the command reads, not commands. A here-document that is fed to a
+// shell is the exception, because the shell runs it.
 func segments(s string) []string {
 	var out []string
 	var cur strings.Builder
+	var pending []heredoc
 	flush := func() {
 		if t := strings.TrimSpace(cur.String()); t != "" {
 			out = append(out, t)
@@ -119,18 +124,30 @@ func segments(s string) []string {
 			if r == '>' && i+1 < len(rs) && rs[i+1] == '|' {
 				i++ // >| writes over an existing file; it is no pipe
 			}
+			op := 1 // how many of < > & the operator has
 			for i+1 < len(rs) && (rs[i+1] == '>' || rs[i+1] == '&' || rs[i+1] == '<') {
+				i++
+				op++
+			}
+			// << starts a here-document (<<< is a here-string, which is not one).
+			here := r == '<' && op == 2 && rs[i] == '<'
+			tabs := false
+			if here && i+1 < len(rs) && rs[i+1] == '-' {
+				tabs = true // <<- : the end word may be indented with tabs
 				i++
 			}
 			for i+1 < len(rs) && (rs[i+1] == ' ' || rs[i+1] == '\t') {
 				i++
 			}
+			var target strings.Builder
 			var q rune
 			for i+1 < len(rs) {
 				c := rs[i+1]
 				if q != 0 {
 					if c == q {
 						q = 0
+					} else {
+						target.WriteRune(c)
 					}
 					i++
 					continue
@@ -143,10 +160,23 @@ func segments(s string) []string {
 				if c == ' ' || c == '\t' || c == '\n' || c == ';' || c == '&' || c == '|' || c == ')' {
 					break
 				}
+				if c != '\\' {
+					target.WriteRune(c)
+				}
 				i++
 			}
+			if word := target.String(); here && endWord(word) && !fedToShell(cur.String()) {
+				pending = append(pending, heredoc{word, tabs})
+			}
 			cur.WriteRune(' ')
-		case ';', '\n', '(', ')', '{', '}':
+		case '\n':
+			flush()
+			// The lines that follow belong to the here-documents of this line.
+			for _, h := range pending {
+				i = h.end(rs, i+1)
+			}
+			pending = nil
+		case ';', '(', ')', '{', '}':
 			flush()
 		case '&', '|':
 			if i+1 < len(rs) && rs[i+1] == r {
@@ -159,6 +189,54 @@ func segments(s string) []string {
 	}
 	flush()
 	return out
+}
+
+// heredoc is a here-document that has been opened on the current line: the
+// word that ends it, and whether that word may be indented with tabs (<<-).
+type heredoc struct {
+	word string
+	tabs bool
+}
+
+// end returns the place of the line break that ends the here-document whose
+// text starts at start, or the end of the string when it is never closed.
+func (h heredoc) end(rs []rune, start int) int {
+	for start < len(rs) {
+		e := start
+		for e < len(rs) && rs[e] != '\n' {
+			e++
+		}
+		line := strings.TrimRight(string(rs[start:e]), "\r")
+		if h.tabs {
+			line = strings.TrimLeft(line, "\t")
+		}
+		if line == h.word {
+			return e
+		}
+		start = e + 1
+	}
+	return len(rs)
+}
+
+// endWord reports whether w can be the word that ends a here-document. It has
+// to start like a name, so that a shift (1<<3) is not taken for one.
+func endWord(w string) bool {
+	if w == "" {
+		return false
+	}
+	c := w[0]
+	return c == '_' || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
+}
+
+// fedToShell reports whether the command written so far is a shell, which
+// runs the here-document it is given.
+func fedToShell(seg string) bool {
+	for _, w := range Split(seg) {
+		if posixShells[Base(w)] {
+			return true
+		}
+	}
+	return false
 }
 
 // Base returns the lower-case command name without directory or a Windows
@@ -386,7 +464,7 @@ func isNumber(s string) bool {
 }
 
 // trivial commands never say what a compound command is doing.
-var trivial = map[string]bool{"try": true, "catch": true, "finally": true, "if": true, "else": true, "elseif": true, "elif": true, "then": true, "fi": true, "do": true, "done": true, "while": true, "for": true, "foreach": true, "function": true, "param": true, "return": true, "begin": true, "end": true, "case": true, "esac": true, "in": true, "cd": true, "chcp": true, "set": true, "echo": true, "rem": true, "title": true, "pushd": true, "popd": true, "export": true, "source": true, "true": true, "false": true, ":": true, "eval": true, "shopt": true, "setopt": true, "unsetopt": true, "unalias": true, "setlocal": true, "endlocal": true, "cls": true, "clear": true, "unset": true, "alias": true, "set-location": true, "write-host": true, "write-output": true, "sleep": true, "start-sleep": true, "exit": true, "test": true, "[": true, "printf": true, "pwd": true, "ls": true, "dir": true, "cat": true, "type": true, "mkdir": true, "which": true, "where": true, "get-date": true, "out-string": true, "select-object": true, "foreach-object": true, "where-object": true, "tee": true, "head": true, "tail": true, "grep": true, "sort": true, "wc": true, "tr": true, "cut": true, "sed": true, "awk": true, "xargs": true, "out-null": true, "format-table": true, "format-list": true}
+var trivial = map[string]bool{"try": true, "catch": true, "finally": true, "if": true, "else": true, "elseif": true, "elif": true, "then": true, "fi": true, "do": true, "done": true, "while": true, "for": true, "foreach": true, "function": true, "param": true, "return": true, "begin": true, "end": true, "case": true, "esac": true, "in": true, "cd": true, "chcp": true, "set": true, "echo": true, "rem": true, "title": true, "pushd": true, "popd": true, "export": true, "source": true, "true": true, "false": true, ":": true, "eval": true, "shopt": true, "setopt": true, "unsetopt": true, "unalias": true, "declare": true, "typeset": true, "local": true, "readonly": true, "read": true, "base64": true, "compgen": true, "complete": true, "let": true, "shift": true, "trap": true, "hash": true, "umask": true, "ulimit": true, "until": true, "break": true, "continue": true, "setlocal": true, "endlocal": true, "cls": true, "clear": true, "unset": true, "alias": true, "set-location": true, "write-host": true, "write-output": true, "sleep": true, "start-sleep": true, "exit": true, "test": true, "[": true, "printf": true, "pwd": true, "ls": true, "dir": true, "cat": true, "type": true, "mkdir": true, "which": true, "where": true, "get-date": true, "out-string": true, "select-object": true, "foreach-object": true, "where-object": true, "tee": true, "head": true, "tail": true, "grep": true, "sort": true, "wc": true, "tr": true, "cut": true, "sed": true, "awk": true, "xargs": true, "out-null": true, "format-table": true, "format-list": true}
 
 // reCmdlet matches PowerShell built-in cmdlets (Verb-Noun). They are plumbing:
 // Get-Content, Invoke-Expression, Out-File and so on.
@@ -397,8 +475,10 @@ func IsTrivial(base string) bool { return trivial[base] || reCmdlet.MatchString(
 
 // Main returns the most telling simple command: the first one that is not
 // plumbing. When all are plumbing it is the first command of an eval, if
-// there is one (the rest of such a script is the harness's own scaffolding),
-// else the first command. It returns nil when there is none.
+// there is one (the rest of such a script is the harness's own scaffolding);
+// else the shell itself, when the whole string is a shell running a script
+// ("bash" says more than a word of its plumbing); else the first command. It
+// returns nil when there is none.
 func Main(raw string) []string {
 	var c collector
 	c.collect(raw, 0)
@@ -411,6 +491,14 @@ func Main(raw string) []string {
 		return c.out[c.bodyAt]
 	}
 	if len(c.out) > 0 {
+		if words := Split(raw); len(words) > 1 && IsShell(Base(words[0])) {
+			if _, ok := unwrap(raw, words); ok {
+				return words[:1]
+			}
+			if _, ok := unwrapCmd(raw); ok {
+				return words[:1]
+			}
+		}
 		return c.out[0]
 	}
 	return nil

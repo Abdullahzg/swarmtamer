@@ -16,6 +16,9 @@ type ViewOptions struct {
 	Home     string
 	ShowArgs bool // show full (still scrubbed) command lines instead of the short form
 	Members  bool // include every member process
+	// JobNames gives the name of each heavy job by its number: the command
+	// that made it heavy. A job's row and the NOW column show that name.
+	JobNames map[int]string
 	Others   bool // also list the largest programs that are not agents
 }
 
@@ -160,6 +163,9 @@ func (t *Tracker) agentView(a *Agent, o ViewOptions) state.Agent {
 			ch := kids[x.ID]
 			sort.Slice(ch, func(a, b int) bool { return ch[a].Proc.Create < ch[b].Proc.Create })
 			queue = append(queue, ch...)
+		}
+		if n := o.JobNames[m.JobID]; n != "" && m.JobID != 0 && !o.ShowArgs {
+			it.Label = n
 		}
 		if m.Cat == CatMCP {
 			it.Label = mcpName(redact.Short(m.Proc.Cmdline))

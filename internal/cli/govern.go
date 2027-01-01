@@ -405,7 +405,11 @@ func cmdRun(e *Env, args []string) int {
 			res, words = cls.Forced(*class, sig), rest
 		}
 		if res.Heavy() && cfg.Mode != config.ModeObserve {
-			label := redact.Short(line)
+			// Named by the command that makes it heavy.
+			label := redact.ShortWords(words)
+			if label == "" {
+				label = redact.Short(line)
+			}
 			if label == "" {
 				label = res.Sig
 			}

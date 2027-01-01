@@ -149,6 +149,15 @@ func Short(cmd string) string {
 	return Scrub(strings.TrimSpace(shortArgv(argv, 0)))
 }
 
+// ShortWords is Short for a command that is already split into words, such
+// as the one a classifier picked out of a longer command line.
+func ShortWords(words []string) string {
+	if len(words) == 0 {
+		return ""
+	}
+	return Scrub(strings.TrimSpace(shortArgv(words, 0)))
+}
+
 func shortArgv(args []string, depth int) string {
 	exe := cmdline.Base(args[0])
 	if !safeName(exe) {

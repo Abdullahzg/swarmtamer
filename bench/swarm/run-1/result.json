@@ -1,0 +1,252 @@
+{
+  "run": "swarm-034032-20488",
+  "kind": "claude",
+  "when": "2027-01-01T03:40:32+05:00",
+  "os": "windows",
+  "model": "sonnet",
+  "total_mb": 15710,
+  "avail_start_mb": 6459,
+  "cage_mb": 2959,
+  "planned": 12,
+  "started": 12,
+  "seconds": 169.897,
+  "sessions": [
+    {
+      "name": "shop-cart",
+      "project": "shop",
+      "role": "shared",
+      "start_s": 1.533,
+      "end_s": 52.934,
+      "exit": 0,
+      "ended": true,
+      "cost_usd": 0.1455158,
+      "turns": 7,
+      "answer": "DONE cart"
+    },
+    {
+      "name": "storefront",
+      "project": "storefront",
+      "role": "lead",
+      "start_s": 20.999,
+      "end_s": 97.902,
+      "exit": 0,
+      "ended": true,
+      "cost_usd": 0.2639307999999999,
+      "turns": 2,
+      "answer": "DONE storefront"
+    },
+    {
+      "name": "shop-pricing",
+      "project": "shop",
+      "role": "shared",
+      "start_s": 33.985,
+      "end_s": 59.349,
+      "exit": 0,
+      "ended": true,
+      "cost_usd": 0.10978680000000002,
+      "turns": 6,
+      "answer": "DONE pricing"
+    },
+    {
+      "name": "blog",
+      "project": "blog",
+      "role": "alone",
+      "start_s": 34.703,
+      "end_s": 84.924,
+      "exit": 0,
+      "ended": true,
+      "cost_usd": 0.09216959999999999,
+      "turns": 5,
+      "answer": "DONE blog"
+    },
+    {
+      "name": "shop-tax",
+      "project": "shop",
+      "role": "shared",
+      "start_s": 47.75,
+      "end_s": 76.222,
+      "exit": 0,
+      "ended": true,
+      "cost_usd": 0.11142089999999999,
+      "turns": 6,
+      "answer": "DONE tax"
+    },
+    {
+      "name": "todo-api",
+      "project": "todo-api",
+      "role": "lead",
+      "start_s": 55.265,
+      "end_s": 157.025,
+      "exit": 0,
+      "ended": true,
+      "cost_usd": 0.2946733,
+      "turns": 2,
+      "answer": "DONE todo-api"
+    },
+    {
+      "name": "shop-shipping",
+      "project": "shop",
+      "role": "shared",
+      "start_s": 68.321,
+      "end_s": 85.782,
+      "exit": 0,
+      "ended": true,
+      "cost_usd": 0.07647740000000001,
+      "turns": 5,
+      "answer": "DONE shipping"
+    },
+    {
+      "name": "logo",
+      "project": "logo",
+      "role": "alone",
+      "start_s": 79.233,
+      "end_s": 132.282,
+      "exit": 0,
+      "ended": true,
+      "cost_usd": 0.0837156,
+      "turns": 6,
+      "answer": "DONE logo"
+    },
+    {
+      "name": "shop-inventory",
+      "project": "shop",
+      "role": "shared",
+      "start_s": 92.33,
+      "end_s": 122.979,
+      "exit": 0,
+      "ended": true,
+      "cost_usd": 0.13475140000000002,
+      "turns": 7,
+      "answer": "DONE inventory"
+    },
+    {
+      "name": "csv-report",
+      "project": "csv-report",
+      "role": "alone",
+      "start_s": 93.054,
+      "end_s": 151.999,
+      "exit": 0,
+      "ended": true,
+      "cost_usd": 0.1356311,
+      "turns": 8,
+      "answer": "Tests now pass with the change to `report/report.go`; finishing up.\n\nDONE csv-report"
+    },
+    {
+      "name": "shop-search",
+      "project": "shop",
+      "role": "shared",
+      "start_s": 100.583,
+      "end_s": 125.546,
+      "exit": 0,
+      "ended": true,
+      "cost_usd": 0.09833570000000001,
+      "turns": 6,
+      "answer": "DONE search"
+    },
+    {
+      "name": "docs",
+      "project": "docs",
+      "role": "alone",
+      "start_s": 124.954,
+      "end_s": 169.564,
+      "exit": 0,
+      "ended": true,
+      "cost_usd": 0.09378020000000001,
+      "turns": 7,
+      "answer": "DONE docs"
+    }
+  ],
+  "most_agents_at_once": 5,
+  "most_working_at_once": 5,
+  "most_waiting_for_a_slot": 0,
+  "most_heavy_commands_at_once": 7,
+  "most_queued": 0,
+  "most_subagents_at_once": 4,
+  "levels_seen": [
+    "GREEN"
+  ],
+  "lowest_available_mb": 4946,
+  "most_agent_memory_mb": 738,
+  "cage_peak_mb": 1702,
+  "heavy_commands_run": 39,
+  "heavy_commands_that_waited": 0,
+  "longest_wait_s": 0,
+  "cost_usd": 1.6401886,
+  "tests": [
+    {
+      "project": "shop",
+      "package": "shop/cart",
+      "pass": true
+    },
+    {
+      "project": "shop",
+      "package": "shop/inventory",
+      "pass": true
+    },
+    {
+      "project": "shop",
+      "package": "shop/pricing",
+      "pass": true
+    },
+    {
+      "project": "shop",
+      "package": "shop/search",
+      "pass": true
+    },
+    {
+      "project": "shop",
+      "package": "shop/shipping",
+      "pass": true
+    },
+    {
+      "project": "shop",
+      "package": "shop/tax",
+      "pass": true
+    },
+    {
+      "project": "storefront",
+      "package": "storefront/handlers",
+      "pass": true
+    },
+    {
+      "project": "storefront",
+      "package": "storefront/templates",
+      "pass": true
+    },
+    {
+      "project": "blog",
+      "package": "blog/render",
+      "pass": true
+    },
+    {
+      "project": "todo-api",
+      "package": "todoapi/api",
+      "pass": true
+    },
+    {
+      "project": "todo-api",
+      "package": "todoapi/store",
+      "pass": true
+    },
+    {
+      "project": "logo",
+      "package": "logo",
+      "pass": true
+    },
+    {
+      "project": "csv-report",
+      "package": "csvreport/report",
+      "pass": true
+    },
+    {
+      "project": "docs",
+      "package": "docs",
+      "pass": true
+    },
+    {
+      "project": "docs",
+      "package": "docs/money",
+      "pass": true
+    }
+  ]
+}

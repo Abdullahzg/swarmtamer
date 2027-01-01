@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"time"
 )
@@ -59,10 +60,10 @@ func realSwarm(dir string) string {
 	together, caution := "all of them at the same time", ""
 	if r.MostAgents < r.Started {
 		together = fmt.Sprintf("up to **%d at the same time**: there was room for that many, and the next one started when one had finished", r.MostAgents)
-		if r.CageMB > 0 && r.MostAgents == (r.CageMB-swarmBuildsMB-50)/swarmCageMB {
+		if r.CageMB > 0 && r.MostAgents == (r.CageMB-swarmCageSpare)/swarmCageMB {
 			together = fmt.Sprintf("up to **%d at the same time**; the next one started when one had finished", r.MostAgents)
-			caution = fmt.Sprintf("The limit of %d came from the test's caution, not from the governor: the test counts every agent as %d MB of that cage and keeps %d MB of it free for heavy commands, while everything in the cage together held at most %s. ",
-				r.MostAgents, swarmCageMB, swarmBuildsMB, gb(r.CagePeakMB))
+			caution = fmt.Sprintf("The limit of %d came from the test's cage, not from the governor: the cage may be no larger than this laptop's available memory less 3.5 GB, and the test counts every agent with the commands it runs as %d MB of it and keeps %d MB free. Everything in the cage together held at most %s. ",
+				r.MostAgents, swarmCageMB, swarmCageSpare, gb(r.CagePeakMB))
 		}
 	}
 	fmt.Fprintf(&b, "**%s** (model `%s`) were started in steps and did their work on this laptop, %s. They ran inside a memory cage of %s, with the governor watching them. %s",
@@ -158,6 +159,37 @@ func realSwarm(dir string) string {
 		fmt.Fprintf(&b, "| %d | %s | %s | %s | %s | %d | %s |\n", i+1, s.Name, s.Project, k, ran, s.Turns, words)
 	}
 	b.WriteString("\n</details>\n\n")
+	b.WriteString(earlierRuns(dir))
 	b.WriteString("What was arranged for this run, and how to repeat it: [examples/swarm](examples/swarm/README.md). The record itself is [`bench/swarm/result.json`](bench/swarm/result.json).\n")
+	return b.String()
+}
+
+// earlierRuns names the real runs that are kept beside the main record, in
+// bench/swarm/run-N, each with what its own record holds. A folder without a
+// real run's record is not named.
+func earlierRuns(dir string) string {
+	dirs, _ := filepath.Glob(filepath.Join(dir, "run-*"))
+	sort.Strings(dirs)
+	var b strings.Builder
+	for _, d := range dirs {
+		var r swarmResult
+		data, err := os.ReadFile(filepath.Join(d, "result.json"))
+		if err != nil || json.Unmarshal(data, &r) != nil || r.Kind != "claude" || r.Started == 0 {
+			continue
+		}
+		done := 0
+		for _, s := range r.Sessions {
+			if s.Ended && !s.Killed && s.Exit == 0 && strings.Contains(s.Answer, "DONE") {
+				done++
+			}
+		}
+		sessions := "real Claude Code sessions"
+		if r.Started == 1 {
+			sessions = "real Claude Code session"
+		}
+		name := filepath.Base(d)
+		fmt.Fprintf(&b, "An earlier real run of the same kind is kept as it was in [`bench/swarm/%s`](bench/swarm/%s): %d %s, %d of them ended by themselves with their task done, at most %d at the same moment, %.0f s, $%.2f.\n\n",
+			name, name, r.Started, sessions, done, r.MostAgents, r.Seconds, r.CostUSD)
+	}
 	return b.String()
 }

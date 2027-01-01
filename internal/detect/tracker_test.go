@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -78,6 +79,39 @@ func TestSimAgentJobIsWork(t *testing.T) {
 		proc(200, 100, 20, mainPath, "/repo/bin/swarmtamer __sim hog --mb 100"))
 	if m := tr.MemberByPID(200); m == nil || m.Cat != CatWork {
 		t.Fatalf("demo hog should be a work member, got %+v", m)
+	}
+}
+
+// A command that is a heavy job is shown by the job's name: the command that
+// made it heavy, which is what the queue and the log call it. Without a name
+// for the job, and when whole command lines are asked for, it is shown as the
+// process says.
+func TestAJobIsShownByItsName(t *testing.T) {
+	tr := NewTracker(Options{})
+	root := proc(100, 1, 10, claudePath, "claude")
+	shell := proc(200, 100, 20, "/bin/bash", `bash -c "cat TASK.md; git ls-files . ; go test ./..."`)
+	update(tr, 30, root, shell)
+	tr.MarkJob(tr.MemberByPID(200), 7, true)
+	job := func(o ViewOptions) (label, now string) {
+		agents, _, _, _ := tr.View(o)
+		if len(agents) != 1 {
+			t.Fatalf("%d agents", len(agents))
+		}
+		for _, it := range agents[0].Items {
+			if it.JobID == 7 {
+				label = it.Label
+			}
+		}
+		return label, agents[0].Now
+	}
+	if label, now := job(ViewOptions{JobNames: map[int]string{7: "go test"}}); label != "go test" || now != "go test" {
+		t.Errorf("a job with a name: row %q, NOW %q, want go test for both", label, now)
+	}
+	if label, _ := job(ViewOptions{}); label != "git ls-files" {
+		t.Errorf("a job without a name: row %q, want what the process says (git ls-files)", label)
+	}
+	if label, _ := job(ViewOptions{JobNames: map[int]string{7: "go test"}, ShowArgs: true}); !strings.Contains(label, "git ls-files . ; go test ./...") {
+		t.Errorf("with whole command lines: row %q", label)
 	}
 }
 

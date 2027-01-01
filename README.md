@@ -29,7 +29,7 @@
   <img src="docs/social/terminal.png" alt="A screenshot of swarmtamer in Windows Terminal while real Claude Code agents work at the same time: above, the governor's start banner; below, the main view with every agent, the folder it works in, its state, its memory, its share of the processor and what it is doing right now" width="100%">
 </p>
 
-*A real screenshot of Windows Terminal, nothing drawn or edited: real Claude Code agents at work at the same time on one laptop. Above, the governor starting. Below, `swarmtamer top`: every agent, the folder it works in, what it is doing right now, its memory and its share of the processor. At this moment 5 agents are at work with 4 subagents, 7 of their test runs are going side by side, nothing is waiting, and memory is GREEN. Two of the agents share one project (`~/code/shop`), one has a project of its own, and two have handed their work to subagents. [What this run was, in numbers](#a-real-swarm).*
+*A real screenshot of Windows Terminal, nothing drawn or edited: real Claude Code agents at work at the same time on one laptop. Above, the governor starting. Below, `swarmtamer top`: every agent, the folder it works in, what it is doing right now, its memory and its share of the processor. At this moment 6 agents are at work with 4 subagents, 6 of their test runs are going side by side, nothing is waiting, and memory is GREEN. Three of the agents share one project (`~/code/shop`), one has a project of its own, and two have handed their work to subagents. [What this run was, in numbers](#a-real-swarm).*
 
 <!-- generated:headline:begin -->
 **747% more work finished on the same memory.** With 12 pretend agents in a 3.25 GB box, 144 of 144 heavy jobs finished with the governor and 17 of 144 without it; the other 127 crashed (88%). Without the governor 3 agents are the most that finish every job; with it, 12 do. At 3 agents, where nothing crashes either way, the governed run took 54 s against 34 s. Simulated agents in a memory cage, on one machine: [every number](#benchmark).
@@ -333,10 +333,8 @@ The screenshot at the top of this page and the one below are of the same run.
 
 *`swarmtamer top --tree` at the same moment, also a real screenshot: under each agent, its subagents and the commands they run or wait for.*
 
-In these two pictures a command that an agent runs through Claude Code's shell is named `shopt extglob`: that is the first word of the shell set-up Claude Code puts in front of every command, and the command itself (`go test`) comes after it. The code on `main` now reads past that set-up and shows the command, and it cuts a row that is wider than the window instead of letting it wrap. The pictures are left as they were taken.
-
 <!-- generated:real-swarm:begin -->
-One real run on one machine (windows, 2027-01-01; 15.3 GB of memory, 6.3 GB of it available at the start). **12 real Claude Code sessions** (model `sonnet`) were started in steps and did their work on this laptop, up to **5 at the same time**; the next one started when one had finished. They ran inside a memory cage of 2.9 GB, with the governor watching them. The limit of 5 came from the test's caution, not from the governor: the test counts every agent as 400 MB of that cage and keeps 900 MB of it free for heavy commands, while everything in the cage together held at most 1.7 GB. Each had a small coding task of its own in one of 7 small Go projects:
+One real run on one machine (windows, 2027-01-01; 15.3 GB of memory, 6.1 GB of it available at the start). **12 real Claude Code sessions** (model `sonnet`) were started in steps and did their work on this laptop, up to **6 at the same time**; the next one started when one had finished. They ran inside a memory cage of 2.7 GB, with the governor watching them. The limit of 6 came from the test's cage, not from the governor: the cage may be no larger than this laptop's available memory less 3.5 GB, and the test counts every agent with the commands it runs as 350 MB of it and keeps 400 MB free. Everything in the cage together held at most 2.0 GB. Each had a small coding task of its own in one of 7 small Go projects:
 
 - **The same job, shared out:** 6 agents in one project folder, each writing one package of it, up to 3 of them at the same moment.
 - **Different jobs:** 4 agents, each alone in a project of its own (code, a document, a picture).
@@ -344,19 +342,19 @@ One real run on one machine (windows, 2027-01-01; 15.3 GB of memory, 6.3 GB of i
 
 | What the run's records show | |
 |---|---:|
-| Agents running at the same moment, at most | 5 |
-| Of them at work at the same moment, at most | 5 |
-| Heavy commands (`go test`) the agents ran | 39 |
-| Heavy commands running side by side, at most | 7 |
-| Heavy commands that waited a second or more for their turn | 0 |
-| Longest wait of a heavy command | 0 s |
+| Agents running at the same moment, at most | 6 |
+| Of them at work at the same moment, at most | 6 |
+| Heavy commands (`go test`) the agents ran | 37 |
+| Heavy commands running side by side, at most | 6 |
+| Heavy commands that waited a second or more for their turn | 1 |
+| Longest wait of a heavy command | 2 s |
 | Memory level | GREEN the whole time |
-| Lowest available memory during the run | 4.8 GB |
-| Memory of all agents together, at most | 0.7 GB |
-| From the first agent's start to the last one's end | 170 s |
+| Lowest available memory during the run | 4.6 GB |
+| Memory of all agents together, at most | 0.9 GB |
+| From the first agent's start to the last one's end | 155 s |
 | Agents that ended by themselves with their task done | 12 of 12 |
 | The work, tested once more after the run | 15 of 15 packages pass |
-| What the sessions cost, at API prices | $1.64 |
+| What the sessions cost, at API prices | $1.66 |
 
 An agent is at work while it is in the middle of a turn: thinking, editing files or running a command. Only the heavy commands take turns; everything else the agents do runs side by side.
 
@@ -371,20 +369,22 @@ One of the agents had a picture to draw. This is the logo it left, as it left it
 
 | # | Agent | Project | Kind of work | Ran for | Turns | Its last words |
 |---:|---|---|---|---:|---:|---|
-| 1 | shop-cart | shop | one package of a shared project | 51 s | 7 | DONE cart |
-| 2 | storefront | storefront | lead, with subagents | 77 s | 2 | DONE storefront |
-| 3 | shop-pricing | shop | one package of a shared project | 25 s | 6 | DONE pricing |
-| 4 | blog | blog | alone | 50 s | 5 | DONE blog |
-| 5 | shop-tax | shop | one package of a shared project | 28 s | 6 | DONE tax |
-| 6 | todo-api | todo-api | lead, with subagents | 102 s | 2 | DONE todo-api |
-| 7 | shop-shipping | shop | one package of a shared project | 17 s | 5 | DONE shipping |
-| 8 | logo | logo | alone | 53 s | 6 | DONE logo |
-| 9 | shop-inventory | shop | one package of a shared project | 31 s | 7 | DONE inventory |
-| 10 | csv-report | csv-report | alone | 59 s | 8 | Tests now pass with the change to `report/report.go`; finish... |
-| 11 | shop-search | shop | one package of a shared project | 25 s | 6 | DONE search |
-| 12 | docs | docs | alone | 45 s | 7 | DONE docs |
+| 1 | shop-cart | shop | one package of a shared project | 56 s | 7 | DONE cart |
+| 2 | storefront | storefront | lead, with subagents | 94 s | 2 | DONE storefront |
+| 3 | shop-pricing | shop | one package of a shared project | 25 s | 7 | DONE pricing |
+| 4 | blog | blog | alone | 61 s | 5 | DONE blog |
+| 5 | shop-tax | shop | one package of a shared project | 30 s | 6 | DONE tax |
+| 6 | todo-api | todo-api | lead, with subagents | 117 s | 5 | DONE todo-api |
+| 7 | shop-shipping | shop | one package of a shared project | 19 s | 5 | DONE shipping |
+| 8 | logo | logo | alone | 58 s | 6 | DONE logo |
+| 9 | shop-inventory | shop | one package of a shared project | 33 s | 7 | DONE inventory |
+| 10 | csv-report | csv-report | alone | 62 s | 6 | DONE csv-report |
+| 11 | shop-search | shop | one package of a shared project | 27 s | 6 | DONE search |
+| 12 | docs | docs | alone | 44 s | 7 | DONE docs |
 
 </details>
+
+An earlier real run of the same kind is kept as it was in [`bench/swarm/run-1`](bench/swarm/run-1): 12 real Claude Code sessions, 12 of them ended by themselves with their task done, at most 5 at the same moment, 170 s, $1.64.
 
 What was arranged for this run, and how to repeat it: [examples/swarm](examples/swarm/README.md). The record itself is [`bench/swarm/result.json`](bench/swarm/result.json).
 <!-- generated:real-swarm:end -->
@@ -494,7 +494,7 @@ How it is measured, the exact commands, the seed and the raw rows: [bench/METHOD
 
 **Will ten or fifteen agents crash my PC?** They should not, and that is what swarmtamer is for. Agents that think, read and edit files are light. What fills a PC is what they start: several builds, test suites or browsers at the same moment. Those are the commands swarmtamer lets through only while there is memory for them, and if memory gets short all the same, it pauses the newest heavy job instead of letting the machine freeze. Two limits remain. Every agent needs some memory just to be there, and the governor cannot shrink that: `swarmtamer capacity` says how many more fit right now. And in tools other than Claude Code the agent has to put its heavy commands in the queue itself, which the [pasted prompt](#install) tells it to do.
 
-**Does it make my agents wait for each other?** No. Agents think, edit and run light commands side by side, always. Only heavy commands wait, and only while memory is short: [what runs side by side](#what-runs-side-by-side-and-what-takes-turns). In the [real run](#a-real-swarm) on this page memory was never short, and none of the agents' test runs had to wait.
+**Does it make my agents wait for each other?** No. Agents think, edit and run light commands side by side, always. Only heavy commands wait, and only while memory is short: [what runs side by side](#what-runs-side-by-side-and-what-takes-turns). In the [real run](#a-real-swarm) on this page memory was never short; its table says how many of the agents' test runs had to wait at all, and for how long.
 
 **Does it use my GPU?** No. Agents that call a model over the internet do their thinking on someone else's machine; what fills your PC is ordinary memory and CPU from builds, tests, browsers and the agent programs themselves. That is what this watches. It shows local model runners such as Ollama but does not manage them.
 

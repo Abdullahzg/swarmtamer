@@ -313,11 +313,11 @@ func TestRealSwarmText(t *testing.T) {
 	}
 	// When the number at once is exactly what the cage's planning figure gives,
 	// the text says that the limit was the test's caution, with the figures.
-	rec["cage_mb"] = 2200
+	rec["cage_mb"] = 1500
 	data, _ = json.Marshal(rec)
 	os.WriteFile(file, data, 0o644)
 	if cautious := realSwarm(dir); !strings.Contains(cautious, "up to **3 at the same time**; the next one started when one had finished.") ||
-		!strings.Contains(cautious, "The limit of 3 came from the test's caution, not from the governor: the test counts every agent as 400 MB of that cage and keeps 900 MB of it free for heavy commands, while everything in the cage together held at most 2.1 GB.") {
+		!strings.Contains(cautious, "The limit of 3 came from the test's cage, not from the governor: the cage may be no larger than this laptop's available memory less 3.5 GB, and the test counts every agent with the commands it runs as 350 MB of it and keeps 400 MB free. Everything in the cage together held at most 2.1 GB.") {
 		t.Errorf("a limit set by the cage's planning figure:\n%s", cautious)
 	}
 	// Agents that shared a folder one after another are not said to have been
@@ -337,6 +337,24 @@ func TestRealSwarmText(t *testing.T) {
 		t.Errorf("the kept logo is not shown:\n%s", drawn)
 	}
 	os.Remove(filepath.Join(dir, "logo.svg"))
+	// A real run that was kept beside this one is named, with what its own
+	// record holds. A rehearsal kept there is not.
+	if strings.Contains(got, "earlier real run") {
+		t.Errorf("an earlier run is named that was not kept:\n%s", got)
+	}
+	os.MkdirAll(filepath.Join(dir, "run-1"), 0o755)
+	os.MkdirAll(filepath.Join(dir, "run-2"), 0o755)
+	os.WriteFile(filepath.Join(dir, "run-1", "result.json"), []byte(`{"kind":"claude","planned":3,"started":3,"seconds":169.9,
+		"most_agents_at_once":2,"cost_usd":1.638,"sessions":[{"name":"a","exit":0,"ended":true,"answer":"DONE a"},
+		{"name":"b","exit":0,"ended":true,"answer":"DONE b"},{"name":"c","exit":1,"ended":true}]}`), 0o644)
+	os.WriteFile(filepath.Join(dir, "run-2", "result.json"), []byte(`{"kind":"sim","planned":3,"started":3}`), 0o644)
+	if earlier := realSwarm(dir); !strings.Contains(earlier, "An earlier real run of the same kind is kept as it was in [`bench/swarm/run-1`](bench/swarm/run-1): "+
+		"3 real Claude Code sessions, 2 of them ended by themselves with their task done, at most 2 at the same moment, 170 s, $1.64.") ||
+		strings.Contains(earlier, "run-2") {
+		t.Errorf("an earlier real run kept beside this one:\n%s", earlier)
+	}
+	os.RemoveAll(filepath.Join(dir, "run-1"))
+	os.RemoveAll(filepath.Join(dir, "run-2"))
 	for _, not := range []string{"was planned for", "ended early", "did not end by themselves"} {
 		if strings.Contains(got, not) {
 			t.Errorf("a clean run is told as a troubled one (%q):\n%s", not, got)

@@ -120,3 +120,22 @@ func TestPath(t *testing.T) {
 		t.Errorf("got %q", got)
 	}
 }
+
+// ShortWords is Short for a command that is already split into words: the one
+// a classifier picked out of a longer command line.
+func TestShortWords(t *testing.T) {
+	cases := []struct {
+		words []string
+		want  string
+	}{
+		{[]string{"go", "test", "./..."}, "go test"},
+		{[]string{"/usr/bin/npm", "run", "build", "--", "--mode", "production"}, "npm run"},
+		{[]string{"python", "-m", "pytest", "-x"}, "pytest"},
+		{nil, ""},
+	}
+	for _, c := range cases {
+		if got := ShortWords(c.words); got != c.want {
+			t.Errorf("ShortWords(%q) = %q, want %q", c.words, got, c.want)
+		}
+	}
+}

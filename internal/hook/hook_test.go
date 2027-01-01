@@ -259,6 +259,51 @@ func TestHeavyCommandIsQueuedAndReleased(t *testing.T) {
 	run(t, r.Paths, "session-end", bytes.NewReader(fixture(t, "session-end.json")))
 }
 
+// A heavy job is named by the command that makes it heavy, not by whatever
+// stands first in the agent's command line, and never by a line of a file
+// the same command writes. These are commands real Claude Code sessions ran
+// (shortened).
+func TestAHeavyJobIsNamedByTheCommandThatMakesItHeavy(t *testing.T) {
+	r := daemontest.Start(t, slots(8), nil)
+	pre := fixture(t, "pre-bash-heavy.json")
+	cases := []struct{ cmd, name string }{
+		{"cat TASK.md; git ls-files . ; go test ./...", "go test"},
+		{"cat > store/store.go <<'EOF'\n// Package store is a todo store.\npackage store\n\nimport (\n\t\"errors\"\n)\nEOF\ngo test ./store/", "go test"},
+		{"cat > report/report.go.new <<'EOF'\nEOF\nrm report/report.go.new\npython - <<'EOF'\nimport io\np='report/report.go'\nEOF\ngofmt -l report; go test ./...", "go test"},
+		{"cd /c/code/todo-api && cat > new.py <<'EOF'\nimport io\nEOF\npython -I new.py; rm new.py; go test ./api/; gofmt -l api", "go test"},
+	}
+	for i, c := range cases {
+		in := with(t, pre, map[string]any{"command": c.cmd, "session_id": "s" + string(rune('a'+i)), "tool_use_id": "toolu_" + string(rune('a'+i))})
+		if res := run(t, r.Paths, "pre-tool-use", bytes.NewReader(in)); res.code != hook.Allow {
+			t.Fatalf("%q: exit %d", c.cmd, res.code)
+		}
+		s := r.State()
+		if len(s.Jobs) != i+1 {
+			t.Fatalf("%q: %d jobs, want %d: %+v", c.cmd, len(s.Jobs), i+1, s.Jobs)
+		}
+		found := false
+		for _, j := range s.Jobs {
+			if j.Session == "s"+string(rune('a'+i)) {
+				found = true
+				if j.Cmd != c.name || j.Class != "test" {
+					t.Errorf("%q is shown as %q (class %s), want %q", c.cmd, j.Cmd, j.Class, c.name)
+				}
+			}
+		}
+		if !found {
+			t.Errorf("%q: no job for its session: %+v", c.cmd, s.Jobs)
+		}
+	}
+	// A file of prose that talks about a heavy command does not run one.
+	prose := with(t, pre, map[string]any{"command": "cat > README.md <<'EOF'\nRun the tests with:\n\n    go test ./...\nEOF", "session_id": "prose", "tool_use_id": "toolu_prose"})
+	if res := run(t, r.Paths, "pre-tool-use", bytes.NewReader(prose)); res.code != hook.Allow {
+		t.Fatalf("writing a README: exit %d", res.code)
+	}
+	if s := r.State(); len(s.Jobs) != len(cases) {
+		t.Errorf("writing a README that mentions a test command took a slot: %+v", s.Jobs)
+	}
+}
+
 // The PowerShell tool is gated the same way as Bash.
 func TestPowerShellToolIsGated(t *testing.T) {
 	r := daemontest.Start(t, slots(1), nil)

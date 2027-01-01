@@ -1165,6 +1165,11 @@ func (d *Daemon) prune(now time.Time) {
 // snapshot builds the published state. The caller holds the lock.
 func (d *Daemon) snapshot(vo detect.ViewOptions) *state.Snapshot {
 	now := d.last.At
+	// A job's row is shown by the job's own name, the one the queue uses.
+	vo.JobNames = map[int]string{}
+	for _, j := range d.engine.Jobs() {
+		vo.JobNames[j.ID] = j.Req.Cmd
+	}
 	s := collect.Build(d.tracker, d.last, vo)
 	if d.o.BudgetMB > 0 {
 		s.Mem = state.Mem{Total: d.total, Avail: d.avail, Budget: true}

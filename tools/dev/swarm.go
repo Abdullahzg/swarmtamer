@@ -131,14 +131,15 @@ const (
 	swarmMaxRun     = 9 * time.Minute // S6: the rig's limit is ten
 	swarmPilotWait  = 45 * time.Second
 	swarmPilotProof = 2 * time.Minute  // a real first session must have started a Go command by then
-	swarmPilotHold  = 20 * time.Second // the first session alone, to measure it
-	swarmStepEvery  = 12 * time.Second
+	swarmPilotHold  = 15 * time.Second // the first session alone, to measure it
+	swarmStepEvery  = 8 * time.Second
 	swarmLastStart  = 5 * time.Minute // no session is started later than this: it would not finish in time
 	swarmLateStart  = 7 * time.Minute // ...or this, once the sessions that have ended show how short they are
 	swarmFloorMB    = 3500            // never let this machine's available memory go below
-	swarmBuildsMB   = 900             // room kept for the heavy commands that run at once
+	swarmBuildsMB   = 900             // room kept on the machine for the heavy commands that run at once
 	swarmAgentMinMB = 250             // an agent is never counted smaller than this
-	swarmCageMB     = 400             // what one agent is counted as in the cage (it committed about 300 MB at its start in a rehearsal)
+	swarmCageMB     = 350             // what one agent, with the commands it runs, is counted as in the cage: the first real run held 340 MB an agent at its fullest moment
+	swarmCageSpare  = 400             // kept free in the cage on top of that: a cold compile, and the runner itself
 )
 
 // swarmSteps are how many sessions are running after each step (S4).
@@ -604,10 +605,10 @@ func swarmInner(args []string) int {
 	// A rehearsal's agents are small and build nothing (the pretend ones) or
 	// end at once (the real program with a made-up key), so the room they are
 	// counted with is smaller. The floor under the machine's memory is the same.
-	buildsMB, agentMinMB, cageAgentMB := swarmBuildsMB, swarmAgentMinMB, swarmCageMB
+	buildsMB, agentMinMB, cageAgentMB, cageSpareMB := swarmBuildsMB, swarmAgentMinMB, swarmCageMB, swarmCageSpare
 	switch *kind {
 	case "sim":
-		buildsMB, agentMinMB, cageAgentMB = 100, 40, 60
+		buildsMB, agentMinMB, cageAgentMB, cageSpareMB = 100, 40, 60, 150
 	case "nokey":
 		buildsMB = 0
 	}
@@ -668,9 +669,9 @@ func swarmInner(args []string) int {
 		why = fmt.Sprintf("%d MB available, an agent counted as %d MB", m.Avail>>20, each)
 		if *cageMB > 0 {
 			alive := len(sessions) - collect()
-			if plan := (*cageMB-buildsMB-50)/cageAgentMB - alive; plan < fit {
-				fit, why = plan, fmt.Sprintf("%d agents are running in a cage of %d MB, where an agent is counted as %d MB and %d MB are kept for heavy commands",
-					alive, *cageMB, cageAgentMB, buildsMB)
+			if plan := (*cageMB-cageSpareMB)/cageAgentMB - alive; plan < fit {
+				fit, why = plan, fmt.Sprintf("%d agents are running in a cage of %d MB, where an agent with its commands is counted as %d MB and %d MB are kept free",
+					alive, *cageMB, cageAgentMB, cageSpareMB)
 			}
 			now := cageNowMB()
 			if now == 0 {
