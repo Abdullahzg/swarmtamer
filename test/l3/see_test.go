@@ -36,7 +36,9 @@ func TestSeeSimAgents(t *testing.T) {
 			return false
 		}
 		for _, a := range snap.Agents {
-			if a.Mem < want*9/10 || a.Procs < 2 {
+			// A job fills its memory first and burns its core after that: a
+			// look in between would rightly call the agent idle.
+			if a.Mem < want*9/10 || a.Procs < 2 || a.State != state.StateWorking {
 				return false
 			}
 		}
