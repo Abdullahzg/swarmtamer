@@ -1,6 +1,7 @@
 package gpu
 
 import (
+	"errors"
 	"testing"
 	"time"
 )
@@ -23,6 +24,10 @@ func TestReadsThisMachine(t *testing.T) {
 		t0 := time.Now()
 		rd, err = r.Read()
 		took = time.Since(t0)
+		if errors.Is(err, ErrNone) {
+			// A machine that keeps the counters but has no card (a server).
+			t.Skip("no graphics card on this machine")
+		}
 		if err != nil {
 			t.Fatalf("read %d: %v", i+1, err)
 		}

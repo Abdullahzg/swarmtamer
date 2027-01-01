@@ -3,6 +3,7 @@
 package gpu
 
 import (
+	"errors"
 	"testing"
 	"time"
 )
@@ -25,6 +26,9 @@ func TestComputeWorkIsSeenOnThisMachine(t *testing.T) {
 	t0 := time.Now()
 	rd, err := r.Read()
 	took := time.Since(t0)
+	if errors.Is(err, ErrNone) {
+		t.Skip("no graphics card on this machine")
+	}
 	if err != nil {
 		t.Fatal(err)
 	}

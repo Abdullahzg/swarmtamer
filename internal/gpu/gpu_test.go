@@ -586,3 +586,21 @@ func (s *stepReader) Read() (*Reading, error) {
 	return &c, nil
 }
 func (s *stepReader) Close() { s.closed.Add(1) }
+
+// noCards is a machine that can be asked about its cards and has none.
+type noCards struct{}
+
+func (noCards) Read() (*Reading, error) { return nil, ErrNone }
+func (noCards) Close()                  {}
+
+func TestAMachineThatKeepsCountersButHasNoCard(t *testing.T) {
+	s := NewSourceOf(func() (Reader, error) { return noCards{}, nil })
+	for i := 0; i < 3; i++ {
+		if r := s.Look(0, time.Minute, time.Minute); r != nil {
+			t.Fatalf("look %d gave %+v", i+1, r)
+		}
+	}
+	if r := s.Latest(time.Minute); r != nil {
+		t.Errorf("there is a last reading: %+v", r)
+	}
+}
