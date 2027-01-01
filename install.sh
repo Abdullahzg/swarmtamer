@@ -13,6 +13,8 @@
 #   --no-path           do not add the folder to PATH in your shell profile
 #   --no-setup          do not run "swarmtamer setup" afterwards
 #   --yes               let setup apply its changes without asking
+#   --every-chat        also tell every chat that swarmtamer is here, so your
+#                       agent asks before a swarm whether to use it
 set -eu
 
 NAME=swarmtamer
@@ -24,6 +26,7 @@ install_dir="${HOME}/.local/bin"
 no_path=0
 no_setup=0
 yes=0
+every=""
 
 die() {
 	echo "$NAME install: $*" >&2
@@ -39,7 +42,8 @@ while [ $# -gt 0 ]; do
 	--no-path) no_path=1; shift ;;
 	--no-setup) no_setup=1; shift ;;
 	--yes) yes=1; shift ;;
-	-h | --help) sed -n '2,16p' "$0" 2>/dev/null | sed 's/^# \{0,1\}//'; exit 0 ;;
+	--every-chat) every="--every-chat"; shift ;;
+	-h | --help) sed -n '2,18p' "$0" 2>/dev/null | sed 's/^# \{0,1\}//'; exit 0 ;;
 	*) die "unknown option $1" ;;
 	esac
 done
@@ -155,13 +159,13 @@ if [ "$no_setup" -eq 1 ]; then
 	echo "Next: $NAME setup"
 elif [ "$yes" -eq 1 ]; then
 	echo
-	"$install_dir/$NAME" setup --yes || echo "Setup did not finish. Run it again any time: $NAME setup"
+	"$install_dir/$NAME" setup --yes $every || echo "Setup did not finish. Run it again any time: $NAME setup"
 elif [ -t 0 ]; then
 	echo
-	"$install_dir/$NAME" setup || echo "Setup did not finish. Run it again any time: $NAME setup"
+	"$install_dir/$NAME" setup $every || echo "Setup did not finish. Run it again any time: $NAME setup"
 elif (exec </dev/tty) 2>/dev/null; then
 	echo
-	"$install_dir/$NAME" setup </dev/tty || echo "Setup did not finish. Run it again any time: $NAME setup"
+	"$install_dir/$NAME" setup $every </dev/tty || echo "Setup did not finish. Run it again any time: $NAME setup"
 else
 	echo "Next: $NAME setup"
 fi

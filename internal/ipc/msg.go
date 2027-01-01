@@ -146,6 +146,21 @@ type ModeReq struct {
 	Mode string `json:"mode"`
 }
 
+// ChatReq turns the governor off or on for the chat (the agent) the caller
+// runs in. An empty Set only asks.
+type ChatReq struct {
+	Caller
+	Set string `json:"set,omitempty"` // off | on
+}
+
+// ChatResp says which agent the caller runs in and how its chat stands now.
+type ChatResp struct {
+	Found bool   `json:"found"`
+	Agent int    `json:"agent,omitempty"`
+	Name  string `json:"name,omitempty"`
+	Off   bool   `json:"off"`
+}
+
 // OK is the plain acknowledgement.
 type OK struct {
 	OK   bool   `json:"ok"`

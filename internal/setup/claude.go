@@ -22,7 +22,13 @@ type HookOptions struct {
 	// timeouts are set a little above them so the hook always answers first.
 	MaxWaitSecs   int
 	SpawnWaitSecs int
+	// EveryChat adds the hook that tells every chat this program is here, so
+	// the agent asks before a swarm whether to use it (setup --every-chat).
+	EveryChat bool
 }
+
+// EveryChatEvent is the hook event name of that note.
+const EveryChatEvent = "every-chat"
 
 // ShellTools and SubagentTools are the tool names the gate hooks match.
 const (
@@ -59,8 +65,12 @@ func hookGroupsWith(o HookOptions, handler func(event string, more ...kv) ov) []
 		return append(g, kv{"hooks", []any{h}})
 	}
 	async := kv{"async", true}
-	return []hookGroup{
-		{"SessionStart", group("", handler("session-start", async))},
+	groups := []hookGroup{{"SessionStart", group("", handler("session-start", async))}}
+	if o.EveryChat {
+		// Not in the background: what it prints is what the chat is told.
+		groups = append(groups, hookGroup{"SessionStart", group("", handler(EveryChatEvent, kv{"timeout", 10}))})
+	}
+	return append(groups, []hookGroup{
 		{"UserPromptSubmit", group("", handler("user-prompt-submit", async))},
 		{"PreToolUse", group(ShellTools, handler("pre-tool-use",
 			kv{"timeout", o.MaxWaitSecs + 60}, kv{"statusMessage", brand.Name + ": waiting for a free slot"}))},
@@ -72,7 +82,46 @@ func hookGroupsWith(o HookOptions, handler func(event string, more ...kv) ov) []
 		{"SubagentStop", group("", handler("subagent-stop", async))},
 		{"Stop", group("", handler("stop", async))},
 		{"SessionEnd", group("", handler("session-end", async))},
+	}...)
+}
+
+// HasEveryChat reports whether a settings document holds the every-chat hook.
+func HasEveryChat(src []byte) bool {
+	top, err := parseJSON(bytes.TrimPrefix(src, bom))
+	if err != nil || top.kind != 'o' {
+		return false
 	}
+	hooks, _ := top.member("hooks")
+	if hooks == nil || hooks.kind != 'o' {
+		return false
+	}
+	for _, ev := range hooks.elems {
+		if ev.kind != 'a' {
+			continue
+		}
+		for _, g := range ev.elems {
+			hs, _ := g.member("hooks")
+			if hs == nil || hs.kind != 'a' {
+				continue
+			}
+			for _, h := range hs.elems {
+				if !ours(h) {
+					continue
+				}
+				if args, _ := h.member("args"); args != nil && args.kind == 'a' {
+					if len(args.elems) > 1 && args.elems[1].kind == 's' && args.elems[1].str == EveryChatEvent {
+						return true
+					}
+					continue
+				}
+				cmd, _ := h.member("command")
+				if words := cmdline.Split(cmd.str); len(words) > 2 && words[2] == EveryChatEvent {
+					return true
+				}
+			}
+		}
+	}
+	return false
 }
 
 var bom = []byte{0xEF, 0xBB, 0xBF}

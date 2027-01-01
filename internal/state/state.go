@@ -136,6 +136,8 @@ type Agent struct {
 	Started int64   `json:"started"`
 	Parent  int     `json:"parent,omitempty"` // N of the agent this one runs inside
 	Session string  `json:"session,omitempty"`
+	// Off: its user turned the governor off for this chat (`chat off`).
+	Off bool `json:"off,omitempty"`
 
 	Cats      map[string]CatSum `json:"cats"`
 	Items     []Item            `json:"items,omitempty"`

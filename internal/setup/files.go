@@ -308,7 +308,7 @@ func Install(c Change, manifestPath string, now time.Time) (backup string, err e
 		// A file that already held hooks of ours (the record was lost, or the
 		// user edited the file after an earlier setup) is not a clean
 		// original; uninstall will then take our hooks out by hand.
-		rec.Exact = !HasOurs(cur)
+		rec.Exact = !oursIn(c.Real, cur)
 		if rec.Exact {
 			rec.Base = backup
 		}
@@ -369,8 +369,9 @@ type Removal struct {
 	Err     error
 }
 
-// PlanUninstall works out how to take our hooks out of a file. It changes
-// nothing.
+// PlanUninstall works out how to take what is ours out of a file: our hooks
+// out of a Claude Code settings file, our block out of a rules file. It
+// changes nothing.
 func PlanUninstall(path string, m Manifest) Removal {
 	r := Removal{Tool: "Claude Code", Path: path, Real: realPath(path)}
 	rec := m.find(r.Real)
@@ -401,7 +402,7 @@ func PlanUninstall(path string, m Manifest) Removal {
 			return r
 		}
 	}
-	out, changed, err := Remove(cur)
+	out, changed, err := removeFrom(r.Real, cur)
 	if err != nil {
 		r.Err = err
 		return r
@@ -412,6 +413,10 @@ func PlanUninstall(path string, m Manifest) Removal {
 		return r
 	}
 	r.After = out
+	// A rules file that held nothing but our block goes with it.
+	if isRulesPath(r.Real) && len(bytes.TrimSpace(out)) == 0 && rec != nil && !rec.Existed {
+		r.Delete = true
+	}
 	return r
 }
 

@@ -2,8 +2,10 @@
 //
 // The contract is fail-open (safety rule S13): whatever goes wrong, the hook
 // exits 0 and prints nothing, so a broken governor can never break an agent.
-// The one thing it ever writes to stdout is a note after a command that the
-// governor paused or ended, so the agent knows why and does not pile on.
+// It writes to stdout in two cases only: a note after a command that the
+// governor paused or ended, so the agent knows why and does not pile on; and,
+// when the user chose that at setup, the note at the start of a chat that
+// says this program is here (every-chat).
 // The only deliberate "no" is exit 2 with a short reason on stderr: a new
 // subagent while memory is critically low, and, in gate mode B, "busy, try
 // again shortly".
@@ -24,6 +26,7 @@ import (
 	"github.com/Abdullahzg/swarmtamer/internal/config"
 	"github.com/Abdullahzg/swarmtamer/internal/ipc"
 	"github.com/Abdullahzg/swarmtamer/internal/redact"
+	"github.com/Abdullahzg/swarmtamer/internal/setup"
 )
 
 // ModeBWait is how long the hook itself waits in gate mode B before it tells
@@ -88,6 +91,10 @@ func Main(event string, e Env) (code int) {
 	guard := time.AfterFunc(5*time.Second, func() { e.Exit(Allow) })
 	defer guard.Stop()
 
+	if strings.EqualFold(event, setup.EveryChatEvent) {
+		everyChat(e)
+		return Allow
+	}
 	in, ok := readInput(e.Stdin)
 	if !ok {
 		return Allow
@@ -117,6 +124,20 @@ func Main(event string, e Env) (code int) {
 		turn(in, e, "turn-end")
 	}
 	return Allow
+}
+
+// everyChat prints the note a chat is given when it starts (setup
+// --every-chat): the agent tool adds it to what the agent reads. It is the
+// same text every time and needs no governor, so it cannot wait on anything.
+// What the session sent is not read.
+func everyChat(e Env) {
+	if e.Stdout == nil {
+		return
+	}
+	out, err := json.Marshal(map[string]any{"hookSpecificOutput": map[string]string{"hookEventName": "SessionStart", "additionalContext": setup.EveryChat()}})
+	if err == nil {
+		e.Stdout.Write(append(out, '\n'))
+	}
 }
 
 // turn tells a running governor that a turn of the session began (the user

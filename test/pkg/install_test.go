@@ -256,6 +256,117 @@ func TestInstallPs1FromALocalFolder(t *testing.T) {
 	}
 }
 
+// without returns the environment with one variable taken out.
+func without(env []string, key string) []string {
+	var out []string
+	for _, kv := range env {
+		if k, _, _ := strings.Cut(kv, "="); !strings.EqualFold(k, key) {
+			out = append(out, kv)
+		}
+	}
+	return out
+}
+
+// With nothing said about where it goes, the program and its own files are
+// in one folder in the home directory and not under AppData: Windows gives a
+// packaged app (one from the Microsoft Store) a private copy of an AppData
+// folder that it creates, and an agent inside such an app may be what runs
+// the installer. -EveryChat reaches setup: Claude Code gets the call that
+// tells each chat, and a tool whose folder is there gets the note in its
+// rules file. All of it comes out again.
+func TestInstallPs1GoesToTheHomeFolderAndCanPutItInEveryChat(t *testing.T) {
+	if !windows {
+		t.Skip("install.ps1 is the Windows installer; install.sh is tested on this system")
+	}
+	rel := dist(t)
+	s := newScratch(t)
+	// As on a real PC: nothing names the program's own folder.
+	s.env = without(s.env, brand.Env("HOME"))
+	before := userPath(t)
+	codex := filepath.Join(s.home, ".codex")
+	if err := os.MkdirAll(codex, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	own := filepath.Join(s.home, ".swarmtamer")
+	inst := filepath.Join(own, "bin")
+	exe := filepath.Join(inst, "swarmtamer.exe")
+	t.Cleanup(func() { s.run(nil, exe, "down") })
+
+	out, code := ps(s, "-File", "install.ps1", "-FromDir", rel, "-PathScope", "Process", "-Yes", "-EveryChat")
+	if code != 0 {
+		t.Fatalf("install.ps1 exit %d:\n%s", code, out)
+	}
+	for _, want := range []string{"Installed swarmtamer " + brand.Version + " in " + inst, "Added " + inst + " to your PATH",
+		"Wrote " + s.settings, "In every chat"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("the installer does not say %q:\n%s", want, out)
+		}
+	}
+	if !exists(exe) || !exists(filepath.Join(inst, "swt.exe")) {
+		t.Fatalf("the program or its short name is not in %s:\n%s", inst, out)
+	}
+	if !exists(filepath.Join(own, "config.toml")) {
+		t.Errorf("the program's own settings are not in %s", own)
+	}
+	for _, p := range []string{filepath.Join(s.home, "AppData", "Roaming", "swarmtamer"), filepath.Join(s.home, "AppData", "Local", "swarmtamer"),
+		filepath.Join(s.home, "AppData", "Local", "Programs", "swarmtamer")} {
+		if exists(p) {
+			t.Errorf("a fresh install must put nothing under AppData, but %s is there", p)
+		}
+	}
+	if !setup.HasEveryChat([]byte(read(t, s.settings))) {
+		t.Errorf("-EveryChat did not reach setup: the call that tells each chat is not in the settings:\n%s", read(t, s.settings))
+	}
+	rules := filepath.Join(codex, "AGENTS.md")
+	if !exists(rules) || !setup.HasRules([]byte(read(t, rules))) {
+		t.Errorf("the note is not in the rules file of the tool whose folder is there (%s)", rules)
+	}
+
+	if out, code := s.run(nil, exe, "uninstall", "--yes", "--purge"); code != 0 {
+		t.Errorf("uninstall exit %d:\n%s", code, out)
+	}
+	if got := read(t, s.settings); got != theirSettings {
+		t.Errorf("after uninstall the settings are not the original:\n%s", got)
+	}
+	if exists(rules) {
+		t.Errorf("uninstall left the rules file that setup created: %s", rules)
+	}
+	if exists(filepath.Join(own, "config.toml")) {
+		t.Errorf("uninstall --purge left the program's own settings behind")
+	}
+	if !exists(exe) {
+		t.Errorf("uninstall --purge must leave the program itself where it is (it is running)")
+	}
+	if after := userPath(t); after != before {
+		t.Fatalf("THE REAL USER PATH CHANGED during the test.\nbefore: %s\nafter:  %s", before, after)
+	}
+}
+
+// An install from before 0.1.2 is in AppData\Local\Programs. The hooks in the
+// person's settings point at that copy, so a newer installer updates it where
+// it is and does not start a second one.
+func TestInstallPs1UpdatesAnOlderInstallWhereItIs(t *testing.T) {
+	if !windows {
+		t.Skip("install.ps1 is the Windows installer; install.sh is tested on this system")
+	}
+	rel := dist(t)
+	s := newScratch(t)
+	older := filepath.Join(s.home, "AppData", "Local", "Programs", "swarmtamer")
+	if out, code := ps(s, "-File", "install.ps1", "-FromDir", rel, "-InstallDir", older, "-NoPath", "-NoSetup"); code != 0 {
+		t.Fatalf("placing the older install: exit %d:\n%s", code, out)
+	}
+	out, code := ps(s, "-File", "install.ps1", "-FromDir", rel, "-NoPath", "-NoSetup")
+	if code != 0 || !strings.Contains(out, "Installed swarmtamer "+brand.Version+" in "+older) {
+		t.Fatalf("the older install was not updated where it is: exit %d:\n%s", code, out)
+	}
+	if exists(filepath.Join(s.home, ".swarmtamer")) {
+		t.Errorf("a second copy was started in the home folder beside the older install")
+	}
+	if es, _ := os.ReadDir(older); len(es) != 2 {
+		t.Errorf("the older folder should hold the program and its short name, has %d files", len(es))
+	}
+}
+
 // Windows PowerShell that is started by a program which itself runs under
 // PowerShell 7 inherits PowerShell 7's module folders. Their copy of the
 // Utility module hides Windows PowerShell's own, and with it Get-FileHash,
@@ -475,6 +586,41 @@ func TestInstallShFromALocalFolder(t *testing.T) {
 		if got := read(t, s.settings); got != theirSettings {
 			t.Errorf("after uninstall the settings are not the original:\n%s", got)
 		}
+	}
+}
+
+// --every-chat reaches setup, here on the system the program runs on.
+func TestInstallShCanPutItInEveryChat(t *testing.T) {
+	sh, native := shell(t)
+	if !native {
+		t.Skip("the installed Linux program cannot run here; install.ps1 is tested with -EveryChat on this system")
+	}
+	rel := dist(t)
+	s := newScratch(t)
+	gemini := filepath.Join(s.home, ".gemini")
+	if err := os.MkdirAll(gemini, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	out, code := s.run(nil, sh, "install.sh", "--from-dir", rel, "--install-dir", s.inst, "--no-path", "--yes", "--every-chat")
+	if code != 0 || !strings.Contains(out, "In every chat") {
+		t.Fatalf("install.sh --every-chat exit %d:\n%s", code, out)
+	}
+	if !setup.HasEveryChat([]byte(read(t, s.settings))) {
+		t.Errorf("--every-chat did not reach setup:\n%s", read(t, s.settings))
+	}
+	rules := filepath.Join(gemini, "GEMINI.md")
+	if !exists(rules) || !setup.HasRules([]byte(read(t, rules))) {
+		t.Errorf("the note is not in %s", rules)
+	}
+	prog := filepath.Join(s.inst, "swarmtamer")
+	if out, code := s.run(nil, prog, "uninstall", "--yes", "--purge"); code != 0 {
+		t.Errorf("uninstall exit %d:\n%s", code, out)
+	}
+	if got := read(t, s.settings); got != theirSettings {
+		t.Errorf("after uninstall the settings are not the original:\n%s", got)
+	}
+	if exists(rules) {
+		t.Errorf("uninstall left the rules file that setup created: %s", rules)
 	}
 }
 

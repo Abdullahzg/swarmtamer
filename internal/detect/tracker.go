@@ -59,8 +59,11 @@ type Agent struct {
 	DiedAt    time.Time
 	Cwd       string
 	Session   string
-	Parent    *Agent
-	Members   map[sample.ProcID]*Member
+	// Off says its user turned the governor off for this agent's chat
+	// (`chat off`): it is still shown, and nothing of it is governed.
+	Off     bool
+	Parent  *Agent
+	Members map[sample.ProcID]*Member
 
 	rootPath   string
 	installDir string
@@ -69,7 +72,7 @@ type Agent struct {
 }
 
 // Governable reports whether the governor may ever act on this agent's work.
-func (a *Agent) Governable() bool { return a.Kind != KindObserve }
+func (a *Agent) Governable() bool { return a.Kind != KindObserve && !a.Off }
 
 // Tracker keeps agent trees across sampler passes.
 type Tracker struct {

@@ -114,6 +114,8 @@ func TestAgentPromptCarriesTheProgramsOwnRules(t *testing.T) {
 		"curl -fsSL https://raw.githubusercontent.com/Abdullahzg/swarmtamer/main/install.sh | sh",
 		"Show me the command first.",
 		"`swarmtamer setup --dry-run` and show me what it would change. Only when I say yes",
+		"Ask me whether I want swarmtamer in every chat",
+		"If I say yes, run `swarmtamer setup --yes --every-chat`.",
 		"swarmtamer run -- <command>",
 		"swarmtamer capacity --json",
 	} {

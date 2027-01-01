@@ -94,11 +94,13 @@ Its page: https://github.com/Abdullahzg/swarmtamer
    If the command is still not found afterwards, use the full path the installer printed.
 2. Run `swarmtamer setup --dry-run` and show me what it would change. Only when I say yes, run
    `swarmtamer setup --yes`.
-3. Put the section below into the rules file you read at the start of every session (AGENTS.md,
+3. Ask me whether I want swarmtamer in every chat: you would then ask me "Use swarmtamer for this?"
+   before you start a swarm. If I say yes, run `swarmtamer setup --yes --every-chat`.
+4. Put the section below into the rules file you read at the start of every session (AGENTS.md,
    CLAUDE.md, GEMINI.md, or the one your tool uses). Create the file if there is none. If the
    section is already there, leave it as it is.
-4. Keep to that section yourself, starting now.
-5. Run `swarmtamer status` and tell me in one line what it says.
+5. Keep to that section yourself, starting now.
+6. Run `swarmtamer status` and tell me in one line what it says.
 
 ## Heavy commands on this machine (swarmtamer)
 
@@ -110,7 +112,7 @@ Several AI agents share this computer. `swarmtamer` keeps it responsive by letti
 ```
 <!-- generated:agent-prompt:end -->
 
-In Claude Code, step 2 connects the hooks, and heavy commands queue by themselves from the next session on. In every other tool, the rules section is what makes the agent put its heavy commands in the queue. Either way the governor sees the agent and protects the machine from it.
+In Claude Code, step 2 connects the hooks, and heavy commands queue by themselves from the next session on. In every other tool, the rules section is what makes the agent put its heavy commands in the queue. Either way the governor sees the agent and protects the machine from it. Step 3 is the choice described under [In every chat](#in-every-chat).
 
 **By hand.** Windows (PowerShell):
 
@@ -130,9 +132,11 @@ With Go:
 go install github.com/Abdullahzg/swarmtamer/cmd/swarmtamer@latest
 ```
 
-The installer downloads the release for your machine, checks it against the published SHA-256 checksum, puts it in a folder of yours (no administrator rights) and runs `swarmtamer setup`. Setup lists the agent tools it found, shows every change it wants to make, asks before making one, and keeps a backup. `swarmtamer uninstall` puts every file back exactly as it was.
+The installer downloads the release for your machine, checks it against the published SHA-256 checksum, puts it in a folder of yours (no administrator rights) and runs `swarmtamer setup`. Setup lists the agent tools it found, shows every change it wants to make, asks before making one, and keeps a backup. Its last question is whether you want swarmtamer [in every chat](#in-every-chat). `swarmtamer uninstall` puts every file back exactly as it was.
 
-**Updating.** Run the same install command again. It puts the new program in place of the old one, and a governor of the older version that is still running hands over to the new one by itself. Then run `swarmtamer setup` once more, so that Claude Code also gets the calls a newer version added.
+On Windows everything goes into one folder in your home directory, `%USERPROFILE%\.swarmtamer`: the program in `bin`, its settings and its history beside it. It is not put under `AppData` on purpose. Windows gives an app from the Microsoft Store (the Claude desktop app is one) a private copy of an `AppData` folder that the app creates, so an agent inside such an app and your terminal would each have had their own swarmtamer.
+
+**Updating.** Run the same install command again. It puts the new program in place of the old one, and a governor of the older version that is still running hands over to the new one by itself. Then run `swarmtamer setup` once more, so that Claude Code also gets the calls a newer version added. On Windows, an install from before 0.1.2 stays in the folder it is in, and that `setup` moves its settings and history from `AppData` to the home directory.
 
 Claude Code users can also add it as a plugin: `/plugin install swarmtamer --marketplace Abdullahzg/swarmtamer` (the plugin needs the program on your PATH, and on Windows it needs Git for Windows; `swarmtamer setup` needs neither).
 
@@ -211,6 +215,21 @@ swarmtamer adopt mytool --name mytool
 
 An agent does the wrapping by itself once it has the rule. The [prompt under Install](#install) puts the rule into the agent's own rules file; the same rule as a skill file is [skills/swarm-safely/SKILL.md](skills/swarm-safely/SKILL.md).
 
+### In every chat
+
+Out of the box swarmtamer works without a word. If you would rather be asked each time, turn this on (setup also offers it as its last question):
+
+```sh
+swarmtamer setup --every-chat
+```
+
+From then on every new chat is told that swarmtamer is here. When you ask for a swarm, for several agents at once or for work in parallel, your agent first asks you: "Use swarmtamer for this?"
+
+- **Yes.** The agent asks `swarmtamer capacity` how many agents fit right now and starts at most that many at a time. Heavy commands take turns as always.
+- **No.** The agent runs `swarmtamer chat off`, and that one chat is left alone for real: nothing it runs is queued, slowed or paused, and its subagents are never held back. Every other chat is governed as before. `top` marks the chat `(off)`, and `swarmtamer chat on` turns it back on. It stays off until that agent is closed.
+
+Where the note comes from: in Claude Code, from one more call at the start of a session. For Codex CLI, Gemini CLI (Antigravity reads the same file), Copilot CLI, Qwen Code, OpenCode, Amp, Kiro and Pi, setup puts a short marked block at the end of the rules file the tool reads in every session, and only where that tool's own folder already exists. Like everything setup does, each change is shown first, backed up, and undone by `swarmtamer uninstall`. To take only the note out again: `swarmtamer setup --no-every-chat`.
+
 ### Before you start a swarm
 
 ```sh
@@ -241,7 +260,7 @@ Everything works with no settings file. `setup` writes one with every line expla
 
 | System | Where it is |
 |---|---|
-| Windows | `%APPDATA%\swarmtamer\config.toml` |
+| Windows | `%USERPROFILE%\.swarmtamer\config.toml` (an install from before 0.1.2: `%APPDATA%\swarmtamer\config.toml`, until `swarmtamer setup` has moved it) |
 | Linux | `~/.config/swarmtamer/config.toml` |
 | macOS | `~/Library/Application Support/swarmtamer/config.toml` |
 
@@ -266,6 +285,7 @@ One thing is set in the environment and not in the file: `SWARMTAMER_BANNER=0` l
 ### Turning it off
 
 ```sh
+swarmtamer chat off       # leave alone the one chat this is run in (chat on: back again)
 swarmtamer mode observe   # keep watching, stop acting
 swarmtamer down           # stop the governor
 swarmtamer thaw --all     # resume anything that was paused
@@ -293,6 +313,7 @@ You start your agents the way you always do. swarmtamer never sits between you a
 | When Claude Code | swarmtamer |
 |---|---|
 | starts or ends a session | starts the governor if it is not running, and learns which session belongs to which agent |
+| starts a session, and only if you chose [in every chat](#in-every-chat) | tells the chat that swarmtamer is here, so that the agent asks before a swarm whether to use it. The same words every time; nothing is read |
 | gets a prompt, and when it has finished its answer | shows the agent as `working` in between, also while it only waits for the model. It reads the session's id and its folder; the prompt and the answer are not read, kept or sent anywhere |
 | is about to run a shell command | lets a light command straight through. A heavy one asks the governor, and waits in line if memory is short |
 | is about to start a subagent | checks memory first, and refuses only while memory is critically low |
@@ -550,7 +571,9 @@ Reading the list of every process is nearly all of the cost, so the governor doe
 
 **How do I show it on a stream?** `swarmtamer overlay` writes one web page to disk and prints where it is. Add it to your streaming program as a browser source (in OBS: Browser source, tick "Local file"). The background is transparent and the page refreshes itself once a second. It is a file on your disk, not a server: nothing listens on a port and nothing is sent anywhere. It shows each agent's folder name and what it is running, never a full path; `?where=0` and `?now=0` after the address hide those too. Checked in two Chromium-based browsers, opened straight from disk; not yet tried inside OBS itself.
 
-**How do I turn it off?** For one shell: set `SWARMTAMER_DISABLE=1`. To only watch and never act: `swarmtamer mode observe`. To stop the governor: `swarmtamer down`. To remove it: `swarmtamer uninstall`.
+**Can I decide for each swarm whether to use it?** Yes: [in every chat](#in-every-chat). Your agent then asks before it swarms, and a no turns swarmtamer off for that one chat.
+
+**How do I turn it off?** For one chat: `swarmtamer chat off`, run by the agent in that chat. For one shell: set `SWARMTAMER_DISABLE=1`. To only watch and never act: `swarmtamer mode observe`. To stop the governor: `swarmtamer down`. To remove it: `swarmtamer uninstall`.
 
 **What if it pauses something and then dies?** The next `swarmtamer` command of any kind, including the check before an agent's next command, resumes it. `swarmtamer thaw --all` does it by hand.
 
@@ -572,10 +595,11 @@ One measurement on one machine (windows, 2026-12-29; 15.3 GB of memory, 7.4 GB o
 | `adopt <pid or name>` | track a running program as an agent (`--name`) |
 | `status`, `log` | one-line summary; what the governor did recently |
 | `mode` | `balanced`, `background` (stay out of my way) or `observe` (watch only) |
+| `chat off`, `chat on` | turn the governor off, and on again, for the one chat the command is run in |
 | `overlay` | a local web page of the swarm for stream overlays; `--off` removes it |
 | `reap` | list processes that outlived their agent, ask, then end them; `--yes` skips the question (for scripts and agents) |
 | `thaw --all` | resume everything that was paused |
-| `setup`, `uninstall` | connect to your agent tools, and undo it exactly |
+| `setup`, `uninstall` | connect to your agent tools, and undo it exactly (`setup --every-chat`: also have your agent ask before it swarms) |
 | `up`, `down` | start and stop the governor (it also starts by itself when needed) |
 | `demo` | the pretend swarm |
 
@@ -588,6 +612,7 @@ One measurement on one machine (windows, 2026-12-29; 15.3 GB of memory, 7.4 GB o
 - Tested on Windows 11 and on Linux (one distribution, Ubuntu under WSL2, with systemd). Real Claude Code sessions were tried on Windows only.
 - **macOS does not work yet.** Nobody has used it on a Mac. Its only run so far is the test job on GitHub's macOS machine: most unit tests pass there, and more than half of the real-process tests fail (pausing, lower priority, the queue, catching heavy commands that never asked). The macOS build is in the release for whoever wants to fix it, not to rely on. The same test job runs the Windows and Linux tests on every change, and those must pass.
 - Only Claude Code is wired in automatically (through its hooks). In other tools a heavy command goes through the queue only when the agent wraps it, which the pasted prompt asks it to do. An agent can forget a rule; then the pause under memory pressure is what protects the machine, not the queue. Adapters for other tools' own hook systems are not written, and the pasted prompt has not yet been tried inside agents other than Claude Code.
+- [In every chat](#in-every-chat) tells the agent to ask; whether it asks is up to the agent, and an agent can forget a note in a long chat. Checked with the real Claude Code program: it runs the call at the start of a session and puts the note into the chat. For the other tools the block is written where each tool's own documentation says its user-level instructions are read, and it has not yet been tried inside those tools. Cursor, Windsurf, Aider, Goose, Zed and Droid get no block: add the note to their rules by hand.
 - `adopt` is forgotten when the governor restarts; give it again, or use `launch`, which re-registers by itself.
 - Commands started by Claude Code's PowerShell tool cannot be recognised from the process table, so they are matched to their place in the queue by timing.
 - From Windows, everything inside WSL shows as one virtual machine. Run swarmtamer inside WSL to see the agents there.

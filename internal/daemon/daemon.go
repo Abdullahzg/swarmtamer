@@ -49,6 +49,13 @@ type Options struct {
 	// Heartbeat, when set, is a file a test keeps fresh. The daemon exits when
 	// it goes stale, so a governor under test can never be left behind.
 	Heartbeat string
+	// Moved, when set, reports that this program's own files are now kept in
+	// another folder than Paths (on Windows `setup` moves them out of AppData
+	// once; see config.Legacy). A governor that stayed behind in the old
+	// folder would be a second governor beside the one every new command
+	// talks to, so it stops, and the next command starts one in the right
+	// place.
+	Moved func() bool
 	// Backend replaces the operating system for every action on a process.
 	// Tests with an invented process table use actuate.Fake.
 	Backend actuate.Backend
@@ -74,6 +81,9 @@ func (d *Daemon) threads() int {
 
 // heartbeatStale is how old the test heartbeat may get (safety rule S7).
 const heartbeatStale = 15 * time.Second
+
+// movedEvery is how often the governor looks whether its files have moved.
+const movedEvery = 2 * time.Second
 
 // ErrAlreadyRunning means another daemon holds the lock.
 var ErrAlreadyRunning = errors.New("the governor is already running")
@@ -219,16 +229,20 @@ type Daemon struct {
 	level    govern.Level
 	tickets  map[int]*ticket
 	sessions map[string]*session
-	events   []ipc.Event
-	started  time.Time
-	lastBusy time.Time
-	tickMs   float64
-	hz       int
-	selfCPU  time.Duration
-	selfAt   time.Time
-	selfPct  float64
-	selfRSS  uint64
-	fastTill time.Time
+	// off are the chats the governor was turned off for, by their agent's
+	// root process; offMissed is since when one of them has not been seen.
+	off       map[sample.ProcID]bool
+	offMissed map[sample.ProcID]time.Time
+	events    []ipc.Event
+	started   time.Time
+	lastBusy  time.Time
+	tickMs    float64
+	hz        int
+	selfCPU   time.Duration
+	selfAt    time.Time
+	selfPct   float64
+	selfRSS   uint64
+	fastTill  time.Time
 	// lastWalk is when the whole process table was last read; walks and
 	// glances count the two kinds of look (see glance).
 	lastWalk time.Time
@@ -369,6 +383,7 @@ func (d *Daemon) init() error {
 	for _, p := range o.Problems {
 		d.logf("%s", p)
 	}
+	d.loadOff()
 	if path := o.Paths.File("estimates.json"); true {
 		if b, err := os.ReadFile(path); err == nil {
 			if loaded, err := govern.LoadEstimates(b); err == nil {
@@ -525,6 +540,7 @@ func (d *Daemon) loop() string {
 	timer := time.NewTimer(fastTick)
 	defer timer.Stop()
 	lastSample := time.Now()
+	lastMoved := lastSample
 	for {
 		asked := false
 		select {
@@ -542,6 +558,12 @@ func (d *Daemon) loop() string {
 		if d.o.Heartbeat != "" {
 			if st, err := os.Stat(d.o.Heartbeat); err != nil || start.Sub(st.ModTime()) > heartbeatStale {
 				return "the test that started this governor is gone"
+			}
+		}
+		if d.o.Moved != nil && start.Sub(lastMoved) >= movedEvery {
+			lastMoved = start
+			if d.o.Moved() {
+				return "its files are in another folder now; the next command starts a governor there"
 			}
 		}
 		// Whoever asked for a look gets a full one. Otherwise, when there is
@@ -720,6 +742,7 @@ func (d *Daemon) tick(snap *sample.Snapshot) {
 	d.lastWalk = now
 	d.walks++
 	d.tracker.Update(snap)
+	d.applyOff(now)
 	d.sampler.Track(d.tracker.TrackedIDs())
 
 	sig := collect.SignalsOf(snap.Mem)

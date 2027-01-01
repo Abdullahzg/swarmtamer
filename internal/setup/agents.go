@@ -101,6 +101,24 @@ func HookExe(path string) string {
 	return filepath.ToSlash(path)
 }
 
+// EveryChat is what an agent is told at the start of every chat when its user
+// chose that at setup (`setup --every-chat`): that this program is here, and
+// to ask before a swarm whether to use it. Claude Code gets it from a hook;
+// other tools read it from their rules file (see RulesBlock).
+func EveryChat() string {
+	n := brand.Name
+	return strings.Join([]string{
+		"`" + n + "` is installed on this computer. It lets several AI agents work at the same time without filling up the memory: heavy commands (builds, tests, installs, browsers) take turns, and it says how many agents fit right now.",
+		"",
+		"When the user asks for a swarm, for several agents or subagents at once, or for work to be done in parallel, ask them one short question before you start: \"Use " + n + " for this?\"",
+		"",
+		"- If they say yes: run `" + n + " capacity` and start at most that many agents at once. Run it again before each further wave. Heavy commands wait their turn without you doing anything.",
+		"- If they say no: run `" + n + " chat off`, then do the work in parallel as they asked. It leaves this chat alone from then on (`" + n + " chat on` turns it back on).",
+		"",
+		"Ask once in a chat, and only when they want parallel work. Do not ask again after they have answered, and do not bring it up for ordinary work.",
+	}, "\n")
+}
+
 // Rules is the text for AGENTS.md, CLAUDE.md, GEMINI.md or any other rules
 // file an agent tool reads. It asks; the governor is what enforces.
 func Rules() string {

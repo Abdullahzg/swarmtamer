@@ -290,14 +290,8 @@ func Locate() Paths {
 	home, _ := os.UserHomeDir()
 	switch runtime.GOOS {
 	case "windows":
-		app, local := os.Getenv("APPDATA"), os.Getenv("LOCALAPPDATA")
-		if app == "" {
-			app = filepath.Join(home, "AppData", "Roaming")
-		}
-		if local == "" {
-			local = filepath.Join(home, "AppData", "Local")
-		}
-		return Paths{Config: filepath.Join(app, brand.Name, "config.toml"), State: filepath.Join(local, brand.Name)}
+		now, old := windowsPaths(home, os.Getenv("APPDATA"), os.Getenv("LOCALAPPDATA"))
+		return pickWindows(now, old, inUse, exists)
 	case "darwin":
 		d := filepath.Join(home, "Library", "Application Support", brand.Name)
 		return Paths{Config: filepath.Join(d, "config.toml"), State: d}
@@ -310,6 +304,79 @@ func Locate() Paths {
 		st = filepath.Join(home, ".local", "state")
 	}
 	return Paths{Config: filepath.Join(cfg, brand.Name, "config.toml"), State: filepath.Join(st, brand.Name)}
+}
+
+// windowsPaths are the folders on Windows: the one in use since 0.1.2 and the
+// two that versions before it used.
+//
+// Everything is in one folder in the user's home directory and not under
+// AppData. Windows gives a packaged app (one installed from the Microsoft
+// Store or as an MSIX package; the Claude desktop app is one) a private copy
+// of any AppData folder that the app is the first to create, and shows that
+// copy to the programs the app starts and to nothing else. A governor started
+// by an agent inside such an app and a command typed into a terminal would
+// then each have their own settings, their own queue and their own governor.
+// The home directory is the same folder for every program.
+func windowsPaths(home, app, local string) (now, old Paths) {
+	if app == "" {
+		app = filepath.Join(home, "AppData", "Roaming")
+	}
+	if local == "" {
+		local = filepath.Join(home, "AppData", "Local")
+	}
+	dir := filepath.Join(home, "."+brand.Name)
+	now = Paths{Config: filepath.Join(dir, "config.toml"), State: dir}
+	old = Paths{Config: filepath.Join(app, brand.Name, "config.toml"), State: filepath.Join(local, brand.Name)}
+	return now, old
+}
+
+// pickWindows keeps an install from before 0.1.2 working where it is until
+// `setup` has moved its files (see Legacy): the old folders are used as long
+// as something of theirs is there and the new folder holds nothing yet.
+func pickWindows(now, old Paths, inUse, exists func(string) bool) Paths {
+	if !inUse(now.State) && (exists(old.State) || exists(old.Config)) {
+		return old
+	}
+	return now
+}
+
+// ProgramDir is the folder inside the state folder where the installer puts
+// the program on Windows.
+const ProgramDir = "bin"
+
+// inUse reports whether a folder holds anything besides the program. The
+// installer puts the program there before setup has run, and that alone must
+// not hide the settings and history of an older install.
+func inUse(dir string) bool {
+	es, err := os.ReadDir(dir)
+	if err != nil {
+		return false
+	}
+	for _, e := range es {
+		if !(e.IsDir() && strings.EqualFold(e.Name(), ProgramDir)) {
+			return true
+		}
+	}
+	return false
+}
+
+func exists(path string) bool {
+	_, err := os.Stat(path)
+	return err == nil
+}
+
+// Legacy reports whether the folders in use are the ones from before 0.1.2
+// (Windows only), and where their files belong now.
+func Legacy() (old, now Paths, ok bool) {
+	if runtime.GOOS != "windows" || os.Getenv(brand.Env("HOME")) != "" {
+		return Paths{}, Paths{}, false
+	}
+	home, _ := os.UserHomeDir()
+	now, old = windowsPaths(home, os.Getenv("APPDATA"), os.Getenv("LOCALAPPDATA"))
+	if pickWindows(now, old, inUse, exists) != old {
+		return Paths{}, Paths{}, false
+	}
+	return old, now, true
 }
 
 // EnsureState creates the state directory, readable by this user only.

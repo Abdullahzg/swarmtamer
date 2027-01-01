@@ -16,6 +16,7 @@ import (
 	"github.com/Abdullahzg/swarmtamer/internal/daemon/daemontest"
 	"github.com/Abdullahzg/swarmtamer/internal/hook"
 	"github.com/Abdullahzg/swarmtamer/internal/ipc"
+	"github.com/Abdullahzg/swarmtamer/internal/setup"
 	"github.com/Abdullahzg/swarmtamer/internal/state"
 )
 
@@ -606,5 +607,51 @@ func TestTurnHooksWithoutAGovernor(t *testing.T) {
 		if started {
 			t.Errorf("%s tried to start a governor: a prompt is nothing to govern", event)
 		}
+	}
+}
+
+// The every-chat hook (setup --every-chat) is what tells a chat that this
+// program is here: the agent tool adds what it prints to what the agent
+// reads. It needs no governor and no input, and says nothing when the kill
+// switch is on.
+func TestEveryChatTellsTheChatAndNeedsNothing(t *testing.T) {
+	paths := noDaemon(t)
+	for name, stdin := range map[string]io.Reader{
+		"what Claude Code sends": strings.NewReader(`{"session_id":"s","hook_event_name":"SessionStart","source":"startup"}`),
+		"nothing at all":         nil,
+		"rubbish":                strings.NewReader("{{{"),
+	} {
+		res := run(t, paths, "every-chat", stdin)
+		if res.code != hook.Allow || res.stderr != "" {
+			t.Errorf("%s: exit %d, stderr %q", name, res.code, res.stderr)
+		}
+		var doc struct {
+			Out struct {
+				Event   string `json:"hookEventName"`
+				Context string `json:"additionalContext"`
+			} `json:"hookSpecificOutput"`
+		}
+		if err := json.Unmarshal([]byte(res.stdout), &doc); err != nil {
+			t.Fatalf("%s: what it printed is not JSON: %v\n%s", name, err, res.stdout)
+		}
+		if doc.Out.Event != "SessionStart" || doc.Out.Context != setup.EveryChat() {
+			t.Errorf("%s: printed %+v", name, doc.Out)
+		}
+		if res.took > time.Second {
+			t.Errorf("%s: took %s", name, res.took)
+		}
+	}
+	for _, want := range []string{"Use " + brand.Name + " for this?", brand.Name + " capacity", brand.Name + " chat off", brand.Name + " chat on"} {
+		if !strings.Contains(setup.EveryChat(), want) {
+			t.Errorf("the note does not say %q:\n%s", want, setup.EveryChat())
+		}
+	}
+	if _, err := os.Stat(paths.File(ipc.EndpointFile)); err == nil {
+		t.Error("the note started a governor")
+	}
+
+	t.Setenv(brand.Env("DISABLE"), "1")
+	if res := run(t, paths, "every-chat", strings.NewReader("{}")); res.code != hook.Allow || res.stdout != "" {
+		t.Errorf("with the kill switch on: exit %d, printed %q", res.code, res.stdout)
 	}
 }

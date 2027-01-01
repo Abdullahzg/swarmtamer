@@ -156,8 +156,11 @@ func FleetTable(s *state.Snapshot, o Options) string {
 	}
 	for _, a := range rows {
 		st := a.State
-		if a.Kind == "observe" {
+		switch {
+		case a.Kind == "observe":
 			st = "observe-only"
+		case a.Off:
+			st += " (off)" // `chat off`: shown, not governed
 		}
 		line := fmt.Sprintf(" %-2d %-*s %-*s ", a.N, wName, displayName(a), wWhere, clip(a.Where, wWhere))
 		nums := fmt.Sprintf(" %5d   %-9s %4.0f%%  ", a.Procs, GB(a.Mem), Share(a.CPU, s))

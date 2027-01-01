@@ -66,7 +66,8 @@ func cmdDaemon(e *Env, args []string) int {
 		cfg.IdleExitSecs = n
 	}
 	err := daemon.Run(daemon.Options{Paths: paths, Cfg: cfg, Problems: problems, BudgetMB: *budget,
-		ScopeRoot: uint32(*scope), Stay: *stay, Log: e.Stderr, Heartbeat: os.Getenv(brand.Env("HEARTBEAT"))})
+		ScopeRoot: uint32(*scope), Stay: *stay, Log: e.Stderr, Heartbeat: os.Getenv(brand.Env("HEARTBEAT")),
+		Moved: func() bool { return config.Locate().State != paths.State }})
 	if errors.Is(err, daemon.ErrAlreadyRunning) {
 		return 0 // someone else won the race to start; that is fine
 	}

@@ -80,6 +80,7 @@ func (d *Daemon) routes(s *ipc.Server) {
 	s.Handle("/v1/reap", d.handleReap)
 	s.Handle("/v1/mode", d.handleMode)
 	s.Handle("/v1/adopt", d.handleAdopt)
+	s.Handle("/v1/chat", d.handleChat)
 }
 
 // handleTicket reports where a ticket stands (`wait`).
@@ -204,7 +205,8 @@ func (d *Daemon) handleAcquire(r *ipc.Req) {
 	now := time.Now()
 	d.mu.Lock()
 	d.touch()
-	if d.cfg.Mode == config.ModeObserve {
+	if d.cfg.Mode == config.ModeObserve || d.chatOff(req.Caller) {
+		// Nothing is queued in observe mode, or for a chat that is off.
 		l := ipc.AcquireLine{State: ipc.Admitted, Observe: true, Slots: d.engine.Cfg.Slots, Level: d.level.String()}
 		d.mu.Unlock()
 		send(l)
@@ -473,7 +475,7 @@ func (d *Daemon) handleSpawn(r *ipc.Req) {
 	d.inTurn(d.sessionFor(req.Caller))
 	resp := ipc.SpawnResp{Level: d.level.String(), Agents: len(d.tracker.Agents())}
 	switch {
-	case d.cfg.Mode == config.ModeObserve, d.level < govern.Orange:
+	case d.cfg.Mode == config.ModeObserve, d.level < govern.Orange, d.chatOff(req.Caller):
 		resp.Allow = true
 	case d.level >= govern.Red && d.cfg.BlockSpawnAtRed:
 		resp.Block = true

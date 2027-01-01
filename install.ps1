@@ -15,10 +15,13 @@
     .\install.ps1 -FromDir .\dist
 
 .PARAMETER FromDir     Folder holding the release archive and checksums.txt.
-.PARAMETER InstallDir  Where the program goes. Default: %LOCALAPPDATA%\Programs\swarmtamer
+.PARAMETER InstallDir  Where the program goes. Default: %USERPROFILE%\.swarmtamer\bin
+                       (an install from before 0.1.2 is updated where it is).
 .PARAMETER NoPath      Do not change PATH.
 .PARAMETER NoSetup     Do not run "swarmtamer setup" afterwards.
 .PARAMETER Yes         Let setup apply its changes without asking.
+.PARAMETER EveryChat   Also tell every chat that swarmtamer is here, so your agent
+                       asks before a swarm whether to use it.
 #>
 param(
     [string]$FromDir = "",
@@ -26,6 +29,7 @@ param(
     [switch]$NoPath,
     [switch]$NoSetup,
     [switch]$Yes,
+    [switch]$EveryChat,
     # Where the PATH change is written: User (your account) or Process (this
     # run only; used by the tests so they never touch a real PATH).
     [ValidateSet("User", "Process")][string]$PathScope = "User"
@@ -89,7 +93,17 @@ function Get-Sha256([string]$path) {
 
 function Install-Main {
     $arch = Get-Arch
-    if (-not $InstallDir) { $InstallDir = Join-Path $env:LOCALAPPDATA "Programs\$Name" }
+    if (-not $InstallDir) {
+        # In your home folder and not under AppData. Windows gives an app from
+        # the Microsoft Store (or any packaged app) a private copy of an
+        # AppData folder it creates, which no other program sees, and an agent
+        # inside such an app may be what runs this script.
+        $InstallDir = Join-Path $env:USERPROFILE ".$Name\bin"
+        # An install from before 0.1.2 is updated where it is, so the hooks
+        # that point at it keep working.
+        $older = Join-Path $env:LOCALAPPDATA "Programs\$Name"
+        if (Test-Path (Join-Path $older "$Name.exe")) { $InstallDir = $older }
+    }
     $work = Join-Path ([IO.Path]::GetTempPath()) ("$Name-install-" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
     New-Item -ItemType Directory -Force $work | Out-Null
     try {
@@ -169,7 +183,10 @@ function Install-Main {
         }
         else {
             Write-Host ""
-            if ($Yes) { & $exe setup --yes } else { & $exe setup }
+            $setupArgs = @("setup")
+            if ($Yes) { $setupArgs += "--yes" }
+            if ($EveryChat) { $setupArgs += "--every-chat" }
+            & $exe @setupArgs
             if ($LASTEXITCODE -ne 0) { Write-Host "Setup did not finish. Run it again any time: $Name setup" }
         }
         Write-Host ""

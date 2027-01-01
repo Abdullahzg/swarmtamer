@@ -83,7 +83,7 @@ func (t *Tracker) View(o ViewOptions) (agents, observed []state.Agent, leftovers
 func (t *Tracker) agentView(a *Agent, o ViewOptions) state.Agent {
 	av := state.Agent{
 		N: a.N, Name: a.Name, Label: a.Label, Kind: string(a.Kind),
-		RootPID: a.Root.PID, Started: a.Started.Unix(), Session: a.Session,
+		RootPID: a.Root.PID, Started: a.Started.Unix(), Session: a.Session, Off: a.Off,
 		Cats: map[string]state.CatSum{}, Verified: a.Sig != nil && a.Sig.Verified,
 	}
 	if a.Parent != nil && a.Parent.RootAlive {

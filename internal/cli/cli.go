@@ -2,6 +2,7 @@
 package cli
 
 import (
+	"bufio"
 	"flag"
 	"fmt"
 	"io"
@@ -17,6 +18,8 @@ type Env struct {
 	Stdin  io.Reader
 	Stdout io.Writer
 	Stderr io.Writer
+
+	in *bufio.Reader // what the questions read their answers from
 }
 
 type command struct {

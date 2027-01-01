@@ -24,7 +24,9 @@ const repo = "Abdullahzg/" + brand.Name
 // The rules at its end are the program's own (setup.Rules), word for word:
 // the same lines `setup` prints, so the README cannot drift from the program.
 // The agent is told to show the install command and setup's changes first:
-// nothing is installed or edited behind the person's back.
+// nothing is installed or edited behind the person's back. It also asks
+// whether the person wants the note in every chat (setup --every-chat), so
+// that choice is the person's too.
 func agentPrompt() string {
 	n := brand.Name
 	raw := "https://raw.githubusercontent.com/" + repo + "/main/"
@@ -39,11 +41,13 @@ func agentPrompt() string {
 		"   If the command is still not found afterwards, use the full path the installer printed.",
 		"2. Run `" + n + " setup --dry-run` and show me what it would change. Only when I say yes, run",
 		"   `" + n + " setup --yes`.",
-		"3. Put the section below into the rules file you read at the start of every session (AGENTS.md,",
+		"3. Ask me whether I want " + n + " in every chat: you would then ask me \"Use " + n + " for this?\"",
+		"   before you start a swarm. If I say yes, run `" + n + " setup --yes --every-chat`.",
+		"4. Put the section below into the rules file you read at the start of every session (AGENTS.md,",
 		"   CLAUDE.md, GEMINI.md, or the one your tool uses). Create the file if there is none. If the",
 		"   section is already there, leave it as it is.",
-		"4. Keep to that section yourself, starting now.",
-		"5. Run `" + n + " status` and tell me in one line what it says.",
+		"5. Keep to that section yourself, starting now.",
+		"6. Run `" + n + " status` and tell me in one line what it says.",
 		"",
 	}
 	return "```text\n" + strings.Join(lines, "\n") + "\n" + strings.TrimRight(setup.Rules(), "\n") + "\n```\n"
