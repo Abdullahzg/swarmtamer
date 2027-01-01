@@ -56,8 +56,6 @@ Simulated agents in a memory cage, on one machine. Every figure is worked out fr
 <!-- generated:chart:end -->
 
 > **Status: early.** Built and tested on Windows 11 and on Linux (Ubuntu under WSL2, with systemd). **macOS does not work yet:** the build runs, but most of its real-process tests fail there. See [Honest limits](#honest-limits-and-roadmap).
->
-> This page describes the code on `main`. The latest release, v0.1.0, is older in a few points: it has no start banner, no CPU column and no line that counts the swarm, it shows an agent that waits for the model as `idle`, and it names a command that Claude Code runs by the shell set-up in front of it. The installers fetch the latest release; `go install github.com/Abdullahzg/swarmtamer/cmd/swarmtamer@main` or [building from source](#build-from-source) gives what is described here.
 
 ## Why
 
@@ -133,6 +131,8 @@ go install github.com/Abdullahzg/swarmtamer/cmd/swarmtamer@latest
 ```
 
 The installer downloads the release for your machine, checks it against the published SHA-256 checksum, puts it in a folder of yours (no administrator rights) and runs `swarmtamer setup`. Setup lists the agent tools it found, shows every change it wants to make, asks before making one, and keeps a backup. `swarmtamer uninstall` puts every file back exactly as it was.
+
+**Updating.** Run the same install command again. It puts the new program in place of the old one, and a governor of the older version that is still running hands over to the new one by itself. Then run `swarmtamer setup` once more, so that Claude Code also gets the calls a newer version added.
 
 Claude Code users can also add it as a plugin: `/plugin install swarmtamer --marketplace Abdullahzg/swarmtamer` (the plugin needs the program on your PATH, and on Windows it needs Git for Windows; `swarmtamer setup` needs neither).
 
@@ -260,6 +260,8 @@ name = "build"
 match = ["^turbo run build"]
 estimate_mb = 2500
 ```
+
+One thing is set in the environment and not in the file: `SWARMTAMER_BANNER=0` leaves out the name in block letters that `swarmtamer up`, `swarmtamer demo` and the help print at a terminal (`SWARMTAMER_BANNER=1` prints it wherever the output goes).
 
 ### Turning it off
 

@@ -11,7 +11,7 @@ const (
 	// Alias is the short command alias.
 	Alias = "swt"
 	// Version of this build. Client and daemon exchange it.
-	Version = "0.1.0"
+	Version = "0.1.1"
 	// SchemaVersion of the JSON snapshot (View F).
 	SchemaVersion = 1
 	// Tagline says in one line what the program is for.
