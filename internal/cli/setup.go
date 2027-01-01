@@ -13,6 +13,7 @@ import (
 	"github.com/Abdullahzg/swarmtamer/internal/brand"
 	"github.com/Abdullahzg/swarmtamer/internal/config"
 	"github.com/Abdullahzg/swarmtamer/internal/daemon"
+	"github.com/Abdullahzg/swarmtamer/internal/ipc"
 	"github.com/Abdullahzg/swarmtamer/internal/overlay"
 	"github.com/Abdullahzg/swarmtamer/internal/setup"
 )
@@ -425,7 +426,7 @@ func moveOlder(old, now config.Paths) error {
 		if _, statErr := os.Stat(now.State); statErr == nil {
 			err = moveInto(tmp, now.State)
 		} else {
-			err = os.Rename(tmp, now.State)
+			err = ipc.RenameFS(tmp, now.State)
 		}
 	}
 	clear(tmp)
@@ -456,7 +457,7 @@ func moveInto(from, to string) error {
 		if _, err := os.Stat(dst); err == nil {
 			return back(fmt.Errorf("%s is already there", dst))
 		}
-		if err := os.Rename(src, dst); err != nil {
+		if err := ipc.RenameFS(src, dst); err != nil {
 			return back(err)
 		}
 		done = append(done, dst)

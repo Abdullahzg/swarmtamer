@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/Abdullahzg/swarmtamer/internal/brand"
+	"github.com/Abdullahzg/swarmtamer/internal/ipc"
 )
 
 // ManifestName is the file in our state directory that records what setup
@@ -190,7 +191,7 @@ func writeAtomic(path string, data []byte, mode os.FileMode) error {
 		err = os.Chmod(name, mode)
 	}
 	if err == nil {
-		err = os.Rename(name, path)
+		err = ipc.RenameFS(name, path)
 	}
 	if err != nil {
 		os.Remove(name)

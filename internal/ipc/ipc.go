@@ -138,6 +138,22 @@ func RetryFS(op func() error) error {
 	return err
 }
 
+// RenameFS renames a file or a folder that was just written, and tries again
+// for up to about three seconds when Windows refuses: it does while another
+// program has the file, or anything in the folder, open, and a virus scanner
+// opens whatever was just written. Unlike RetryFS it does not take a file
+// that is missing for done.
+func RenameFS(from, to string) error {
+	var err error
+	for i := 0; i < 40; i++ {
+		if err = os.Rename(from, to); err == nil || os.IsNotExist(err) {
+			return err
+		}
+		time.Sleep(75 * time.Millisecond)
+	}
+	return err
+}
+
 // ReadEndpoint reads the published endpoint.
 func ReadEndpoint(p config.Paths) (Endpoint, error) {
 	var ep Endpoint

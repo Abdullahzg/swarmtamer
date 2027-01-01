@@ -160,7 +160,7 @@ func cmdMode(e *Env, args []string) int {
 		if err == nil {
 			tmp := paths.Config + ".tmp"
 			if err = os.WriteFile(tmp, []byte(text), 0o600); err == nil {
-				if err = os.Rename(tmp, paths.Config); err != nil {
+				if err = ipc.RenameFS(tmp, paths.Config); err != nil {
 					os.Remove(tmp)
 				}
 			}
