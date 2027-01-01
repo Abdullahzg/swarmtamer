@@ -4,8 +4,8 @@ name: ci
 # packaging tests on Windows and Linux, then the release build. A failure here
 # fails the workflow, and the README's badge shows this workflow.
 #
-# Everything that only reports (macOS, and the trip test plus the integration
-# tests in a memory cage on hosted machines) lives in reports.yml. It was moved
+# What only reports (the trip test plus the integration tests in a memory cage
+# on hosted machines) lives in reports.yml, and macOS in macos.yml. It was moved
 # there on 2026-12-31: the day before, GitHub cancelled the macOS jobs of a run
 # after they had waited 15 minutes for a machine (none was ever assigned), the
 # release build was skipped with them, and this workflow went red although

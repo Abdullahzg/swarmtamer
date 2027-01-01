@@ -1,0 +1,41 @@
+name: macos
+
+# macOS does not work yet (the README says so). The build compiles, and these
+# jobs show where it stands: most of the integration tests fail. They are not
+# run on every push, where they would only mark every commit as failed; start
+# them by hand from the Actions tab when working on macOS.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-macos:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Lint (gofmt, go vet for three systems)
+        run: go run ./tools/dev lint
+      - name: Unit and contract tests
+        run: go run ./tools/dev test
+      - name: Packaging tests
+        run: go run ./tools/dev pkg
+
+  integration-macos:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Watchdog trip test
+        run: go run ./tools/dev triptest
+      - name: Integration tests in a cage
+        run: go run ./tools/dev l3

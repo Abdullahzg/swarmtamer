@@ -471,10 +471,25 @@ func TestHookLatency(t *testing.T) {
 		os.WriteFile(filepath.Join(tmp, "perf", "hook-latency-"+runtime.GOOS+".json"), b, 0o644)
 	}
 
-	const budget = 40.0
-	if light.P95 > budget {
-		t.Errorf("a command that needs no slot is held up %.1f ms at the 95th percentile; the budget is %.0f ms (starting the program alone takes %.1f ms here)",
-			light.P95, budget, floor.P95)
+	// The budget is for a developer's PC, where starting a program and letting
+	// it exit takes 10 to 20 ms. A machine that needs most of the budget for
+	// that alone (a hosted CI machine: 40 to 46 ms, measured there) cannot
+	// show whether the hook is fast or slow by the clock. There the hook is
+	// held to what it adds on top of the bare start.
+	const budget, slowStart, mayAdd = 40.0, 30.0, 10.0
+	if floor.P95 <= slowStart {
+		if light.P95 > budget {
+			t.Errorf("a command that needs no slot is held up %.1f ms at the 95th percentile; the budget is %.0f ms (starting the program alone takes %.1f ms here)",
+				light.P95, budget, floor.P95)
+		}
+	} else {
+		added := light.P95 - floor.P95
+		t.Logf("starting the program alone takes %.1f ms here, more than %.0f ms: the hook is judged by what it adds, %.1f ms (limit %.0f ms)",
+			floor.P95, slowStart, added, mayAdd)
+		if added > mayAdd {
+			t.Errorf("a command that needs no slot is held up %.1f ms at the 95th percentile, %.1f ms more than starting the program alone (%.1f ms); the hook may add %.0f ms",
+				light.P95, added, floor.P95, mayAdd)
+		}
 	}
 	// No budget is specified for a heavy command; it must stay in the same
 	// range, and well below anything a person would notice.
