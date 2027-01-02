@@ -49,7 +49,7 @@ func SwarmMain(args []string, stdout, stderr io.Writer) int {
 	pass := map[string]*string{}
 	for _, k := range []string{"idle-mb", "jobs", "job-mb", "job-work", "job-cpu", "think-min", "think-max", "gate",
 		"class", "seed", "run", "heartbeat", "max-life", "results", "governor", "linger", "rate", "start-delay", "prompt-delay",
-		"orphan-mb", "orphan-work", "orphan-delay"} {
+		"orphan-mb", "orphan-work", "orphan-delay", "wrap"} {
 		pass[k] = fs.String(k, "", "passed to each agent")
 	}
 	extraFirst := fs.String("extra-first", "", "more options for the first agent only (they win over the shared ones)")

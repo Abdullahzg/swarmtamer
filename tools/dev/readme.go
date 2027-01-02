@@ -60,8 +60,8 @@ func agentPrompt() string {
 // lines.
 // `go run ./tools/dev readme` rewrites them; a test fails when the README
 // differs from what the recorded files give. So a number in the README can
-// only come from bench/results.csv, bench/raw/*.jsonl, bench/perf/*.json or
-// bench/swarm/result.json.
+// only come from bench/results.csv, bench/raw/*.jsonl, bench/perf/*.json,
+// bench/swarm/result.json or bench/rivals/*/results.csv.
 
 func markers(name string) (string, string) {
 	return "<!-- generated:" + name + ":begin -->", "<!-- generated:" + name + ":end -->"
@@ -373,7 +373,50 @@ func readmeBlocks(root string) (map[string]string, error) {
 	out["host-capacity"] = hostCapacity(filepath.Join(root, "bench", "perf"))
 	// The real swarm the terminal screenshots were taken of (bench/swarm).
 	out["real-swarm"] = realSwarm(filepath.Join(root, "bench", "swarm"))
+	side, err := sideRows(root)
+	if err != nil {
+		return nil, err
+	}
+	out["side-by-side"] = bench.SideBySide(side)
 	return out, nil
+}
+
+// sideRows reads the comparison with two other programs: one CSV for each
+// machine it ran on.
+func sideRows(root string) ([]bench.Row, error) {
+	files, _ := filepath.Glob(filepath.Join(root, "bench", "rivals", "*", "results.csv"))
+	sort.Strings(files)
+	var all []bench.Row
+	for _, name := range files {
+		f, err := os.Open(name)
+		if err != nil {
+			return nil, err
+		}
+		rows, err := bench.ReadCSV(f)
+		f.Close()
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", name, err)
+		}
+		all = append(all, rows...)
+	}
+	return all, nil
+}
+
+// sideDoc gives bench/RIVALS.md as it is and as the recorded rows make it:
+// its table is generated like the README's parts.
+func sideDoc(root string) (path, have, want string, err error) {
+	path = filepath.Join(root, "bench", "RIVALS.md")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return path, "", "", err
+	}
+	have = strings.ReplaceAll(string(data), "\r\n", "\n")
+	rows, err := sideRows(root)
+	if err != nil {
+		return path, have, "", err
+	}
+	want, err = splice(have, "side-by-side-table", bench.SideBySideTable(rows))
+	return path, have, want, err
 }
 
 // taskReadme rewrites the generated parts of README.md in place.
@@ -408,6 +451,12 @@ func taskReadme(root string) int {
 	rows, err := benchRows(root)
 	if err == nil {
 		err = writeChart(root, rows)
+	}
+	if err == nil {
+		var side, want string
+		if side, _, want, err = sideDoc(root); err == nil {
+			err = os.WriteFile(side, []byte(want), 0o644)
+		}
 	}
 	if err == nil {
 		err = writeBanner(root, rows)

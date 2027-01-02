@@ -39,6 +39,9 @@ func TestReadmeGeneratedPartsMatchTheRecordedFiles(t *testing.T) {
 			t.Errorf("README.md part %q differs from what the recorded files give. Run: go run ./tools/dev readme\n--- README ---\n%s\n--- generated ---\n%s", name, got, want)
 		}
 	}
+	if _, have, want, err := sideDoc(root); err != nil || have != want {
+		t.Errorf("bench/RIVALS.md differs from what bench/rivals gives (%v). Run: go run ./tools/dev readme", err)
+	}
 	// The picture the README points at is the one the rows give, byte for
 	// byte; with no benchmark there is no picture.
 	rows, err := benchRows(root)
@@ -80,7 +83,7 @@ func TestReadmeHasNoHandTypedMeasurements(t *testing.T) {
 		t.Fatal(err)
 	}
 	doc := strings.ReplaceAll(string(data), "\r\n", "\n")
-	for _, name := range []string{"headline", "numbers", "chart", "view", "agent-prompt", "benchmark", "by-size", "job-times", "hook-speed", "governor-cost", "host-capacity", "real-swarm"} {
+	for _, name := range []string{"headline", "numbers", "chart", "view", "agent-prompt", "benchmark", "by-size", "job-times", "hook-speed", "governor-cost", "host-capacity", "real-swarm", "side-by-side"} {
 		begin, end := markers(name)
 		i, j := strings.Index(doc, begin), strings.Index(doc, end)
 		if i < 0 || j < i {

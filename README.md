@@ -19,6 +19,7 @@
   <a href="#how-it-connects-to-your-agents">Your agents</a> ·
   <a href="#a-real-swarm">A real swarm</a> ·
   <a href="#benchmark">Benchmark</a> ·
+  <a href="#next-to-two-other-tools">Compared</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#faq">FAQ</a>
 </p>
@@ -517,6 +518,26 @@ This is a simulation inside a memory cage, not a measurement of real agents: rea
 What these tables show is that no job is lost. They do not show speed: the cage is small, and at the larger sizes the idle agents leave room for only one heavy job at a time, so the governed jobs run one after another there. On a machine with memory to spare the governor runs measured jobs side by side.
 
 How it is measured, the exact commands, the seed and the raw rows: [bench/METHOD.md](bench/METHOD.md), `bench/results.csv` and the per-job logs in `bench/raw/`. The banner, the first line, the numbers under it, the picture, the tables and the sentences under them are generated from those files and from nothing else, and a test fails when one of them differs.
+
+### Next to two other tools
+
+<!-- generated:side-by-side:begin -->
+The same test with two other programs in swarmtamer's place. The figure is the time until the last agent was done (the middle one of 3 runs), in a memory box of 3.25 GB. **Every job finished, unless the cell says otherwise.**
+
+| In front of the heavy jobs | 4 agents | 8 agents | 12 agents |
+|---|---:|---:|---:|
+| **swarmtamer** | **66 s** | **216 s** | **331 s** |
+| [agent-loadguard](https://github.com/weivwang/agent-loadguard) 0.1.0, as shipped | 120 s | 236 s | 352 s |
+| [heavyq](https://github.com/LysCongThanh/heavyq) v0.5.2, as shipped | 130 s | 265 s | 395 s |
+| heavyq v0.5.2, set by hand for this job size | 61 s | 208 s | 329 s, 2 of 144 jobs lost |
+| nothing in front of the jobs | 21 s, 40 of 48 jobs lost | 18 s, 88 of 96 jobs lost | 19 s, 134 of 144 jobs lost |
+
+- **With the settings they ship with, all three finished every job.** swarmtamer needed the least time: 45% to 50% less at 4 agents, 8% to 18% less at 8 agents and 6% to 16% less at 12 agents.
+- **heavyq set by hand was a little faster than swarmtamer at every size** (2 of 144 jobs lost at 12 agents). It was told how large a job is. swarmtamer was told only how large the box is; it measures the jobs itself.
+- Both are made for larger machines. With its own settings heavyq plans 3 GB for a job and keeps 2 GB back, and agent-loadguard runs one job for every 32 GB of memory, so in a box this small they mostly run one job at a time. On a larger machine the difference can be smaller, or gone.
+- Both do things this test does not measure: heavyq can reuse a result and send a job to another machine, and agent-loadguard ends a command that takes too much memory. Both name Linux and macOS as their systems; swarmtamer runs on Windows and Linux, and not on macOS yet.
+- We made this test and ran it ourselves, on GitHub's Linux machines on 2027-01-02, with pretend agents and one kind of job. How it was done, what went wrong with one of our settings, every row, and how to run it again: [bench/RIVALS.md](bench/RIVALS.md).
+<!-- generated:side-by-side:end -->
 
 ## How it works
 

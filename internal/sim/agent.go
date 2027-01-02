@@ -142,7 +142,8 @@ func AgentMain(args []string, stdout, stderr io.Writer) int {
 	jobCPU := fs.Int("job-cpu", 1, "CPU threads each job keeps busy")
 	thinkMin := fs.Duration("think-min", 2*time.Second, "shortest think time")
 	thinkMax := fs.Duration("think-max", 8*time.Second, "longest think time")
-	gate := fs.String("gate", "none", "none | run | hook")
+	gate := fs.String("gate", "none", "none | run | hook | wrap")
+	wrap := fs.String("wrap", "", "with --gate wrap: the command put in front of every job, words separated by spaces")
 	class := fs.String("class", "build", "heavy command class of the jobs")
 	seed := fs.Uint64("seed", 1, "random seed")
 	run := fs.String("run", "", "run id (marker)")
@@ -163,8 +164,8 @@ func AgentMain(args []string, stdout, stderr io.Writer) int {
 	if fs.Parse(args) != nil {
 		return ExitUsage
 	}
-	if *gate != "none" && *gate != "run" && *gate != "hook" {
-		fmt.Fprintln(stderr, "agent: --gate must be none, run or hook")
+	if *gate != "none" && *gate != "run" && *gate != "hook" && (*gate != "wrap" || *wrap == "") {
+		fmt.Fprintln(stderr, "agent: --gate must be none, run, hook or wrap (with --wrap)")
 		return ExitUsage
 	}
 	if *run != "" {
@@ -286,6 +287,27 @@ func AgentMain(args []string, stdout, stderr io.Writer) int {
 			c := exec.Command(gov, append([]string{"run", "--class", *class, "--"}, append([]string{self}, hogArgs...)...)...)
 			c.Stderr = stderr
 			runErr = c.Run()
+		case "wrap":
+			// Another program does the waiting. The job writes down the moment it
+			// really starts, so its wait can be told apart from its work.
+			stamp := filepath.Join(os.TempDir(), fmt.Sprintf("stamp-%s-%s-%d", *run, *name, j))
+			w := append(append(strings.Fields(*wrap), self), append(hogArgs, "--stamp", stamp)...)
+			mono0 := MonoMs()
+			c := exec.Command(w[0], w[1:]...)
+			c.Stderr = stderr
+			runErr = c.Run()
+			monoEnd = MonoMs()
+			tRun = time.Now() // never started: all of it was waiting
+			if b, err := os.ReadFile(stamp); err == nil {
+				if at, err := strconv.ParseInt(strings.TrimSpace(string(b)), 10, 64); err == nil {
+					monoRun = at
+					tRun = t0.Add(time.Duration(at-mono0) * time.Millisecond)
+				}
+				os.Remove(stamp)
+			}
+			if monoRun == 0 {
+				monoEnd = 0
+			}
 		case "hook":
 			for {
 				code := hook("pre-tool-use", pre)

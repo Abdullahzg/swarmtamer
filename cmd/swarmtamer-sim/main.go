@@ -30,6 +30,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 	switch args[0] {
 	case "hog", "agent", "swarm", "nop":
 		return sim.Main(args, stdout, stderr)
+	case "boxview":
+		return rig.BoxViewMain(args[1:], os.Stdout, os.Stderr)
 	case "cage":
 		return rig.CageMain(args[1:], stdout, stderr)
 	case "bench":

@@ -1,0 +1,69 @@
+name: side by side
+
+# The benchmark of bench/METHOD.md with two other programs in the queue's
+# place. Started by hand only. bench/RIVALS.md says what is compared and how.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # One machine per repeat; on each, every arm at every size. The order
+          # of the arms is turned, so none of them always comes first.
+          - { repeat: 1, arms: "none,hook,heavyq,loadguard,heavyq-set,loadguard-set" }
+          - { repeat: 2, arms: "loadguard,heavyq-set,loadguard-set,none,hook,heavyq" }
+          - { repeat: 3, arms: "heavyq,loadguard-set,hook,heavyq-set,loadguard,none" }
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: The two other programs, at fixed versions
+        run: |
+          mkdir -p "$HOME/rivals" && cd "$HOME/rivals"
+          curl -fsSL -o hq.tgz https://github.com/LysCongThanh/heavyq/releases/download/v0.5.2/heavyq_0.5.2_linux_amd64.tar.gz
+          curl -fsSL -o loadguard https://raw.githubusercontent.com/weivwang/agent-loadguard/29e11318665c9a4f0e869cc1f8072af17bc0c8d9/bin/loadguard
+          echo "7ae92c466c1d8d7a7406b7865f674856030ed02601e04e5e6aea489867c83bc0  hq.tgz" | sha256sum -c -
+          echo "ec5c99c1913843f26419ebea8c4abd619c1d75da59f3832912f5699a177dddc3  loadguard" | sha256sum -c -
+          tar -xzf hq.tgz heavyq && chmod +x heavyq loadguard
+          ./heavyq --version; ./loadguard --version
+      - name: The machine
+        run: |
+          free -m; nproc; uname -r
+          # boxview needs a user namespace, which Ubuntu 24.04 switches off.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Build and watchdog trip test
+        run: |
+          go run ./tools/dev build
+          bin/swarmtamer-sim triptest
+      - name: Self-check in a small box (not a result)
+        run: |
+          export SWARMTAMER_RIVALS="$HOME/rivals"
+          bin/swarmtamer-sim cage --name swt-cage-look --mb 320 -- bin/swarmtamer-sim boxview --file /tmp/look -- cat /proc/meminfo | tee seen.txt
+          grep -q "MemTotal: *327680 kB" seen.txt
+          bin/swarmtamer-sim bench --rehearsal --n 4 --repeats 1 --arms heavyq-set,loadguard-set,heavyq,loadguard --out selfcheck
+          cat selfcheck/rehearsal.csv
+          [ "$(grep -c ',16,16,0,' selfcheck/rehearsal.csv)" -eq 4 ]
+      - name: Run
+        env:
+          ARMS: ${{ matrix.arms }}
+          REPEAT: ${{ matrix.repeat }}
+        run: |
+          export SWARMTAMER_RIVALS="$HOME/rivals"
+          bin/swarmtamer-sim bench --n 4,8,12 --repeats 1 --first-repeat "$REPEAT" --arms "$ARMS" --cage 3328 --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repeat-${{ matrix.repeat }}
+          path: |
+            out
+            selfcheck

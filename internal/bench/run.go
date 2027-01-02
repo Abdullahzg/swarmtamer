@@ -167,8 +167,14 @@ func RunOne(c Config, sp Spec, rawDir string, log io.Writer) (Row, error) {
 	args := []string{s.SimExe, "swarm", "--n", strconv.Itoa(sp.N), "--stagger", "300ms",
 		"--idle-mb", strconv.Itoa(row.IdleMB), "--jobs", strconv.Itoa(c.JobsEach), "--job-mb", strconv.Itoa(row.JobMB),
 		"--job-work", c.JobWork.String(), "--job-cpu", "0", "--think-min", c.ThinkMin.String(), "--think-max", c.ThinkMax.String(),
-		"--gate", sp.Arm, "--class", "build", "--seed", strconv.FormatUint(sp.Seed, 10), "--run", s.Run, "--heartbeat", s.Heartbeat,
+		"--gate", gateOf(sp.Arm), "--class", "build", "--seed", strconv.FormatUint(sp.Seed, 10), "--run", s.Run, "--heartbeat", s.Heartbeat,
 		"--results", results, "--governor", s.GovExe, "--rate", strconv.Itoa(c.RateMB), "--max-life", rig.MaxRunLife.String()}
+	if isRival(sp.Arm) {
+		if args, err = rivalArgs(s, sp.Arm, row, args); err != nil {
+			s.Close()
+			return row, unsafeError{err.Error()}
+		}
+	}
 	t0 := time.Now()
 	if err := s.StartCage(max(64, 5*sp.N+24), args...); err != nil {
 		s.Close()
@@ -283,6 +289,7 @@ func Main(args []string, stdout, stderr io.Writer) int {
 	ns := fs.String("n", "", "numbers of agents, rising, comma separated (default: the full ladder)")
 	arms := fs.String("arms", "", "arms to run: none,hook (default: both)")
 	repeats := fs.Int("repeats", 0, "runs per number of agents and arm (default 3)")
+	first := fs.Int("first-repeat", 1, "number (and seed) of the first repeat, so repeats can be made on several machines")
 	jobWork := fs.Duration("job-work", 0, "running time of one heavy job (default 6s)")
 	fixed := fs.Int("cage", 0, "cage in MB for every run (default: 5120, or what the machine can spare now, rounded down to 256 MB)")
 	dry := fs.Bool("dry-run", false, "print the plan and whether the machine has room; start nothing")
@@ -323,6 +330,10 @@ func Main(args []string, stdout, stderr io.Writer) int {
 		return rig.ExitUsage
 	}
 	plan := c.Plan()
+	for i := range plan {
+		plan[i].Repeat += *first - 1
+		plan[i].Seed += uint64(*first - 1)
+	}
 	what := ""
 	if c.Small {
 		what = "REHEARSAL in a small cage, not the benchmark. "

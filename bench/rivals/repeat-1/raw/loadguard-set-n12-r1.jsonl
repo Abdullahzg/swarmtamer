@@ -1,0 +1,4 @@
+{"agent":"a04","job":1,"gate":"wrap","class":"build","mb":780,"wait_ms":44,"run_ms":842,"exit":137,"ok":false,"alloc_fail":false,"start_ms":1798858228919,"end_ms":1798858229805,"hog_start_ms":3493608,"hog_end_ms":3494449}
+{"agent":"a01","job":1,"gate":"wrap","class":"build","mb":780,"wait_ms":41,"run_ms":1159,"exit":137,"ok":false,"alloc_fail":false,"start_ms":1798858228611,"end_ms":1798858229811,"hog_start_ms":3493297,"hog_end_ms":3494456}
+{"agent":"a02","job":1,"gate":"wrap","class":"build","mb":780,"wait_ms":57,"run_ms":1245,"exit":99,"ok":false,"alloc_fail":false,"start_ms":1798858229231,"end_ms":1798858230533,"hog_start_ms":3493933,"hog_end_ms":3495178}
+{"agent":"a03","job":1,"gate":"wrap","class":"build","mb":780,"wait_ms":71,"run_ms":7181,"exit":0,"ok":true,"alloc_fail":false,"start_ms":1798858229013,"end_ms":1798858236266,"hog_start_ms":3493729,"hog_end_ms":3500910}

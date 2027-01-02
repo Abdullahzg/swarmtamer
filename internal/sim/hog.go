@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/signal"
 	"runtime"
+	"strconv"
 	"sync/atomic"
 	"time"
 
@@ -181,12 +182,16 @@ func HogMain(args []string, stdout, stderr io.Writer) int {
 	fs.String("run", "", "run id (marker)")
 	fs.String("tag", "", "free-form tag so the command line is unique")
 	fs.String("class", "", "heavy command class this hog stands for")
+	stamp := fs.String("stamp", "", "write the moment this process started (MonoMs) to this file")
 	intExit := fs.Int("int-exit", 0, "catch Ctrl+C and exit with this code (0: die the default way)")
 	if fs.Parse(args) != nil {
 		return ExitUsage
 	}
 	if *cpu > max(2, runtime.NumCPU()-4) {
 		*cpu = max(2, runtime.NumCPU()-4) // safety rule S6
+	}
+	if *stamp != "" {
+		os.WriteFile(*stamp, []byte(strconv.FormatInt(MonoMs(), 10)), 0o644)
 	}
 	(&Mortal{Heartbeat: *hb, MaxLife: *maxLife}).Watch(stderr)
 	if *intExit != 0 {

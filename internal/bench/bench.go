@@ -156,7 +156,7 @@ func (c Config) Check() error {
 		return fmt.Errorf("a rehearsal needs a limit on how long it waits for room")
 	}
 	for _, a := range c.Arms {
-		if a != ArmNone && a != ArmHook {
+		if a != ArmNone && a != ArmHook && !isRival(a) {
 			return fmt.Errorf("unknown arm %q (use %s or %s)", a, ArmNone, ArmHook)
 		}
 	}
@@ -441,6 +441,9 @@ func LargestClean(cells []Cell, arm string) int {
 func armName(arm string) string {
 	if arm == ArmHook {
 		return "with the governor"
+	}
+	if isRival(arm) {
+		return plainArm(arm)
 	}
 	return "no governor"
 }
